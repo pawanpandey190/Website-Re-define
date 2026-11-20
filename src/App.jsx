@@ -16,13 +16,13 @@ export default function App() {
   const closeBriefingModal = () => setBriefingModalOpen(false);
 
   return (
-    <div className="min-h-screen bg-[#050811] text-slate-100 flex flex-col font-sans selection:bg-emerald-500/30 selection:text-emerald-200">
+    <div className="min-h-screen bg-[#f8fafc] text-slate-900 flex flex-col font-sans selection:bg-emerald-100 selection:text-emerald-900">
       {/* Top Executive Navigation */}
       <Navbar onBriefingClick={openBriefingModal} />
 
       {/* Main Content Sections */}
       <main className="flex-1">
-        {/* 1. Hero Section with Interactive 3D Earth Chaos-to-Order Canvas */}
+        {/* 1. Hero Section with Executive System Architecture Canvas */}
         <Hero onBriefingClick={openBriefingModal} />
 
         {/* 2. The Enterprise AI Entropy Crisis (Why CXOs face chaos) */}
