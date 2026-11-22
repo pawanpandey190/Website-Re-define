@@ -1,11 +1,7 @@
 import React, { useState } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
-import EntropyCrisisSection from './components/EntropyCrisisSection';
-import PillarsSection from './components/PillarsSection';
-import InteractiveSimulator from './components/InteractiveSimulator';
-import ArchitectureSection from './components/ArchitectureSection';
-import ExecutiveTrust from './components/ExecutiveTrust';
+import PlatformPillars from './components/PlatformPillars';
 import BriefingModal from './components/BriefingModal';
 import Footer from './components/Footer';
 
@@ -25,20 +21,8 @@ export default function App() {
         {/* 1. Hero Section with Executive System Architecture Canvas */}
         <Hero onBriefingClick={openBriefingModal} />
 
-        {/* 2. The Enterprise AI Entropy Crisis (Why CXOs face chaos) */}
-        <EntropyCrisisSection />
-
-        {/* 3. The Four Pillars of NXPI Order (Governance, Audit, Sovereignty, Air-Gap) */}
-        <PillarsSection onBriefingClick={openBriefingModal} />
-
-        {/* 4. Interactive CXO Policy & Audit Simulator */}
-        <InteractiveSimulator onBriefingClick={openBriefingModal} />
-
-        {/* 5. Enterprise Architecture Blueprint */}
-        <ArchitectureSection onBriefingClick={openBriefingModal} />
-
-        {/* 6. Executive Trust, Compliance Badges, & CXO Personas */}
-        <ExecutiveTrust onBriefingClick={openBriefingModal} />
+        {/* 2. Five Sovereign Platform Pillars (Data Residency, Sovereignty, Air-Gap, Governance, Auditability) */}
+        <PlatformPillars onBriefingClick={openBriefingModal} />
       </main>
 
       {/* Footer */}

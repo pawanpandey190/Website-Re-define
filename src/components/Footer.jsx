@@ -28,10 +28,10 @@ export default function Footer({ onBriefingClick }) {
               Schedule CXO Briefing
             </button>
             <a
-              href="#use-cases"
+              href="#data-residency"
               className="px-6 py-3.5 rounded-xl font-semibold text-xs text-white hover:text-slate-200 bg-slate-800 border border-slate-700 text-center transition shadow-xs"
             >
-              Explore Business Cases
+              Explore 5 Platform Pillars
             </a>
           </div>
         </div>
@@ -68,14 +68,14 @@ export default function Footer({ onBriefingClick }) {
           {/* Col 2 */}
           <div className="space-y-3">
             <div className="text-xs font-mono font-bold text-slate-900 uppercase tracking-wider">
-              Strategic Platform
+              Platform Pillars
             </div>
             <ul className="space-y-2 text-xs">
-              <li><a href="#how-it-works" className="hover:text-emerald-700 transition">Unified Ingress Gateway</a></li>
-              <li><a href="#how-it-works" className="hover:text-emerald-700 transition">Air-Gapped Sovereign Compute</a></li>
-              <li><a href="#how-it-works" className="hover:text-emerald-700 transition">Continental Geofencing</a></li>
-              <li><a href="#how-it-works" className="hover:text-emerald-700 transition">SHA-256 Audit Merkle Ledger</a></li>
-              <li><a href="#how-it-works" className="hover:text-emerald-700 transition">Zero Cloud Lock-In</a></li>
+              <li><a href="#data-residency" className="hover:text-emerald-700 transition">01. Data Residency</a></li>
+              <li><a href="#sovereignty" className="hover:text-emerald-700 transition">02. AI Sovereignty</a></li>
+              <li><a href="#air-gap" className="hover:text-emerald-700 transition">03. Air-Gap Architecture</a></li>
+              <li><a href="#governance" className="hover:text-emerald-700 transition">04. Policy Firewall & Redaction</a></li>
+              <li><a href="#auditability" className="hover:text-emerald-700 transition">05. Cryptographic Audit Ledger</a></li>
             </ul>
           </div>
 
@@ -85,11 +85,11 @@ export default function Footer({ onBriefingClick }) {
               Sovereignty & Trust
             </div>
             <ul className="space-y-2 text-xs">
-              <li><a href="#trust" className="hover:text-emerald-700 transition">EU AI Act Conformity</a></li>
-              <li><a href="#trust" className="hover:text-emerald-700 transition">FedRAMP High Readiness</a></li>
-              <li><a href="#trust" className="hover:text-emerald-700 transition">Swiss Banking Cloud Specs</a></li>
-              <li><a href="#trust" className="hover:text-emerald-700 transition">SOC 2 Type II Certification</a></li>
-              <li><a href="#trust" className="hover:text-emerald-700 transition">Zero Egress Guarantee</a></li>
+              <li><a href="#auditability" className="hover:text-emerald-700 transition">EU AI Act Conformity</a></li>
+              <li><a href="#air-gap" className="hover:text-emerald-700 transition">FedRAMP High Readiness</a></li>
+              <li><a href="#data-residency" className="hover:text-emerald-700 transition">Swiss Banking Cloud Specs</a></li>
+              <li><a href="#governance" className="hover:text-emerald-700 transition">SOC 2 Type II Certification</a></li>
+              <li><a href="#air-gap" className="hover:text-emerald-700 transition">Zero Egress Guarantee</a></li>
             </ul>
           </div>
 
