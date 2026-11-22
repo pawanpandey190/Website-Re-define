@@ -1,6 +1,6 @@
 import React from 'react';
-import HeroSystemVisualizer from './HeroSystemVisualizer';
-import { ShieldCheck, Lock, Activity, ChevronRight, CheckCircle2, Zap, Scale, ArrowRight, ShieldAlert } from 'lucide-react';
+import HeroStoryboardCanvas from './HeroStoryboardCanvas';
+import { ShieldCheck, Lock, Activity, ChevronRight, CheckCircle2, Zap, Scale, ArrowRight } from 'lucide-react';
 
 export default function Hero({ onBriefingClick }) {
   return (
@@ -92,9 +92,9 @@ export default function Hero({ onBriefingClick }) {
           </div>
         </div>
 
-        {/* Centerpiece Hero Interactive Business Simulator */}
+        {/* Centerpiece Hero Video Storyboard Animation */}
         <div className="w-full max-w-5xl mx-auto">
-          <HeroSystemVisualizer onBriefingClick={onBriefingClick} />
+          <HeroStoryboardCanvas onBriefingClick={onBriefingClick} />
         </div>
 
         {/* Executive KPI Bar */}
