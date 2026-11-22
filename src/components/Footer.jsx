@@ -28,10 +28,10 @@ export default function Footer({ onBriefingClick }) {
               Schedule CXO Briefing
             </button>
             <a
-              href="#data-residency"
+              href="#section-1"
               className="px-6 py-3.5 rounded-xl font-semibold text-xs text-white hover:text-slate-200 bg-slate-800 border border-slate-700 text-center transition shadow-xs"
             >
-              Explore 5 Platform Pillars
+              Explore 4 Platform Pillars
             </a>
           </div>
         </div>
@@ -71,11 +71,10 @@ export default function Footer({ onBriefingClick }) {
               Platform Pillars
             </div>
             <ul className="space-y-2 text-xs">
-              <li><a href="#data-residency" className="hover:text-emerald-700 transition">01. Data Residency</a></li>
-              <li><a href="#sovereignty" className="hover:text-emerald-700 transition">02. AI Sovereignty</a></li>
-              <li><a href="#air-gap" className="hover:text-emerald-700 transition">03. Air-Gap Architecture</a></li>
-              <li><a href="#governance" className="hover:text-emerald-700 transition">04. Policy Firewall & Redaction</a></li>
-              <li><a href="#auditability" className="hover:text-emerald-700 transition">05. Cryptographic Audit Ledger</a></li>
+              <li><a href="#section-1" className="hover:text-emerald-700 transition">Section 1: Data Residency</a></li>
+              <li><a href="#section-2" className="hover:text-emerald-700 transition">Section 2: Sovereignty</a></li>
+              <li><a href="#section-3" className="hover:text-emerald-700 transition">Section 3: Air-Gap Solution</a></li>
+              <li><a href="#section-4" className="hover:text-emerald-700 transition">Section 4: Governance</a></li>
             </ul>
           </div>
 
@@ -85,11 +84,11 @@ export default function Footer({ onBriefingClick }) {
               Sovereignty & Trust
             </div>
             <ul className="space-y-2 text-xs">
-              <li><a href="#auditability" className="hover:text-emerald-700 transition">EU AI Act Conformity</a></li>
-              <li><a href="#air-gap" className="hover:text-emerald-700 transition">FedRAMP High Readiness</a></li>
-              <li><a href="#data-residency" className="hover:text-emerald-700 transition">Swiss Banking Cloud Specs</a></li>
-              <li><a href="#governance" className="hover:text-emerald-700 transition">SOC 2 Type II Certification</a></li>
-              <li><a href="#air-gap" className="hover:text-emerald-700 transition">Zero Egress Guarantee</a></li>
+              <li><a href="#section-4" className="hover:text-emerald-700 transition">EU AI Act Conformity</a></li>
+              <li><a href="#section-3" className="hover:text-emerald-700 transition">FedRAMP High Readiness</a></li>
+              <li><a href="#section-1" className="hover:text-emerald-700 transition">Swiss Banking Cloud Specs</a></li>
+              <li><a href="#section-4" className="hover:text-emerald-700 transition">SOC 2 Type II Certification</a></li>
+              <li><a href="#section-3" className="hover:text-emerald-700 transition">Zero Egress Guarantee</a></li>
             </ul>
           </div>
 

@@ -5,11 +5,10 @@ export default function Navbar({ onBriefingClick }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const navLinks = [
-    { label: 'Data Residency', href: '#data-residency' },
-    { label: 'Sovereignty', href: '#sovereignty' },
-    { label: 'Air-Gap Solution', href: '#air-gap' },
-    { label: 'Governance Firewall', href: '#governance' },
-    { label: 'Auditability', href: '#auditability' },
+    { label: 'Section 1', href: '#section-1' },
+    { label: 'Section 2', href: '#section-2' },
+    { label: 'Section 3', href: '#section-3' },
+    { label: 'Section 4', href: '#section-4' },
   ];
 
   return (
