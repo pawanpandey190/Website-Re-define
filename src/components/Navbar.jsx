@@ -1,16 +1,14 @@
 import React, { useState } from 'react';
-import { Shield, Lock, Menu, X, ArrowUpRight, Cpu } from 'lucide-react';
+import { Shield, Lock, Menu, X, ArrowRight } from 'lucide-react';
 
 export default function Navbar({ onBriefingClick }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const navLinks = [
-    { label: 'The Entropy Crisis', href: '#entropy-crisis' },
-    { label: 'Four Pillars of Order', href: '#pillars' },
-    { label: 'Air-Gap & Sovereignty', href: '#pillars' },
-    { label: 'CXO Simulator', href: '#simulator' },
-    { label: 'Architecture', href: '#architecture' },
-    { label: 'Trust & Governance', href: '#trust' },
+    { label: 'The AI Race', href: '#ai-race' },
+    { label: 'How It Works', href: '#how-it-works' },
+    { label: 'Enterprise Use Cases', href: '#use-cases' },
+    { label: 'Boardroom Trust', href: '#trust' },
   ];
 
   return (
@@ -20,7 +18,7 @@ export default function Navbar({ onBriefingClick }) {
         <div className="flex items-center gap-3">
           <span className="flex items-center gap-1.5 text-emerald-400 font-semibold">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-            NXPI ENGINE v4.8 SOVEREIGN ENCLAVE
+            NXPI SOVEREIGN AI PLATFORM
           </span>
           <span className="hidden md:inline text-slate-600">|</span>
           <span className="hidden md:inline text-slate-300">ZERO DATA EGRESS GUARANTEE</span>
@@ -28,8 +26,8 @@ export default function Navbar({ onBriefingClick }) {
           <span className="hidden lg:inline text-slate-300">EU AI ACT & FEDRAMP COMPLIANT</span>
         </div>
         <div className="flex items-center gap-3">
-          <span className="text-slate-400 hidden sm:inline">TAMPER-PROOF AUDIT:</span>
-          <span className="text-emerald-400 font-bold">SHA-256 PROVENANCE</span>
+          <span className="text-slate-400 hidden sm:inline">PROVENANCE:</span>
+          <span className="text-emerald-400 font-bold">SHA-256 ATTESTED</span>
         </div>
       </div>
 
@@ -55,14 +53,14 @@ export default function Navbar({ onBriefingClick }) {
                 </span>
               </div>
               <span className="text-[10px] font-mono text-slate-500 tracking-wider uppercase -mt-0.5 font-semibold">
-                Order in Enterprise AI Chaos
+                Order in AI Chaos
               </span>
             </div>
           </a>
         </div>
 
         {/* Desktop Navigation Links */}
-        <div className="hidden xl:flex items-center gap-7 text-xs font-semibold text-slate-700">
+        <div className="hidden md:flex items-center gap-8 text-xs font-semibold text-slate-700">
           {navLinks.map((link) => (
             <a
               key={link.label}
@@ -79,22 +77,22 @@ export default function Navbar({ onBriefingClick }) {
         <div className="hidden sm:flex items-center gap-3">
           <button
             onClick={onBriefingClick}
-            className="px-4 py-2.5 rounded-lg text-xs font-bold text-slate-700 hover:text-slate-900 border border-slate-300 hover:border-slate-400 bg-white hover:bg-slate-50 transition-all shadow-sm"
+            className="px-4 py-2.5 rounded-xl text-xs font-bold text-slate-700 hover:text-slate-900 border border-slate-300 hover:border-slate-400 bg-white hover:bg-slate-50 transition-all shadow-xs"
           >
             Executive Dossier
           </button>
 
           <button
             onClick={onBriefingClick}
-            className="px-4 py-2.5 rounded-lg text-xs font-bold text-white bg-emerald-700 hover:bg-emerald-800 transition-all shadow-md shadow-emerald-900/10 flex items-center gap-1.5 active:scale-95"
+            className="px-4 py-2.5 rounded-xl text-xs font-bold text-white bg-slate-900 hover:bg-slate-800 transition-all shadow-md flex items-center gap-1.5 active:scale-95"
           >
-            <Lock className="w-3.5 h-3.5" />
+            <Lock className="w-3.5 h-3.5 text-emerald-400" />
             <span>Schedule CXO Briefing</span>
           </button>
         </div>
 
         {/* Mobile menu button */}
-        <div className="flex xl:hidden">
+        <div className="flex md:hidden">
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             className="p-2 rounded-lg text-slate-700 hover:text-slate-900 hover:bg-slate-100 transition"
@@ -107,7 +105,7 @@ export default function Navbar({ onBriefingClick }) {
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="xl:hidden border-b border-slate-200 bg-white px-6 py-5 space-y-4 shadow-lg">
+        <div className="md:hidden border-b border-slate-200 bg-white px-6 py-5 space-y-4 shadow-lg">
           <div className="space-y-3">
             {navLinks.map((link) => (
               <a
@@ -127,7 +125,7 @@ export default function Navbar({ onBriefingClick }) {
                 setMobileMenuOpen(false);
                 onBriefingClick();
               }}
-              className="w-full py-2.5 rounded-lg text-xs font-bold text-white bg-emerald-700 shadow-md"
+              className="w-full py-2.5 rounded-lg text-xs font-bold text-white bg-slate-900 shadow-md"
             >
               Schedule CXO Briefing
             </button>
@@ -138,7 +136,7 @@ export default function Navbar({ onBriefingClick }) {
               }}
               className="w-full py-2 rounded-lg text-xs font-semibold text-slate-700 border border-slate-300 bg-white"
             >
-              Request Architecture Whitepaper
+              Request Executive Dossier
             </button>
           </div>
         </div>

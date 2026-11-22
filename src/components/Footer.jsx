@@ -1,37 +1,37 @@
 import React from 'react';
-import { Shield, Lock, Terminal, Globe, ArrowUpRight } from 'lucide-react';
+import { Shield, Lock, Terminal, Globe, ArrowRight } from 'lucide-react';
 
 export default function Footer({ onBriefingClick }) {
   return (
     <footer className="bg-white border-t border-slate-200 text-slate-600 text-xs">
       {/* Top Pre-Footer Call to Action */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 border-b border-slate-200">
-        <div className="p-8 sm:p-12 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col lg:flex-row items-center justify-between gap-8 shadow-sm">
-          <div className="space-y-3 text-center lg:text-left max-w-2xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-300 text-emerald-800 text-xs font-mono uppercase font-bold">
-              <Shield className="w-3.5 h-3.5 text-emerald-700" />
+        <div className="p-8 sm:p-12 rounded-3xl bg-slate-900 text-white flex flex-col lg:flex-row items-center justify-between gap-8 shadow-xl">
+          <div className="space-y-2 text-center lg:text-left max-w-2xl">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-950/80 border border-emerald-500/40 text-emerald-400 text-xs font-mono uppercase font-bold">
+              <Shield className="w-3.5 h-3.5" />
               <span>Sovereignty Over Your AI Destiny</span>
             </div>
-            <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-              Bring Order to Your Enterprise AI Chaos Today
+            <h3 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
+              Win the Enterprise AI Race with Sovereign Order
             </h3>
-            <p className="text-slate-600 text-sm leading-relaxed">
-              Join Global 2000 CIOs, CISOs, and Chief Risk Officers who have replaced chaotic, unmonitored AI sprawl with NXPI sovereign cryptographic governance.
+            <p className="text-slate-300 text-sm leading-relaxed">
+              Join Global 2000 CIOs, CISOs, and General Counsels who deploy generative AI at 4x speed without ever compromising enterprise data.
             </p>
           </div>
 
           <div className="flex flex-col sm:flex-row gap-3 w-full lg:w-auto">
             <button
               onClick={onBriefingClick}
-              className="px-7 py-3.5 rounded-xl font-bold text-xs font-mono text-white bg-slate-900 hover:bg-slate-800 transition shadow-md text-center whitespace-nowrap"
+              className="px-7 py-3.5 rounded-xl font-bold text-xs font-mono text-slate-900 bg-emerald-400 hover:bg-emerald-300 transition shadow-md text-center whitespace-nowrap"
             >
-              Request CXO Architecture Briefing
+              Schedule CXO Briefing
             </button>
             <a
-              href="#simulator"
-              className="px-6 py-3.5 rounded-xl font-semibold text-xs text-slate-800 hover:text-slate-950 bg-white border border-slate-300 text-center transition shadow-sm"
+              href="#use-cases"
+              className="px-6 py-3.5 rounded-xl font-semibold text-xs text-white hover:text-slate-200 bg-slate-800 border border-slate-700 text-center transition shadow-xs"
             >
-              Interactive Simulator
+              Explore Business Cases
             </a>
           </div>
         </div>
@@ -57,7 +57,7 @@ export default function Footer({ onBriefingClick }) {
             </div>
 
             <p className="text-xs text-slate-600 leading-relaxed max-w-sm">
-              <span className="text-slate-900 font-bold">Negentropy</span> (/nɛɡˈɛntrəpi/): The physical phenomenon of bringing order out of chaos. Negentrophi engineers NXPI—the sovereign governance, air-gap, and cryptographic auditability control plane for the enterprise AI universe.
+              <span className="text-slate-900 font-bold">Negentropy</span> (/nɛɡˈɛntrəpi/): The physical creation of order out of chaos. Negentrophi engineers NXPI—the sovereign governance, air-gap, and cryptographic auditability control plane for the enterprise AI universe.
             </p>
 
             <div className="font-mono text-[11px] text-slate-500 font-semibold">
@@ -68,14 +68,14 @@ export default function Footer({ onBriefingClick }) {
           {/* Col 2 */}
           <div className="space-y-3">
             <div className="text-xs font-mono font-bold text-slate-900 uppercase tracking-wider">
-              Platform & Tech
+              Strategic Platform
             </div>
             <ul className="space-y-2 text-xs">
-              <li><a href="#pillars" className="hover:text-emerald-700 transition">Cryptographic Governance</a></li>
-              <li><a href="#pillars" className="hover:text-emerald-700 transition">Air-Gapped LLM Engine</a></li>
-              <li><a href="#pillars" className="hover:text-emerald-700 transition">Data Residency Geofencing</a></li>
-              <li><a href="#pillars" className="hover:text-emerald-700 transition">SHA-256 Audit Trail</a></li>
-              <li><a href="#architecture" className="hover:text-emerald-700 transition">Hardware Enclaves (SGX/SEV)</a></li>
+              <li><a href="#how-it-works" className="hover:text-emerald-700 transition">Unified Ingress Gateway</a></li>
+              <li><a href="#how-it-works" className="hover:text-emerald-700 transition">Air-Gapped Sovereign Compute</a></li>
+              <li><a href="#how-it-works" className="hover:text-emerald-700 transition">Continental Geofencing</a></li>
+              <li><a href="#how-it-works" className="hover:text-emerald-700 transition">SHA-256 Audit Merkle Ledger</a></li>
+              <li><a href="#how-it-works" className="hover:text-emerald-700 transition">Zero Cloud Lock-In</a></li>
             </ul>
           </div>
 
@@ -103,7 +103,7 @@ export default function Footer({ onBriefingClick }) {
               <li><button onClick={onBriefingClick} className="hover:text-emerald-700 transition text-left">Request CISO Threat Model</button></li>
               <li><button onClick={onBriefingClick} className="hover:text-emerald-700 transition text-left">Legal Counsel Dossier</button></li>
               <li><button onClick={onBriefingClick} className="hover:text-emerald-700 transition text-left">Bare-Metal Enclave Specs</button></li>
-              <li><a href="#simulator" className="hover:text-emerald-700 transition">Launch Live Simulator</a></li>
+              <li><a href="#use-cases" className="hover:text-emerald-700 transition">View Industry Use Cases</a></li>
             </ul>
           </div>
         </div>

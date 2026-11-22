@@ -1,29 +1,29 @@
 import React from 'react';
-import { ShieldCheck, Award, Lock, FileCheck, Scale, CheckCircle2, UserCheck, Check } from 'lucide-react';
+import { ShieldCheck, Award, Lock, FileCheck, Scale, CheckCircle2, UserCheck, Check, ArrowRight } from 'lucide-react';
 
 const CXO_ROLES = [
   {
-    role: 'Chief Information Officer (CIO)',
-    title: 'Eliminate AI Infrastructure Fragmentation & Skyrocketing API Invoices',
-    benefit: 'Consolidate shadow AI experiments into a single corporate control plane. Guarantee compute cost predictability and achieve complete independence from proprietary API vendor lock-in.',
-    quote: '"Before Negentrophi, our teams were silently connecting internal databases to four different public LLMs. NXPI unified everything into one sovereign, air-gapped gateway."'
+    role: 'For the Chief Information Officer (CIO)',
+    title: 'Deploy AI 4x Faster Without Infrastructure Fragmentation',
+    benefit: 'Consolidate shadow AI experiments into a single corporate gateway. Eliminate unpredictable cloud API bills and prevent vendor lock-in.',
+    quote: '"NXPI removed the friction between innovation and security. We deployed generative AI to 8,000 employees in 6 weeks without risking enterprise data."'
   },
   {
-    role: 'Chief Information Security Officer (CISO)',
-    title: 'Enforce Absolute Zero-Trust AI Perimeters & Zero Data Egress',
-    benefit: 'Prevent confidential IP exfiltration, prompt injection attacks, and unvetted model phone-homes with hardware-enforced air-gapped execution and real-time redaction.',
-    quote: '"NXPI gave us our sleep back. We have mathematical certainty that not a single byte of trade secret leaves our private data centers."'
+    role: 'For the Chief Information Security Officer (CISO)',
+    title: 'Enforce Absolute Zero-Trust & Zero Data Egress',
+    benefit: 'Prevent confidential IP exfiltration, prompt injection attacks, and unvetted model phone-homes with hardware-enforced air-gapped isolation.',
+    quote: '"With NXPI, we have mathematical certainty that not a single byte of trade secret leaves our private data centers."'
   },
   {
-    role: 'Chief Legal & Compliance Officer (CLO / GC)',
-    title: 'Guaranteed Statutory Immunity Under the EU AI Act & Sovereign Regulations',
-    benefit: 'Automatically generate courtroom-ready, cryptographically signed audit dossiers for every inference. Guarantee data residency compliance across international boundaries.',
-    quote: '"When regulators ask how our automated credit underwriting engine reached a decision, NXPI provides a tamper-proof cryptographic audit trail in seconds."'
+    role: 'For the Chief Legal Officer & General Counsel (CLO)',
+    title: 'Complete Statutory Immunity Under Global AI Regulations',
+    benefit: 'Automated cryptographic audit dossiers for every inference. Guaranteed compliance with EU AI Act Article 14 and GDPR Chapter V.',
+    quote: '"When regulators ask how our automated credit underwriting reached a decision, NXPI provides a tamper-proof cryptographic audit trail in seconds."'
   },
   {
-    role: 'Chief Executive Officer & Board (CEO)',
-    title: 'Accelerate Enterprise AI Adoption Without Betting the Company’s Valuation',
-    benefit: 'Enable enterprise teams to build bold, transformative AI workflows at full velocity while insulating the board from existential copyright, privacy, and regulatory liabilities.',
+    role: 'For the Chief Executive Officer & Board (CEO)',
+    title: 'Win the AI Race Without Risking Your Company Valuation',
+    benefit: 'Capture market share through rapid AI adoption while insulating the board from existential copyright, data privacy, and compliance liabilities.',
     quote: '"Negentrophi turned AI from an uncontrolled corporate risk into our most defensible sovereign strategic advantage."'
   }
 ];
@@ -34,44 +34,45 @@ const COMPLIANCE_BADGES = [
   { name: 'ISO/IEC 27001', level: 'Information Security Management' },
   { name: 'FedRAMP High', level: 'Federal Risk Authorization Ready' },
   { name: 'HIPAA & HITECH', level: 'Protected Health Information Sealed' },
-  { name: 'NIST AI RMF', level: 'AI Risk Management Framework 1.0' },
+  { name: 'NIST AI RMF 1.0', level: 'AI Risk Management Framework' },
 ];
 
 export default function ExecutiveTrust({ onBriefingClick }) {
   return (
-    <section id="trust" className="py-20 bg-slate-50 border-t border-slate-200">
+    <section id="trust" className="py-20 bg-white border-t border-slate-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-300 text-emerald-800 text-xs font-mono uppercase mb-4 font-bold">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-300 text-emerald-800 text-xs font-mono uppercase mb-3 font-bold">
             <Scale className="w-3.5 h-3.5 text-emerald-700" />
-            <span>Fiduciary Responsibility & Governance</span>
+            <span>BOARDROOM FIDUCIARY TRUST</span>
           </div>
 
           <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
-            Built for CXOs with Decades of Reputational Capital at Stake
+            Designed for CXOs with Decades of Trust to Protect
           </h2>
-          <p className="text-slate-600 text-base sm:text-lg mt-4 leading-relaxed">
-            Enterprise leaders over 40 understand that a single unvetted technology breach can destroy decades of corporate trust. NXPI is designed with institutional rigor, mathematical proof, and uncompromising governance.
+          <p className="text-slate-600 text-base sm:text-lg mt-3 leading-relaxed">
+            A single unvetted technology breach can destroy decades of corporate trust. NXPI brings mathematical proof and institutional rigor to your AI roadmap.
           </p>
         </div>
 
         {/* CXO Persona Alignment Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-14">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
           {CXO_ROLES.map((cxo, idx) => (
             <div
               key={idx}
-              className="p-8 rounded-2xl bg-white border border-slate-200 shadow-sm flex flex-col justify-between"
+              className="p-6 sm:p-8 rounded-2xl bg-slate-50/70 border border-slate-200 shadow-xs flex flex-col justify-between hover:border-slate-300 transition"
             >
               <div>
-                <div className="inline-block px-3 py-1 rounded-md bg-emerald-50 border border-emerald-200 font-mono text-xs text-emerald-800 font-bold mb-3">
+                <div className="inline-block px-3 py-1 rounded-md bg-white border border-slate-200 font-mono text-xs text-emerald-800 font-bold mb-3 shadow-2xs">
                   {cxo.role}
                 </div>
-                <h3 className="text-xl font-bold text-slate-900 mb-3">{cxo.title}</h3>
-                <p className="text-sm text-slate-600 leading-relaxed mb-6">{cxo.benefit}</p>
+                <h3 className="text-lg font-bold text-slate-900 mb-2">{cxo.title}</h3>
+                <p className="text-xs text-slate-600 leading-relaxed mb-6">{cxo.benefit}</p>
               </div>
 
-              <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 italic text-xs text-slate-700 font-medium">
+              <div className="p-4 rounded-xl bg-white border border-slate-200 italic text-xs text-slate-700 font-medium shadow-2xs">
                 {cxo.quote}
               </div>
             </div>
@@ -79,16 +80,16 @@ export default function ExecutiveTrust({ onBriefingClick }) {
         </div>
 
         {/* Institutional Compliance Seals */}
-        <div className="p-8 rounded-2xl bg-white border border-slate-200 shadow-sm text-center">
+        <div className="p-8 rounded-3xl bg-slate-50 border border-slate-200 text-center">
           <div className="text-xs font-mono uppercase tracking-wider text-slate-500 font-bold mb-6">
             Institutional Compliance & Security Attestations
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
             {COMPLIANCE_BADGES.map((b, i) => (
               <div
                 key={i}
-                className="p-4 rounded-xl bg-slate-50 border border-slate-200 flex flex-col items-center justify-center text-center space-y-1.5"
+                className="p-4 rounded-2xl bg-white border border-slate-200 flex flex-col items-center justify-center text-center space-y-1.5 shadow-2xs"
               >
                 <Award className="w-5 h-5 text-emerald-700" />
                 <div className="text-xs font-bold text-slate-900 font-mono">{b.name}</div>
@@ -98,15 +99,17 @@ export default function ExecutiveTrust({ onBriefingClick }) {
           </div>
 
           <div className="mt-8 pt-6 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-slate-600 font-medium">
-            <span>Audit-ready SOC 2 Type II reports and EU AI Act conformity documentation available under NDA.</span>
+            <span>Audit-ready SOC 2 Type II reports and EU AI Act conformity dossiers available under mutual NDA.</span>
             <button
               onClick={onBriefingClick}
-              className="text-emerald-700 hover:text-emerald-900 font-bold whitespace-nowrap"
+              className="text-emerald-800 hover:text-emerald-950 font-bold flex items-center gap-1.5 whitespace-nowrap"
             >
-              Request Compliance Dossier →
+              <span>Request Compliance Pack</span>
+              <ArrowRight className="w-3.5 h-3.5" />
             </button>
           </div>
         </div>
+
       </div>
     </section>
   );

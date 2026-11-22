@@ -1,165 +1,161 @@
-import React, { useState } from 'react';
-import { AlertOctagon, Flame, FileWarning, Globe2, ShieldX, ArrowRight, ShieldCheck, CheckCircle2 } from 'lucide-react';
+import React from 'react';
+import { TrendingDown, AlertTriangle, ShieldCheck, ArrowRight, XCircle, CheckCircle2, Flame, Lock } from 'lucide-react';
 
-const ENTROPY_RISKS = [
-  {
-    id: 'shadow-ai',
-    title: 'Shadow AI & Departmental Fragmentation',
-    icon: Flame,
-    color: 'bg-rose-50 border-rose-200 text-rose-700',
-    cxoConcern: 'CIO & CISO Vulnerability',
-    summary: 'Every department (FinOps, Engineering, Legal, Marketing) is quietly adopting disparate public LLM endpoints and autonomous agents without central oversight.',
-    metrics: '82% of enterprise AI interactions are unmonitored by IT security',
-    impact: 'Loss of intellectual property, unvetted API contracts, and unmanaged attack surfaces.',
-    nxpiRemedy: 'NXPI Unified AI Gateway intercepts all enterprise inference pipelines into a single sovereign control plane with zero latency overhead.'
-  },
-  {
-    id: 'residency',
-    title: 'Data Sovereignty & Cross-Border Violations',
-    icon: Globe2,
-    color: 'bg-amber-50 border-amber-200 text-amber-700',
-    cxoConcern: 'Chief Legal Officer & General Counsel',
-    summary: 'Cloud AI vendors routinely bounce enterprise prompt payloads and embeddings across continental data centers for load balancing, violating national sovereignty laws.',
-    metrics: 'Up to €35M or 7% global turnover fines under EU AI Act & GDPR',
-    impact: 'Catastrophic statutory penalties, revocation of operating licenses, and personal fiduciary liability.',
-    nxpiRemedy: 'Hardware-enforced Geo-Fencing guarantees model weights and training datasets never cross declared geographic borders.'
-  },
-  {
-    id: 'audit-deficit',
-    title: 'The Black Box Audit & Traceability Void',
-    icon: FileWarning,
-    color: 'bg-orange-50 border-orange-200 text-orange-700',
-    cxoConcern: 'Chief Risk Officer & Compliance Audit',
-    summary: 'When an AI system approves an unauthorized financial trade or hallucinates clinical patient guidance, current systems cannot mathematically prove how or why it occurred.',
-    metrics: '0% cryptographic proof in 94% of legacy enterprise LLM integrations',
-    impact: 'Uninsurable liabilities, failed SOC 2 / FedRAMP compliance, and indefensible court depositions.',
-    nxpiRemedy: 'Immutable Token-Level Provenance stamps every prompt, weight version, and model response with a tamper-proof cryptographic ledger hash.'
-  },
-  {
-    id: 'cloud-egress',
-    title: 'Public Cloud Egress & Model Exploitation',
-    icon: ShieldX,
-    color: 'bg-rose-50 border-rose-200 text-rose-700',
-    cxoConcern: 'CEO & Board of Directors',
-    summary: 'Transmitting company secrets, R&D formulas, and customer PII to external proprietary AI companies permanently exposes critical trade secrets to third-party retention.',
-    metrics: '43% of surveyed enterprises reported sensitive code leaks to external LLMs',
-    impact: 'Permanent dilution of competitive moat and corporate espionage exposure.',
-    nxpiRemedy: 'Military-Grade Air-Gap Architecture runs state-of-the-art open weights in totally isolated on-premise enclaves with zero external internet routing.'
-  }
-];
-
-export default function EntropyCrisisSection() {
-  const [activeTab, setActiveTab] = useState(ENTROPY_RISKS[0]);
-
+export default function EntropyCrisisSection({ onBriefingClick }) {
   return (
-    <section id="entropy-crisis" className="py-20 bg-slate-50 border-t border-slate-200">
+    <section id="ai-race" className="py-20 bg-slate-50 border-t border-slate-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-50 border border-rose-200 text-rose-800 text-xs font-mono uppercase mb-4 font-bold">
-            <AlertOctagon className="w-3.5 h-3.5 text-rose-600" />
-            <span>The Enterprise AI Entropy Crisis</span>
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-200/80 border border-slate-300 text-slate-800 text-xs font-mono uppercase mb-3 font-bold">
+            <span>THE CXO STRATEGIC DILEMMA</span>
           </div>
 
           <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
-            Why Enterprise Leaders Face Severe Exposure in AI Adoption
+            Three Paths in the Enterprise AI Race
           </h2>
-          <p className="text-slate-600 text-base sm:text-lg mt-4 leading-relaxed">
-            In thermodynamics, <span className="text-slate-900 font-semibold">entropy</span> is the measure of uncontrolled disorder. In the enterprise, unconstrained AI deployment creates regulatory fines, forensic blindness, and data exfiltration.
+          <p className="text-slate-600 text-base sm:text-lg mt-3 leading-relaxed">
+            Every Fortune 500 board faces the same question: <span className="font-semibold text-slate-900">How do we capture AI value without gambling our enterprise data?</span>
           </p>
         </div>
 
-        {/* 4 Risk Pillars Interactive Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* Left Column: Risk Selector Tabs */}
-          <div className="lg:col-span-5 space-y-3">
-            {ENTROPY_RISKS.map((risk) => {
-              const Icon = risk.icon;
-              const isSelected = activeTab.id === risk.id;
-
-              return (
-                <button
-                  key={risk.id}
-                  onClick={() => setActiveTab(risk)}
-                  className={`w-full text-left p-4 rounded-xl border transition-all flex items-start gap-3.5 ${
-                    isSelected
-                      ? 'bg-white border-rose-500 shadow-md ring-1 ring-rose-500/20'
-                      : 'bg-white/60 border-slate-200 hover:bg-white hover:border-slate-300'
-                  }`}
-                >
-                  <div className={`p-2.5 rounded-lg border ${risk.color} mt-0.5`}>
-                    <Icon className="w-4 h-4" />
-                  </div>
-
-                  <div className="flex-1">
-                    <div className="flex items-center justify-between">
-                      <span className="text-xs font-mono text-rose-700 uppercase font-bold">
-                        {risk.cxoConcern}
-                      </span>
-                      {isSelected && (
-                        <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-rose-100 text-rose-800 font-bold">
-                          ACTIVE THREAT
-                        </span>
-                      )}
-                    </div>
-                    <div className="text-sm font-bold text-slate-900 mt-1">{risk.title}</div>
-                    <p className="text-xs text-slate-500 mt-1 line-clamp-1">{risk.summary}</p>
-                  </div>
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Right Column: Deep Diagnostic Card */}
-          <div className="lg:col-span-7">
-            <div className="p-6 sm:p-8 rounded-2xl bg-white border border-slate-200 shadow-lg relative overflow-hidden">
-              {/* Header Indicator */}
-              <div className="flex items-center justify-between pb-4 mb-6 border-b border-slate-200 font-mono text-xs">
-                <div className="flex items-center gap-2 text-rose-700 font-bold">
-                  <span className="w-2 h-2 rounded-full bg-rose-600 animate-ping" />
-                  <span>CRITICAL VULNERABILITY AUDIT #{activeTab.id.toUpperCase()}</span>
-                </div>
-                <span className="text-slate-500 font-medium">STATUTORY RISK: TIER-1</span>
+        {/* 3 Paths Visual Comparison Cards */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+          
+          {/* Path 1: Paralysis */}
+          <div className="p-6 rounded-2xl bg-white border border-slate-200 shadow-sm flex flex-col justify-between hover:border-slate-300 transition">
+            <div>
+              <div className="flex items-center justify-between mb-4">
+                <span className="text-xs font-mono font-bold text-slate-500 uppercase">PATH 01</span>
+                <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-slate-100 text-slate-700">
+                  DEFENSIVE PARALYSIS
+                </span>
               </div>
 
-              {/* Threat Detail */}
-              <h3 className="text-2xl font-bold text-slate-900 mb-3">{activeTab.title}</h3>
-              <p className="text-slate-700 text-sm leading-relaxed mb-6">{activeTab.summary}</p>
-
-              {/* Threat Stat Box */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
-                <div className="p-4 rounded-xl bg-slate-50 border border-slate-200">
-                  <span className="text-slate-500 text-xs font-mono uppercase font-semibold">Statutory & Metric Threat</span>
-                  <div className="text-sm font-bold text-rose-700 mt-1">{activeTab.metrics}</div>
-                </div>
-
-                <div className="p-4 rounded-xl bg-slate-50 border border-slate-200">
-                  <span className="text-slate-500 text-xs font-mono uppercase font-semibold">Direct Boardroom Impact</span>
-                  <div className="text-sm font-bold text-slate-800 mt-1">{activeTab.impact}</div>
-                </div>
+              <div className="w-12 h-12 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center mb-4">
+                <Lock className="w-6 h-6" />
               </div>
 
-              {/* The Negentrophi Order Intervention */}
-              <div className="p-5 rounded-xl bg-emerald-50 border border-emerald-300">
-                <div className="flex items-center gap-2 text-emerald-800 text-xs font-mono uppercase font-bold mb-2">
-                  <ShieldCheck className="w-4 h-4 text-emerald-700" />
-                  <span>The Negentrophi Resolution: NXPI Sovereign Control</span>
-                </div>
-                <p className="text-slate-800 text-sm leading-relaxed">
-                  {activeTab.nxpiRemedy}
-                </p>
+              <h3 className="text-xl font-bold text-slate-900 mb-2">Block AI Out of Fear</h3>
+              <p className="text-xs text-slate-600 leading-relaxed mb-6">
+                CISO and Legal freeze AI pilots to protect company data. Innovation halts while teams wait for governance frameworks.
+              </p>
 
-                <div className="mt-4 pt-3 border-t border-emerald-200 flex items-center justify-between text-xs text-emerald-800 font-mono font-medium">
-                  <span className="flex items-center gap-1.5">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-700" />
-                    Zero-Trust Cryptographic Enforcement
-                  </span>
-                  <span className="text-slate-500">Latency: &lt; 0.5ms</span>
+              {/* Visual Impact Box */}
+              <div className="p-4 rounded-xl bg-slate-50 border border-slate-100 space-y-2 mb-6">
+                <div className="flex items-center gap-2 text-xs text-slate-700">
+                  <XCircle className="w-4 h-4 text-slate-400 flex-shrink-0" />
+                  <span>Competitors capture market velocity</span>
+                </div>
+                <div className="flex items-center gap-2 text-xs text-slate-700">
+                  <XCircle className="w-4 h-4 text-slate-400 flex-shrink-0" />
+                  <span>Employees secretly use personal AI</span>
+                </div>
+                <div className="flex items-center gap-2 text-xs text-slate-700">
+                  <XCircle className="w-4 h-4 text-slate-400 flex-shrink-0" />
+                  <span>Board questions slow innovation</span>
                 </div>
               </div>
             </div>
+
+            <div className="pt-4 border-t border-slate-100 flex items-center justify-between font-mono text-xs text-slate-500">
+              <span>BUSINESS RESULT:</span>
+              <span className="font-bold text-slate-800">Market Share Loss</span>
+            </div>
           </div>
+
+          {/* Path 2: Reckless Chaos */}
+          <div className="p-6 rounded-2xl bg-rose-50/50 border border-rose-200 shadow-sm flex flex-col justify-between hover:border-rose-300 transition">
+            <div>
+              <div className="flex items-center justify-between mb-4">
+                <span className="text-xs font-mono font-bold text-rose-700 uppercase">PATH 02</span>
+                <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-rose-100 text-rose-800">
+                  UNCHECKED CHAOS
+                </span>
+              </div>
+
+              <div className="w-12 h-12 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center mb-4">
+                <Flame className="w-6 h-6" />
+              </div>
+
+              <h3 className="text-xl font-bold text-slate-900 mb-2">Deploy AI Without Guardrails</h3>
+              <p className="text-xs text-slate-600 leading-relaxed mb-6">
+                Departments freely adopt fragmented public LLMs. Proprietary source code and customer data are pumped into cloud APIs.
+              </p>
+
+              {/* Visual Impact Box */}
+              <div className="p-4 rounded-xl bg-white border border-rose-200 space-y-2 mb-6">
+                <div className="flex items-center gap-2 text-xs text-rose-900">
+                  <AlertTriangle className="w-4 h-4 text-rose-600 flex-shrink-0" />
+                  <span>Crown-jewel IP leaks to public models</span>
+                </div>
+                <div className="flex items-center gap-2 text-xs text-rose-900">
+                  <AlertTriangle className="w-4 h-4 text-rose-600 flex-shrink-0" />
+                  <span>€35M+ statutory fines under EU AI Act</span>
+                </div>
+                <div className="flex items-center gap-2 text-xs text-rose-900">
+                  <AlertTriangle className="w-4 h-4 text-rose-600 flex-shrink-0" />
+                  <span>Personal fiduciary liability for CXOs</span>
+                </div>
+              </div>
+            </div>
+
+            <div className="pt-4 border-t border-rose-200 flex items-center justify-between font-mono text-xs text-rose-700">
+              <span>BUSINESS RESULT:</span>
+              <span className="font-bold text-rose-800">Catastrophic Leakage</span>
+            </div>
+          </div>
+
+          {/* Path 3: Governed Velocity (NXPI) */}
+          <div className="p-6 rounded-2xl bg-white border-2 border-emerald-600 shadow-md flex flex-col justify-between relative ring-4 ring-emerald-600/10">
+            {/* Top highlight badge */}
+            <div className="absolute -top-3 left-6 px-3 py-0.5 rounded-full bg-emerald-700 text-white font-mono text-[10px] font-bold uppercase tracking-wider">
+              THE CXO STRATEGIC WINNER
+            </div>
+
+            <div>
+              <div className="flex items-center justify-between mb-4 mt-1">
+                <span className="text-xs font-mono font-bold text-emerald-800 uppercase">PATH 03</span>
+                <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-emerald-100 text-emerald-800 border border-emerald-300">
+                  GOVERNED VELOCITY
+                </span>
+              </div>
+
+              <div className="w-12 h-12 rounded-xl bg-slate-900 text-emerald-400 flex items-center justify-center mb-4 shadow-sm">
+                <ShieldCheck className="w-6 h-6" />
+              </div>
+
+              <h3 className="text-xl font-bold text-slate-900 mb-2">The Negentrophi / NXPI Standard</h3>
+              <p className="text-xs text-slate-600 leading-relaxed mb-6">
+                Deploy state-of-the-art AI inside sovereign air-gapped enclaves with pre-approved guardrails and cryptographic auditability.
+              </p>
+
+              {/* Visual Impact Box */}
+              <div className="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200 space-y-2 mb-6">
+                <div className="flex items-center gap-2 text-xs text-emerald-950 font-medium">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-700 flex-shrink-0" />
+                  <span>4x faster deployment across all BUs</span>
+                </div>
+                <div className="flex items-center gap-2 text-xs text-emerald-950 font-medium">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-700 flex-shrink-0" />
+                  <span>100% data sovereignty & zero egress</span>
+                </div>
+                <div className="flex items-center gap-2 text-xs text-emerald-950 font-medium">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-700 flex-shrink-0" />
+                  <span>Full statutory regulatory immunity</span>
+                </div>
+              </div>
+            </div>
+
+            <div className="pt-4 border-t border-emerald-200 flex items-center justify-between font-mono text-xs text-emerald-800">
+              <span>BUSINESS RESULT:</span>
+              <span className="font-bold text-emerald-900">Market Leadership</span>
+            </div>
+          </div>
+
         </div>
+
       </div>
     </section>
   );
