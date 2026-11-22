@@ -4,18 +4,18 @@ import { Shield, Lock, Terminal, Globe, ArrowRight } from 'lucide-react';
 export default function Footer({ onBriefingClick }) {
   return (
     <footer className="bg-white border-t border-slate-200 text-slate-600 text-xs">
-      {/* Top Pre-Footer Call to Action */}
+      {/* Top Pre-Footer Call to Action (Bright Executive Theme) */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 border-b border-slate-200">
-        <div className="p-8 sm:p-12 rounded-3xl bg-slate-900 text-white flex flex-col lg:flex-row items-center justify-between gap-8 shadow-xl">
+        <div className="p-8 sm:p-12 rounded-3xl bg-gradient-to-br from-white via-emerald-50/40 to-slate-50 text-slate-900 border border-slate-200 flex flex-col lg:flex-row items-center justify-between gap-8 shadow-sm">
           <div className="space-y-2 text-center lg:text-left max-w-2xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-950/80 border border-emerald-500/40 text-emerald-400 text-xs font-mono uppercase font-bold">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-100/80 border border-emerald-300 text-emerald-800 text-xs font-mono uppercase font-bold">
               <Shield className="w-3.5 h-3.5" />
               <span>Sovereignty Over Your AI Destiny</span>
             </div>
-            <h3 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
+            <h3 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">
               Win the Enterprise AI Race with Sovereign Order
             </h3>
-            <p className="text-slate-300 text-sm leading-relaxed">
+            <p className="text-slate-600 text-sm leading-relaxed">
               Join Global 2000 CIOs, CISOs, and General Counsels who deploy generative AI at 4x speed without ever compromising enterprise data.
             </p>
           </div>
@@ -23,13 +23,13 @@ export default function Footer({ onBriefingClick }) {
           <div className="flex flex-col sm:flex-row gap-3 w-full lg:w-auto">
             <button
               onClick={onBriefingClick}
-              className="px-7 py-3.5 rounded-xl font-bold text-xs font-mono text-slate-900 bg-emerald-400 hover:bg-emerald-300 transition shadow-md text-center whitespace-nowrap"
+              className="px-7 py-3.5 rounded-xl font-bold text-xs font-mono text-white bg-emerald-600 hover:bg-emerald-700 transition shadow-sm text-center whitespace-nowrap active:scale-95"
             >
               Schedule CXO Briefing
             </button>
             <a
               href="#section-1"
-              className="px-6 py-3.5 rounded-xl font-semibold text-xs text-white hover:text-slate-200 bg-slate-800 border border-slate-700 text-center transition shadow-xs"
+              className="px-6 py-3.5 rounded-xl font-semibold text-xs text-slate-800 hover:text-slate-950 bg-white border border-slate-300 text-center transition shadow-xs hover:bg-slate-50"
             >
               Explore 4 Platform Pillars
             </a>
@@ -43,8 +43,8 @@ export default function Footer({ onBriefingClick }) {
           {/* Brand Col */}
           <div className="lg:col-span-2 space-y-4">
             <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-xl bg-slate-900 flex items-center justify-center shadow-md">
-                <div className="w-4 h-4 rounded-sm border border-emerald-400 rotate-45 transform bg-emerald-400/20" />
+              <div className="w-9 h-9 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center shadow-xs">
+                <div className="w-4 h-4 rounded-sm border border-emerald-600 rotate-45 transform bg-emerald-600/20" />
               </div>
               <div className="flex items-center gap-2">
                 <span className="font-extrabold text-lg text-slate-900 font-sans tracking-tight">

@@ -17,11 +17,11 @@ export default function Navbar({ onBriefingClick }) {
         {/* Brand Logo */}
         <div className="flex items-center gap-3.5">
           <a href="#" className="flex items-center gap-3 group">
-            <div className="w-10 h-10 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-center shadow-md">
+            <div className="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center shadow-xs">
               <div className="relative w-5 h-5">
-                <div className="absolute inset-0 rounded-sm border border-emerald-400 rotate-45 transform"></div>
-                <div className="absolute inset-1 rounded-sm border border-teal-300 rotate-12 transform"></div>
-                <div className="absolute inset-2 bg-emerald-400 rounded-full"></div>
+                <div className="absolute inset-0 rounded-sm border border-emerald-600 rotate-45 transform"></div>
+                <div className="absolute inset-1 rounded-sm border border-teal-500 rotate-12 transform"></div>
+                <div className="absolute inset-2 bg-emerald-600 rounded-full"></div>
               </div>
             </div>
 
@@ -66,9 +66,9 @@ export default function Navbar({ onBriefingClick }) {
 
           <button
             onClick={onBriefingClick}
-            className="px-4 py-2.5 rounded-lg text-xs font-bold text-white bg-slate-900 hover:bg-slate-800 transition-all shadow-md flex items-center gap-1.5 active:scale-95"
+            className="px-4 py-2.5 rounded-lg text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700 transition-all shadow-sm flex items-center gap-1.5 active:scale-95"
           >
-            <Lock className="w-3.5 h-3.5 text-emerald-400" />
+            <Lock className="w-3.5 h-3.5 text-white" />
             <span>Schedule CXO Briefing</span>
           </button>
         </div>
