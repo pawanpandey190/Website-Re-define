@@ -1,56 +1,40 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { 
   Globe2, Shield, Radio, ShieldCheck, 
   ArrowRight, Lock, CheckCircle2, Server, Cpu, Database, 
-  Scale, AlertTriangle, Eye, Zap, Layers, RefreshCw, Key, Network, X, Pin, Sparkles
+  Scale, AlertTriangle, Eye, Zap, Layers, RefreshCw, Key, Network, X, Sparkles, ExternalLink
 } from 'lucide-react';
 
 export default function PlatformPillars({ onBriefingClick }) {
-  // Currently active pillar window: 'residency' | 'sovereignty' | 'airgap' | 'governance' | null
-  const [activeWindowPillar, setActiveWindowPillar] = useState(null);
-  const [isPinned, setIsPinned] = useState(false);
+  // Modal window opens strictly ON CLICK: 'residency' | 'sovereignty' | 'airgap' | 'governance' | null
+  const [activeWindow, setActiveWindow] = useState(null);
 
-  // Sub-tabs inside each window
+  // Sub-tabs inside the full details window
   const [selectedRegion, setSelectedRegion] = useState('frankfurt');
   const [selectedModel, setSelectedModel] = useState('deepseek');
   const [selectedDiode, setSelectedDiode] = useState('optical');
   const [selectedFilter, setSelectedFilter] = useState('pii');
 
-  const timeoutRef = useRef(null);
+  // Close window on Escape key
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') setActiveWindow(null);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, []);
 
-  // Handle automatic window appearance on hover with smooth debouncing
-  const handlePillarMouseEnter = (pillarKey) => {
-    if (timeoutRef.current) clearTimeout(timeoutRef.current);
-    if (!isPinned) {
-      setActiveWindowPillar(pillarKey);
+  // Prevent background scrolling when window is open
+  useEffect(() => {
+    if (activeWindow) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = 'unset';
     }
-  };
-
-  const handlePillarMouseLeave = () => {
-    if (timeoutRef.current) clearTimeout(timeoutRef.current);
-    if (!isPinned) {
-      timeoutRef.current = setTimeout(() => {
-        setActiveWindowPillar(null);
-      }, 350); // Generous buffer so user can easily move mouse into the window
-    }
-  };
-
-  const handleWindowMouseEnter = () => {
-    if (timeoutRef.current) clearTimeout(timeoutRef.current);
-  };
-
-  const handleWindowMouseLeave = () => {
-    if (!isPinned) {
-      timeoutRef.current = setTimeout(() => {
-        setActiveWindowPillar(null);
-      }, 250);
-    }
-  };
-
-  const closeWindow = () => {
-    setIsPinned(false);
-    setActiveWindowPillar(null);
-  };
+    return () => {
+      document.body.style.overflow = 'unset';
+    };
+  }, [activeWindow]);
 
   // Pillar 1: Data Residency Data
   const residencyData = {
@@ -60,7 +44,7 @@ export default function PlatformPillars({ onBriefingClick }) {
       jurisdiction: 'Germany (EU-West)',
       encryption: 'AES-256-GCM + Kyber-1024 Post-Quantum',
       specs: [
-        'Hardware geofence prevents cross-border internet routing',
+        'Hardware geofence prevents cross-border internet transit hops',
         'Directly hosted on German bare-metal sovereign clusters',
         'Full compliance with GDPR Articles 44-49 statutory mandates',
         '0.00 bytes data transit outside Federal Republic boundaries'
@@ -198,98 +182,82 @@ export default function PlatformPillars({ onBriefingClick }) {
   };
 
   return (
-    <div className="w-full bg-[#f8fafc] text-slate-900 font-sans relative">
+    <div className="w-full bg-[#f8fafc] text-slate-900 font-sans">
 
       {/* =====================================================================
-          AUTOMATIC POPUP WINDOW (Appears when mouse is over any pillar)
-          100% Bright Executive Theme, Zero Dark Backgrounds
+          CLICK-TRIGGERED EXECUTIVE WINDOW MODAL
+          Appears smoothly with high-end fade & scale animation
           ===================================================================== */}
-      {activeWindowPillar && (
+      {activeWindow && (
         <div 
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/20 backdrop-blur-sm animate-in fade-in duration-150"
-          onMouseEnter={handleWindowMouseEnter}
-          onMouseLeave={handleWindowMouseLeave}
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-slate-900/30 backdrop-blur-md transition-opacity duration-300 animate-in fade-in"
+          onClick={() => setActiveWindow(null)}
         >
-          {/* Executive Window Container */}
-          <div className="relative w-full max-w-4xl rounded-2xl bg-white border-2 border-slate-300 shadow-2xl overflow-hidden ring-1 ring-slate-900/10">
-            
-            {/* Window Title Bar */}
+          {/* Modal Window Container */}
+          <div 
+            className="relative w-full max-w-5xl rounded-3xl bg-white border border-slate-300 shadow-2xl overflow-hidden transition-all duration-300 animate-in zoom-in-95"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Window Top Title Bar */}
             <div className="px-6 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between select-none">
               <div className="flex items-center gap-3">
                 <div className="flex items-center gap-1.5">
-                  <span className="w-3 h-3 rounded-full bg-rose-400" />
-                  <span className="w-3 h-3 rounded-full bg-amber-400" />
-                  <span className="w-3 h-3 rounded-full bg-emerald-500" />
+                  <span className="w-3.5 h-3.5 rounded-full bg-rose-400" />
+                  <span className="w-3.5 h-3.5 rounded-full bg-amber-400" />
+                  <span className="w-3.5 h-3.5 rounded-full bg-emerald-500" />
                 </div>
-                <div className="flex items-center gap-2 ml-2">
-                  <span className="text-xs font-mono font-bold text-slate-800 uppercase tracking-wider">
-                    {activeWindowPillar === 'residency' && 'PILLAR 01: DATA RESIDENCY ARCHITECTURAL WINDOW'}
-                    {activeWindowPillar === 'sovereignty' && 'PILLAR 02: SOVEREIGNTY MODEL MATRIX WINDOW'}
-                    {activeWindowPillar === 'airgap' && 'PILLAR 03: AIR GAP HARDWARE ATTESTATION WINDOW'}
-                    {activeWindowPillar === 'governance' && 'PILLAR 04: GOVERNANCE POLICY FIREWALL WINDOW'}
-                  </span>
-                </div>
+                <span className="text-xs font-mono font-bold text-slate-800 tracking-wider uppercase ml-2">
+                  {activeWindow === 'residency' && 'PILLAR 01 / FULL SPECIFICATION WINDOW: DATA RESIDENCY'}
+                  {activeWindow === 'sovereignty' && 'PILLAR 02 / FULL SPECIFICATION WINDOW: SOVEREIGNTY'}
+                  {activeWindow === 'airgap' && 'PILLAR 03 / FULL SPECIFICATION WINDOW: AIR GAP SOLUTION'}
+                  {activeWindow === 'governance' && 'PILLAR 04 / FULL SPECIFICATION WINDOW: GOVERNANCE'}
+                </span>
               </div>
 
-              <div className="flex items-center gap-2">
-                <button
-                  onClick={() => setIsPinned(!isPinned)}
-                  className={`px-2.5 py-1 rounded-lg text-[11px] font-mono font-bold flex items-center gap-1 transition ${
-                    isPinned 
-                      ? 'bg-emerald-100 text-emerald-800 border border-emerald-300' 
-                      : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-100'
-                  }`}
-                  title={isPinned ? 'Window is pinned open' : 'Pin window to keep open'}
-                >
-                  <Pin className="w-3 h-3" />
-                  <span>{isPinned ? 'PINNED' : 'PIN'}</span>
-                </button>
-
-                <button
-                  onClick={closeWindow}
-                  className="p-1.5 rounded-lg text-slate-400 hover:text-slate-800 hover:bg-slate-200 transition"
-                  title="Close Window (Esc)"
-                >
-                  <X className="w-4 h-4" />
-                </button>
-              </div>
+              <button
+                onClick={() => setActiveWindow(null)}
+                className="p-1.5 rounded-xl text-slate-500 hover:text-slate-900 hover:bg-slate-200 transition"
+                title="Close Window (Esc)"
+              >
+                <X className="w-5 h-5" />
+              </button>
             </div>
 
-            {/* Window Body: Full Details of the Active Pillar */}
-            <div className="p-6 sm:p-8 max-h-[82vh] overflow-y-auto bg-white">
+            {/* Window Content Body */}
+            <div className="p-6 sm:p-10 max-h-[82vh] overflow-y-auto bg-white space-y-6">
               
-              {/* ----------------- DATA RESIDENCY WINDOW ----------------- */}
-              {activeWindowPillar === 'residency' && (
+              {/* ---------------- 01. DATA RESIDENCY MODAL ---------------- */}
+              {activeWindow === 'residency' && (
                 <div className="space-y-6">
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-5">
                     <div>
                       <div className="text-xs font-mono font-bold text-emerald-700 uppercase">
                         Continental Geofencing & National Sovereignty
                       </div>
-                      <h3 className="text-2xl font-black text-slate-900 mt-0.5">
+                      <h3 className="text-2xl sm:text-3xl font-black text-slate-900 mt-1">
                         Hardware-Enforced Continental Data Residency
                       </h3>
                     </div>
-                    <div className="px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-mono font-bold self-start sm:self-auto">
-                      0.00 BYTES CROSS-BORDER TRANSIT
+                    <div className="px-4 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-mono font-bold self-start sm:self-auto shadow-xs">
+                      0.00 BYTES CROSS-BORDER LEAKAGE
                     </div>
                   </div>
 
-                  {/* Regional Citadels Selector Tabs */}
+                  {/* Region Selector Tabs */}
                   <div>
                     <label className="block text-xs font-mono text-slate-500 font-bold mb-2">
                       SELECT REGIONAL ENCLAVE CITADEL TO INSPECT:
                     </label>
-                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                       {Object.entries(residencyData).map(([key, item]) => {
                         const isSelected = selectedRegion === key;
                         return (
                           <button
                             key={key}
                             onClick={() => setSelectedRegion(key)}
-                            className={`p-3 rounded-xl border text-left transition ${
+                            className={`p-3.5 rounded-xl border text-left transition ${
                               isSelected
-                                ? 'bg-emerald-50/80 border-emerald-600 ring-2 ring-emerald-500/20'
+                                ? 'bg-emerald-50 border-emerald-600 ring-2 ring-emerald-500/20 shadow-xs'
                                 : 'bg-slate-50 border-slate-200 hover:border-slate-300'
                             }`}
                           >
@@ -301,25 +269,25 @@ export default function PlatformPillars({ onBriefingClick }) {
                     </div>
                   </div>
 
-                  {/* Active Citadel Detailed Dossier */}
-                  <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-4">
+                  {/* Selected Citadel Specifications */}
+                  <div className="p-6 rounded-2xl bg-slate-50 border border-slate-200 space-y-4">
                     <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
                       <div>
-                        <div className="text-base font-bold text-slate-900">
+                        <div className="text-lg font-bold text-slate-900">
                           {residencyData[selectedRegion].name}
                         </div>
                         <div className="text-xs font-mono text-slate-600 mt-0.5">
                           Jurisdiction: <strong className="text-slate-900">{residencyData[selectedRegion].jurisdiction}</strong>
                         </div>
                       </div>
-                      <div className="text-xs font-mono text-emerald-800 bg-white px-3 py-1 rounded-lg border border-slate-200">
+                      <div className="text-xs font-mono text-emerald-800 bg-white px-3 py-1.5 rounded-lg border border-slate-200 shadow-xs">
                         {residencyData[selectedRegion].encryption}
                       </div>
                     </div>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
                       {residencyData[selectedRegion].specs.map((spec, i) => (
-                        <div key={i} className="flex items-start gap-2.5 p-3 rounded-xl bg-white border border-slate-200">
+                        <div key={i} className="flex items-start gap-2.5 p-3 rounded-xl bg-white border border-slate-200 shadow-xs">
                           <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
                           <span className="text-xs text-slate-700 leading-relaxed font-medium">{spec}</span>
                         </div>
@@ -327,35 +295,34 @@ export default function PlatformPillars({ onBriefingClick }) {
                     </div>
                   </div>
 
-                  {/* Window Bottom Actions */}
                   <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-slate-100">
                     <span className="text-xs font-mono text-slate-500">
                       Guaranteed by cryptographically signed Hardware Geofence Enclaves.
                     </span>
                     <button
                       onClick={onBriefingClick}
-                      className="w-full sm:w-auto px-6 py-2.5 rounded-xl text-xs font-mono font-bold text-white bg-emerald-600 hover:bg-emerald-700 transition shadow-sm flex items-center justify-center gap-2 active:scale-95"
+                      className="w-full sm:w-auto px-7 py-3 rounded-xl text-xs font-mono font-bold text-white bg-emerald-600 hover:bg-emerald-700 transition shadow-sm flex items-center justify-center gap-2 active:scale-95"
                     >
-                      <Lock className="w-3.5 h-3.5" />
+                      <Lock className="w-4 h-4" />
                       <span>Lock In Residency SLA</span>
                     </button>
                   </div>
                 </div>
               )}
 
-              {/* ----------------- SOVEREIGNTY WINDOW ----------------- */}
-              {activeWindowPillar === 'sovereignty' && (
+              {/* ---------------- 02. SOVEREIGNTY MODAL ---------------- */}
+              {activeWindow === 'sovereignty' && (
                 <div className="space-y-6">
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-5">
                     <div>
                       <div className="text-xs font-mono font-bold text-blue-700 uppercase">
                         Zero Vendor Lock-In & Model Autonomy
                       </div>
-                      <h3 className="text-2xl font-black text-slate-900 mt-0.5">
+                      <h3 className="text-2xl sm:text-3xl font-black text-slate-900 mt-1">
                         100% Sovereign Model Weights & IP Ownership
                       </h3>
                     </div>
-                    <div className="px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200 text-blue-800 text-xs font-mono font-bold self-start sm:self-auto">
+                    <div className="px-4 py-2 rounded-xl bg-blue-50 border border-blue-200 text-blue-800 text-xs font-mono font-bold self-start sm:self-auto shadow-xs">
                       100% PRIVATE INTELLECTUAL PROPERTY
                     </div>
                   </div>
@@ -365,16 +332,16 @@ export default function PlatformPillars({ onBriefingClick }) {
                     <label className="block text-xs font-mono text-slate-500 font-bold mb-2">
                       SELECT SOVEREIGN MODEL ARCHITECTURE TO INSPECT:
                     </label>
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                       {Object.entries(sovereigntyData).map(([key, item]) => {
                         const isSelected = selectedModel === key;
                         return (
                           <button
                             key={key}
                             onClick={() => setSelectedModel(key)}
-                            className={`p-3 rounded-xl border text-left transition ${
+                            className={`p-3.5 rounded-xl border text-left transition ${
                               isSelected
-                                ? 'bg-blue-50/80 border-blue-600 ring-2 ring-blue-500/20'
+                                ? 'bg-blue-50 border-blue-600 ring-2 ring-blue-500/20 shadow-xs'
                                 : 'bg-slate-50 border-slate-200 hover:border-slate-300'
                             }`}
                           >
@@ -386,25 +353,25 @@ export default function PlatformPillars({ onBriefingClick }) {
                     </div>
                   </div>
 
-                  {/* Active Model Detailed Dossier */}
-                  <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-4">
+                  {/* Active Model Specifications */}
+                  <div className="p-6 rounded-2xl bg-slate-50 border border-slate-200 space-y-4">
                     <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
                       <div>
-                        <div className="text-base font-bold text-slate-900">
+                        <div className="text-lg font-bold text-slate-900">
                           {sovereigntyData[selectedModel].name}
                         </div>
                         <div className="text-xs font-mono text-slate-600 mt-0.5">
                           Deployment Type: <strong className="text-slate-900">{sovereigntyData[selectedModel].type}</strong>
                         </div>
                       </div>
-                      <div className="text-xs font-mono text-blue-800 bg-white px-3 py-1 rounded-lg border border-slate-200">
+                      <div className="text-xs font-mono text-blue-800 bg-white px-3 py-1.5 rounded-lg border border-slate-200 shadow-xs">
                         Zero Public Cloud Dependencies
                       </div>
                     </div>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
                       {sovereigntyData[selectedModel].specs.map((spec, i) => (
-                        <div key={i} className="flex items-start gap-2.5 p-3 rounded-xl bg-white border border-slate-200">
+                        <div key={i} className="flex items-start gap-2.5 p-3 rounded-xl bg-white border border-slate-200 shadow-xs">
                           <CheckCircle2 className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />
                           <span className="text-xs text-slate-700 leading-relaxed font-medium">{spec}</span>
                         </div>
@@ -414,32 +381,32 @@ export default function PlatformPillars({ onBriefingClick }) {
 
                   <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-slate-100">
                     <span className="text-xs font-mono text-slate-500">
-                      Switch or fine-tune models freely without rewriting business rules.
+                      Switch or fine-tune models freely without rewriting corporate business logic.
                     </span>
                     <button
                       onClick={onBriefingClick}
-                      className="w-full sm:w-auto px-6 py-2.5 rounded-xl text-xs font-mono font-bold text-white bg-blue-600 hover:bg-blue-700 transition shadow-sm flex items-center justify-center gap-2 active:scale-95"
+                      className="w-full sm:w-auto px-7 py-3 rounded-xl text-xs font-mono font-bold text-white bg-blue-600 hover:bg-blue-700 transition shadow-sm flex items-center justify-center gap-2 active:scale-95"
                     >
-                      <Shield className="w-3.5 h-3.5" />
+                      <Shield className="w-4 h-4" />
                       <span>Request Weights Dossier</span>
                     </button>
                   </div>
                 </div>
               )}
 
-              {/* ----------------- AIR GAP WINDOW ----------------- */}
-              {activeWindowPillar === 'airgap' && (
+              {/* ---------------- 03. AIR GAP MODAL ---------------- */}
+              {activeWindow === 'airgap' && (
                 <div className="space-y-6">
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-5">
                     <div>
                       <div className="text-xs font-mono font-bold text-emerald-700 uppercase">
                         Physical Network Separation & Optical Isolation
                       </div>
-                      <h3 className="text-2xl font-black text-slate-900 mt-0.5">
+                      <h3 className="text-2xl sm:text-3xl font-black text-slate-900 mt-1">
                         Hardware Optical Diode & Confidential Compute
                       </h3>
                     </div>
-                    <div className="px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-mono font-bold self-start sm:self-auto">
+                    <div className="px-4 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-mono font-bold self-start sm:self-auto shadow-xs">
                       FIPS 140-3 LEVEL 4 ISOLATION
                     </div>
                   </div>
@@ -449,16 +416,16 @@ export default function PlatformPillars({ onBriefingClick }) {
                     <label className="block text-xs font-mono text-slate-500 font-bold mb-2">
                       SELECT AIR-GAP ISOLATION LAYER TO INSPECT:
                     </label>
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                       {Object.entries(airGapData).map(([key, item]) => {
                         const isSelected = selectedDiode === key;
                         return (
                           <button
                             key={key}
                             onClick={() => setSelectedDiode(key)}
-                            className={`p-3 rounded-xl border text-left transition ${
+                            className={`p-3.5 rounded-xl border text-left transition ${
                               isSelected
-                                ? 'bg-emerald-50/80 border-emerald-600 ring-2 ring-emerald-500/20'
+                                ? 'bg-emerald-50 border-emerald-600 ring-2 ring-emerald-500/20 shadow-xs'
                                 : 'bg-slate-50 border-slate-200 hover:border-slate-300'
                             }`}
                           >
@@ -470,25 +437,25 @@ export default function PlatformPillars({ onBriefingClick }) {
                     </div>
                   </div>
 
-                  {/* Active Diode Dossier */}
-                  <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-4">
+                  {/* Active Diode Specifications */}
+                  <div className="p-6 rounded-2xl bg-slate-50 border border-slate-200 space-y-4">
                     <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
                       <div>
-                        <div className="text-base font-bold text-slate-900">
+                        <div className="text-lg font-bold text-slate-900">
                           {airGapData[selectedDiode].title}
                         </div>
                         <div className="text-xs font-mono text-emerald-700 font-bold mt-0.5">
                           Status: {airGapData[selectedDiode].status}
                         </div>
                       </div>
-                      <div className="text-xs font-mono text-slate-700 bg-white px-3 py-1 rounded-lg border border-slate-200">
+                      <div className="text-xs font-mono text-slate-700 bg-white px-3 py-1.5 rounded-lg border border-slate-200 shadow-xs">
                         Zero Return Laser Line
                       </div>
                     </div>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
                       {airGapData[selectedDiode].specs.map((spec, i) => (
-                        <div key={i} className="flex items-start gap-2.5 p-3 rounded-xl bg-white border border-slate-200">
+                        <div key={i} className="flex items-start gap-2.5 p-3 rounded-xl bg-white border border-slate-200 shadow-xs">
                           <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
                           <span className="text-xs text-slate-700 leading-relaxed font-medium">{spec}</span>
                         </div>
@@ -502,28 +469,28 @@ export default function PlatformPillars({ onBriefingClick }) {
                     </span>
                     <button
                       onClick={onBriefingClick}
-                      className="w-full sm:w-auto px-6 py-2.5 rounded-xl text-xs font-mono font-bold text-white bg-emerald-600 hover:bg-emerald-700 transition shadow-sm flex items-center justify-center gap-2 active:scale-95"
+                      className="w-full sm:w-auto px-7 py-3 rounded-xl text-xs font-mono font-bold text-white bg-emerald-600 hover:bg-emerald-700 transition shadow-sm flex items-center justify-center gap-2 active:scale-95"
                     >
-                      <Lock className="w-3.5 h-3.5" />
+                      <Lock className="w-4 h-4" />
                       <span>Verify Air Gap Specifications</span>
                     </button>
                   </div>
                 </div>
               )}
 
-              {/* ----------------- GOVERNANCE WINDOW ----------------- */}
-              {activeWindowPillar === 'governance' && (
+              {/* ---------------- 04. GOVERNANCE MODAL ---------------- */}
+              {activeWindow === 'governance' && (
                 <div className="space-y-6">
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-5">
                     <div>
                       <div className="text-xs font-mono font-bold text-teal-700 uppercase">
                         Sub-0.5ms Policy Interceptor & Redaction
                       </div>
-                      <h3 className="text-2xl font-black text-slate-900 mt-0.5">
+                      <h3 className="text-2xl sm:text-3xl font-black text-slate-900 mt-1">
                         Inline Cryptographic Governance Firewall
                       </h3>
                     </div>
-                    <div className="px-3.5 py-1.5 rounded-full bg-teal-50 border border-teal-200 text-teal-800 text-xs font-mono font-bold self-start sm:self-auto">
+                    <div className="px-4 py-2 rounded-xl bg-teal-50 border border-teal-200 text-teal-800 text-xs font-mono font-bold self-start sm:self-auto shadow-xs">
                       DETERMINISTIC SHA-256 VERDICT
                     </div>
                   </div>
@@ -533,16 +500,16 @@ export default function PlatformPillars({ onBriefingClick }) {
                     <label className="block text-xs font-mono text-slate-500 font-bold mb-2">
                       SELECT FIREWALL INTERCEPTION RULE:
                     </label>
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                       {Object.entries(governanceData).map(([key, item]) => {
                         const isSelected = selectedFilter === key;
                         return (
                           <button
                             key={key}
                             onClick={() => setSelectedFilter(key)}
-                            className={`p-3 rounded-xl border text-left transition ${
+                            className={`p-3.5 rounded-xl border text-left transition ${
                               isSelected
-                                ? 'bg-teal-50/80 border-teal-600 ring-2 ring-teal-500/20'
+                                ? 'bg-teal-50 border-teal-600 ring-2 ring-teal-500/20 shadow-xs'
                                 : 'bg-slate-50 border-slate-200 hover:border-slate-300'
                             }`}
                           >
@@ -555,30 +522,30 @@ export default function PlatformPillars({ onBriefingClick }) {
                   </div>
 
                   {/* Active Rule Details & Live Before/After Comparison */}
-                  <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-4">
+                  <div className="p-6 rounded-2xl bg-slate-50 border border-slate-200 space-y-4">
                     <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
                       <div>
-                        <div className="text-base font-bold text-slate-900">
+                        <div className="text-lg font-bold text-slate-900">
                           {governanceData[selectedFilter].title}
                         </div>
                         <div className="text-xs font-mono text-teal-700 font-semibold mt-0.5">
                           Inline Interception Overhead: {governanceData[selectedFilter].overhead}
                         </div>
                       </div>
-                      <div className="text-xs font-mono text-slate-700 bg-white px-3 py-1 rounded-lg border border-slate-200">
+                      <div className="text-xs font-mono text-slate-700 bg-white px-3 py-1.5 rounded-lg border border-slate-200 shadow-xs">
                         Zero Latency Degradation
                       </div>
                     </div>
 
-                    <div className="space-y-2.5 font-mono text-xs">
-                      <div className="p-3 rounded-xl bg-white border border-slate-200 text-slate-700">
+                    <div className="space-y-3 font-mono text-xs">
+                      <div className="p-3.5 rounded-xl bg-white border border-slate-200 text-slate-700 shadow-xs">
                         <div className="text-[10px] font-bold text-rose-700 uppercase mb-1">
                           ● Untrusted Corporate Input:
                         </div>
                         <div>{governanceData[selectedFilter].input}</div>
                       </div>
 
-                      <div className="p-3 rounded-xl bg-teal-50/70 border border-teal-200 text-teal-900">
+                      <div className="p-3.5 rounded-xl bg-teal-50/70 border border-teal-200 text-teal-900 shadow-xs">
                         <div className="text-[10px] font-bold text-teal-800 uppercase mb-1 flex items-center gap-1">
                           <CheckCircle2 className="w-3.5 h-3.5 text-teal-600" />
                           <span>Sanitized Governed Payload:</span>
@@ -598,9 +565,9 @@ export default function PlatformPillars({ onBriefingClick }) {
                     </span>
                     <button
                       onClick={onBriefingClick}
-                      className="w-full sm:w-auto px-6 py-2.5 rounded-xl text-xs font-mono font-bold text-white bg-teal-600 hover:bg-teal-700 transition shadow-sm flex items-center justify-center gap-2 active:scale-95"
+                      className="w-full sm:w-auto px-7 py-3 rounded-xl text-xs font-mono font-bold text-white bg-teal-600 hover:bg-teal-700 transition shadow-sm flex items-center justify-center gap-2 active:scale-95"
                     >
-                      <Zap className="w-3.5 h-3.5" />
+                      <Zap className="w-4 h-4" />
                       <span>Configure Governance Rules</span>
                     </button>
                   </div>
@@ -615,239 +582,338 @@ export default function PlatformPillars({ onBriefingClick }) {
 
 
       {/* =====================================================================
-          THE 4 VERTICAL PILLARS (Clean, Structured, Visual-First)
-          Hovering over any pillar automatically opens the Full Details Window
+          FULL-WIDTH, EXPANSIVE PILLARS (Not boxed in small tiles)
+          Generous length, rich visual diagrams, click to open full window
           ===================================================================== */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-12">
-        
-        {/* Section Intro Strip */}
-        <div className="text-center max-w-3xl mx-auto space-y-3 mb-8">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-mono font-bold uppercase">
-            <Shield className="w-3.5 h-3.5" />
-            <span>ENTERPRISE SOVEREIGN CONTROL PLANE</span>
-          </div>
-          <h2 className="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight">
-            The Four Sovereign Pillars
-          </h2>
-          <p className="text-slate-600 text-sm sm:text-base font-normal">
-            Move your mouse over any pillar below to automatically inspect its full architecture specifications, hardware telemetry, and compliance guarantees.
-          </p>
-        </div>
+      <div className="w-full">
 
-
-        {/* ===================================================================
-            PILLAR 1: DATA RESIDENCY
-            =================================================================== */}
-        <div
+        {/* -------------------------------------------------------------------
+            PILLAR 01: DATA RESIDENCY (FULL WIDTH, EXPANSIVE LENGTH)
+            ------------------------------------------------------------------- */}
+        <section 
           id="section-1"
-          onMouseEnter={() => handlePillarMouseEnter('residency')}
-          onMouseLeave={handlePillarMouseLeave}
-          onClick={() => { setActiveWindowPillar('residency'); setIsPinned(true); }}
-          className="group relative rounded-3xl bg-white border-2 border-slate-200 hover:border-emerald-500 hover:shadow-xl transition-all duration-300 p-8 sm:p-12 cursor-pointer overflow-hidden"
+          className="w-full py-28 sm:py-36 border-t border-slate-200 bg-white relative overflow-hidden"
         >
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             
-            {/* Left: Heading & Sovereign Seal */}
-            <div className="space-y-3 max-w-xl">
+            {/* Top Bar: Section Number & Seal */}
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-10 pb-6 border-b border-slate-100">
               <div className="flex items-center gap-3">
-                <span className="px-3 py-1 rounded-md bg-emerald-100 text-emerald-800 text-xs font-mono font-bold">
-                  PILLAR 01
-                </span>
-                <span className="flex items-center gap-1.5 text-xs font-mono font-bold text-slate-500">
-                  <Globe2 className="w-4 h-4 text-emerald-600" />
-                  0.00 BYTES CROSS-BORDER TRANSIT
-                </span>
+                <span className="w-3.5 h-3.5 rounded-full bg-emerald-600 animate-pulse" />
+                <h2 className="text-3xl sm:text-5xl lg:text-6xl font-black text-slate-900 tracking-tight">
+                  01. Data Residency
+                </h2>
               </div>
 
-              <h3 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight group-hover:text-emerald-700 transition-colors">
-                01. Data Residency
-              </h3>
-
-              {/* Automatic Hover Prompt */}
-              <div className="inline-flex items-center gap-2 text-xs font-mono font-bold text-emerald-700 bg-emerald-50 px-3.5 py-1.5 rounded-xl border border-emerald-200 group-hover:bg-emerald-600 group-hover:text-white transition-all">
-                <Sparkles className="w-3.5 h-3.5" />
-                <span>Hover mouse to automatically view full details window ↗</span>
-              </div>
+              {/* Click Trigger Button */}
+              <button
+                onClick={() => setActiveWindow('residency')}
+                className="inline-flex items-center gap-2.5 px-6 py-3 rounded-xl text-xs font-mono font-bold bg-emerald-600 text-white hover:bg-emerald-700 transition-all shadow-md shadow-emerald-900/10 active:scale-95 self-start sm:self-auto cursor-pointer"
+              >
+                <Sparkles className="w-4 h-4" />
+                <span>Click to Open Architecture Window ↗</span>
+              </button>
             </div>
 
-            {/* Right: Visual Schematic Preview */}
-            <div className="grid grid-cols-2 gap-3 sm:w-96 shrink-0">
-              <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 group-hover:border-emerald-300 transition">
-                <div className="text-xs font-bold text-slate-900">Frankfurt Enclave</div>
-                <div className="text-[10px] font-mono text-slate-500">EU AI Act Conformant</div>
+            {/* Expansive Full-Width Visual Architecture Canvas */}
+            <div 
+              onClick={() => setActiveWindow('residency')}
+              className="w-full rounded-3xl bg-slate-50/70 border-2 border-slate-200/90 hover:border-emerald-500 p-8 sm:p-14 shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer group"
+            >
+              {/* Telemetry Header */}
+              <div className="flex flex-wrap items-center justify-between gap-4 pb-6 mb-8 border-b border-slate-200/80 font-mono text-xs">
+                <div className="flex items-center gap-2.5 text-emerald-800 font-bold">
+                  <Radio className="w-4 h-4 text-emerald-600 animate-spin" />
+                  <span>CONTINENTAL GEOFENCE CONTROLLER v4.8</span>
+                </div>
+                <div className="flex items-center gap-4 text-slate-600">
+                  <span className="hidden sm:inline">HARDWARE MEMORY ENCRYPTION</span>
+                  <span className="px-3 py-1 rounded-full bg-emerald-100/80 text-emerald-800 font-bold">
+                    0.00 BYTES CROSS-BORDER TRANSIT
+                  </span>
+                </div>
               </div>
-              <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 group-hover:border-emerald-300 transition">
-                <div className="text-xs font-bold text-slate-900">Zurich Citadel</div>
-                <div className="text-[10px] font-mono text-slate-500">Swiss FINMA Vault</div>
+
+              {/* Expansive 4-Citadel Grid across full width */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                {Object.entries(residencyData).map(([key, item]) => (
+                  <div
+                    key={key}
+                    className="p-6 rounded-2xl bg-white border border-slate-200/90 group-hover:border-slate-300 hover:shadow-md transition-all space-y-3"
+                  >
+                    <div className="flex items-center justify-between">
+                      <span className="w-3 h-3 rounded-full bg-emerald-500" />
+                      <span className="text-[10px] font-mono font-bold px-2.5 py-0.5 rounded bg-emerald-50 text-emerald-800 border border-emerald-200">
+                        {item.badge.split(' ')[0]}
+                      </span>
+                    </div>
+                    <div>
+                      <h4 className="text-base font-bold text-slate-900">{item.name}</h4>
+                      <p className="text-xs font-mono text-slate-500 mt-1">{item.jurisdiction}</p>
+                    </div>
+                    <div className="pt-2 border-t border-slate-100 text-xs text-slate-600 font-mono">
+                      {item.specs[0]}
+                    </div>
+                  </div>
+                ))}
               </div>
-              <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 group-hover:border-emerald-300 transition">
-                <div className="text-xs font-bold text-slate-900">US GovCore</div>
-                <div className="text-[10px] font-mono text-slate-500">FedRAMP High Ready</div>
+
+              {/* Bottom Interactive Bar */}
+              <div className="mt-8 pt-6 border-t border-slate-200/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-slate-500">
+                <span>Click anywhere on this section to inspect full cryptographic encryption keys & legal compliance dossier.</span>
+                <span className="text-emerald-700 font-bold group-hover:translate-x-1 transition-transform flex items-center gap-1.5">
+                  <span>Open Full Details Window</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </span>
               </div>
-              <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 group-hover:border-emerald-300 transition">
-                <div className="text-xs font-bold text-slate-900">Singapore Hub</div>
-                <div className="text-[10px] font-mono text-slate-500">MAS FEAT Principles</div>
-              </div>
+
             </div>
 
           </div>
-        </div>
+        </section>
 
 
-        {/* ===================================================================
-            PILLAR 2: SOVEREIGNTY
-            =================================================================== */}
-        <div
+        {/* -------------------------------------------------------------------
+            PILLAR 02: SOVEREIGNTY (FULL WIDTH, EXPANSIVE LENGTH)
+            ------------------------------------------------------------------- */}
+        <section 
           id="section-2"
-          onMouseEnter={() => handlePillarMouseEnter('sovereignty')}
-          onMouseLeave={handlePillarMouseLeave}
-          onClick={() => { setActiveWindowPillar('sovereignty'); setIsPinned(true); }}
-          className="group relative rounded-3xl bg-white border-2 border-slate-200 hover:border-blue-500 hover:shadow-xl transition-all duration-300 p-8 sm:p-12 cursor-pointer overflow-hidden"
+          className="w-full py-28 sm:py-36 border-t border-slate-200 bg-[#f8fafc] relative overflow-hidden"
         >
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             
-            <div className="space-y-3 max-w-xl">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-10 pb-6 border-b border-slate-200">
               <div className="flex items-center gap-3">
-                <span className="px-3 py-1 rounded-md bg-blue-100 text-blue-800 text-xs font-mono font-bold">
-                  PILLAR 02
-                </span>
-                <span className="flex items-center gap-1.5 text-xs font-mono font-bold text-slate-500">
+                <span className="w-3.5 h-3.5 rounded-full bg-blue-600 animate-pulse" />
+                <h2 className="text-3xl sm:text-5xl lg:text-6xl font-black text-slate-900 tracking-tight">
+                  02. Sovereignty
+                </h2>
+              </div>
+
+              <button
+                onClick={() => setActiveWindow('sovereignty')}
+                className="inline-flex items-center gap-2.5 px-6 py-3 rounded-xl text-xs font-mono font-bold bg-blue-600 text-white hover:bg-blue-700 transition-all shadow-md shadow-blue-900/10 active:scale-95 self-start sm:self-auto cursor-pointer"
+              >
+                <Sparkles className="w-4 h-4" />
+                <span>Click to Open Architecture Window ↗</span>
+              </button>
+            </div>
+
+            <div 
+              onClick={() => setActiveWindow('sovereignty')}
+              className="w-full rounded-3xl bg-white border-2 border-slate-200/90 hover:border-blue-500 p-8 sm:p-14 shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer group"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-4 pb-6 mb-8 border-b border-slate-200/80 font-mono text-xs">
+                <div className="flex items-center gap-2.5 text-blue-800 font-bold">
                   <ShieldCheck className="w-4 h-4 text-blue-600" />
-                  100% PRIVATE INTELLECTUAL PROPERTY
+                  <span>MODEL WEIGHTS INDEPENDENCE MATRIX</span>
+                </div>
+                <div className="flex items-center gap-4 text-slate-600">
+                  <span className="hidden sm:inline">ZERO HYPERSCALER DEPENDENCIES</span>
+                  <span className="px-3 py-1 rounded-full bg-blue-100/80 text-blue-800 font-bold">
+                    100% PRIVATE IP OWNERSHIP
+                  </span>
+                </div>
+              </div>
+
+              {/* 3 Model Cores across full width */}
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                {Object.entries(sovereigntyData).map(([key, item]) => (
+                  <div
+                    key={key}
+                    className="p-6 rounded-2xl bg-slate-50/70 border border-slate-200 group-hover:border-slate-300 hover:shadow-md transition-all space-y-3"
+                  >
+                    <div className="flex items-center justify-between">
+                      <span className="w-3 h-3 rounded-full bg-blue-500" />
+                      <span className="text-[10px] font-mono font-bold px-2.5 py-0.5 rounded bg-blue-100 text-blue-800">
+                        {item.type.split(' ')[0]}
+                      </span>
+                    </div>
+                    <div>
+                      <h4 className="text-base font-bold text-slate-900">{item.name}</h4>
+                      <p className="text-xs font-mono text-slate-500 mt-1">{item.type}</p>
+                    </div>
+                    <div className="pt-2 border-t border-slate-200 text-xs text-slate-600 font-mono">
+                      {item.specs[0]}
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              <div className="mt-8 pt-6 border-t border-slate-200/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-slate-500">
+                <span>Click anywhere on this section to inspect model weights isolation & custom private fine-tuning specifications.</span>
+                <span className="text-blue-700 font-bold group-hover:translate-x-1 transition-transform flex items-center gap-1.5">
+                  <span>Open Full Details Window</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
                 </span>
               </div>
 
-              <h3 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight group-hover:text-blue-700 transition-colors">
-                02. Sovereignty
-              </h3>
-
-              <div className="inline-flex items-center gap-2 text-xs font-mono font-bold text-blue-700 bg-blue-50 px-3.5 py-1.5 rounded-xl border border-blue-200 group-hover:bg-blue-600 group-hover:text-white transition-all">
-                <Sparkles className="w-3.5 h-3.5" />
-                <span>Hover mouse to automatically view full details window ↗</span>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:w-96 shrink-0">
-              <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 group-hover:border-blue-300 transition">
-                <div className="text-xs font-bold text-slate-900">DeepSeek-R1</div>
-                <div className="text-[10px] font-mono text-slate-500">Air-Gapped Open</div>
-              </div>
-              <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 group-hover:border-blue-300 transition">
-                <div className="text-xs font-bold text-slate-900">Llama 3 70B</div>
-                <div className="text-[10px] font-mono text-slate-500">Enterprise Core</div>
-              </div>
-              <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 group-hover:border-blue-300 transition">
-                <div className="text-xs font-bold text-slate-900">Custom Weights</div>
-                <div className="text-[10px] font-mono text-slate-500">Customer Owned</div>
-              </div>
             </div>
 
           </div>
-        </div>
+        </section>
 
 
-        {/* ===================================================================
-            PILLAR 3: AIR GAP SOLUTION
-            =================================================================== */}
-        <div
+        {/* -------------------------------------------------------------------
+            PILLAR 03: AIR GAP SOLUTION (FULL WIDTH, EXPANSIVE LENGTH)
+            ------------------------------------------------------------------- */}
+        <section 
           id="section-3"
-          onMouseEnter={() => handlePillarMouseEnter('airgap')}
-          onMouseLeave={handlePillarMouseLeave}
-          onClick={() => { setActiveWindowPillar('airgap'); setIsPinned(true); }}
-          className="group relative rounded-3xl bg-white border-2 border-slate-200 hover:border-emerald-500 hover:shadow-xl transition-all duration-300 p-8 sm:p-12 cursor-pointer overflow-hidden"
+          className="w-full py-28 sm:py-36 border-t border-slate-200 bg-white relative overflow-hidden"
         >
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             
-            <div className="space-y-3 max-w-xl">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-10 pb-6 border-b border-slate-100">
               <div className="flex items-center gap-3">
-                <span className="px-3 py-1 rounded-md bg-emerald-100 text-emerald-800 text-xs font-mono font-bold">
-                  PILLAR 03
-                </span>
-                <span className="flex items-center gap-1.5 text-xs font-mono font-bold text-slate-500">
-                  <Server className="w-4 h-4 text-emerald-600" />
-                  FIPS 140-3 LEVEL 4 ISOLATION
-                </span>
+                <span className="w-3.5 h-3.5 rounded-full bg-emerald-600 animate-pulse" />
+                <h2 className="text-3xl sm:text-5xl lg:text-6xl font-black text-slate-900 tracking-tight">
+                  03. Air Gap Solution
+                </h2>
               </div>
 
-              <h3 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight group-hover:text-emerald-700 transition-colors">
-                03. Air Gap Solution
-              </h3>
-
-              <div className="inline-flex items-center gap-2 text-xs font-mono font-bold text-emerald-700 bg-emerald-50 px-3.5 py-1.5 rounded-xl border border-emerald-200 group-hover:bg-emerald-600 group-hover:text-white transition-all">
-                <Sparkles className="w-3.5 h-3.5" />
-                <span>Hover mouse to automatically view full details window ↗</span>
-              </div>
+              <button
+                onClick={() => setActiveWindow('airgap')}
+                className="inline-flex items-center gap-2.5 px-6 py-3 rounded-xl text-xs font-mono font-bold bg-emerald-600 text-white hover:bg-emerald-700 transition-all shadow-md shadow-emerald-900/10 active:scale-95 self-start sm:self-auto cursor-pointer"
+              >
+                <Sparkles className="w-4 h-4" />
+                <span>Click to Open Architecture Window ↗</span>
+              </button>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:w-96 shrink-0">
-              <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 group-hover:border-emerald-300 transition">
-                <div className="text-xs font-bold text-slate-900">Optical Diode</div>
-                <div className="text-[10px] font-mono text-emerald-700 font-bold">10 Gbps Unidirectional</div>
+            <div 
+              onClick={() => setActiveWindow('airgap')}
+              className="w-full rounded-3xl bg-slate-50/70 border-2 border-slate-200/90 hover:border-emerald-500 p-8 sm:p-14 shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer group"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-4 pb-6 mb-8 border-b border-slate-200/80 font-mono text-xs">
+                <div className="flex items-center gap-2.5 text-emerald-800 font-bold">
+                  <Zap className="w-4 h-4 text-emerald-600" />
+                  <span>PHYSICAL OPTICAL DATA DIODE ARCHITECTURE</span>
+                </div>
+                <div className="flex items-center gap-4 text-slate-600">
+                  <span className="hidden sm:inline">FIPS 140-3 LEVEL 4</span>
+                  <span className="px-3 py-1 rounded-full bg-emerald-100/80 text-emerald-800 font-bold">
+                    0.00 BPS EGRESS DETECTED
+                  </span>
+                </div>
               </div>
-              <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 group-hover:border-emerald-300 transition">
-                <div className="text-xs font-bold text-slate-900">SGX / SEV-SNP</div>
-                <div className="text-[10px] font-mono text-emerald-700 font-bold">Hardware Memory Lock</div>
+
+              {/* 3 Diode Modules across full width */}
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                {Object.entries(airGapData).map(([key, item]) => (
+                  <div
+                    key={key}
+                    className="p-6 rounded-2xl bg-white border border-slate-200/90 group-hover:border-slate-300 hover:shadow-md transition-all space-y-3"
+                  >
+                    <div className="flex items-center justify-between">
+                      <span className="w-3 h-3 rounded-full bg-emerald-500" />
+                      <span className="text-[10px] font-mono font-bold px-2.5 py-0.5 rounded bg-emerald-50 text-emerald-800 border border-emerald-200">
+                        {item.status.split(' ')[0]}
+                      </span>
+                    </div>
+                    <div>
+                      <h4 className="text-base font-bold text-slate-900">{item.title}</h4>
+                      <p className="text-xs font-mono text-emerald-700 font-bold mt-1">{item.status}</p>
+                    </div>
+                    <div className="pt-2 border-t border-slate-100 text-xs text-slate-600 font-mono">
+                      {item.specs[0]}
+                    </div>
+                  </div>
+                ))}
               </div>
-              <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 group-hover:border-emerald-300 transition">
-                <div className="text-xs font-bold text-slate-900">Egress Guard</div>
-                <div className="text-[10px] font-mono text-emerald-700 font-bold">0.00 bps Egress</div>
+
+              <div className="mt-8 pt-6 border-t border-slate-200/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-slate-500">
+                <span>Click anywhere on this section to inspect physical optical diode laser specifications & SGX hardware attestation.</span>
+                <span className="text-emerald-700 font-bold group-hover:translate-x-1 transition-transform flex items-center gap-1.5">
+                  <span>Open Full Details Window</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </span>
               </div>
+
             </div>
 
           </div>
-        </div>
+        </section>
 
 
-        {/* ===================================================================
-            PILLAR 4: GOVERNANCE
-            =================================================================== */}
-        <div
+        {/* -------------------------------------------------------------------
+            PILLAR 04: GOVERNANCE (FULL WIDTH, EXPANSIVE LENGTH)
+            ------------------------------------------------------------------- */}
+        <section 
           id="section-4"
-          onMouseEnter={() => handlePillarMouseEnter('governance')}
-          onMouseLeave={handlePillarMouseLeave}
-          onClick={() => { setActiveWindowPillar('governance'); setIsPinned(true); }}
-          className="group relative rounded-3xl bg-white border-2 border-slate-200 hover:border-teal-500 hover:shadow-xl transition-all duration-300 p-8 sm:p-12 cursor-pointer overflow-hidden"
+          className="w-full py-28 sm:py-36 border-t border-slate-200 bg-[#f8fafc] relative overflow-hidden"
         >
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             
-            <div className="space-y-3 max-w-xl">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-10 pb-6 border-b border-slate-200">
               <div className="flex items-center gap-3">
-                <span className="px-3 py-1 rounded-md bg-teal-100 text-teal-800 text-xs font-mono font-bold">
-                  PILLAR 04
-                </span>
-                <span className="flex items-center gap-1.5 text-xs font-mono font-bold text-slate-500">
-                  <Shield className="w-4 h-4 text-teal-600" />
-                  SUB-0.5MS INLINE POLICY LATENCY
-                </span>
+                <span className="w-3.5 h-3.5 rounded-full bg-teal-600 animate-pulse" />
+                <h2 className="text-3xl sm:text-5xl lg:text-6xl font-black text-slate-900 tracking-tight">
+                  04. Governance
+                </h2>
               </div>
 
-              <h3 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight group-hover:text-teal-700 transition-colors">
-                04. Governance
-              </h3>
-
-              <div className="inline-flex items-center gap-2 text-xs font-mono font-bold text-teal-700 bg-teal-50 px-3.5 py-1.5 rounded-xl border border-teal-200 group-hover:bg-teal-600 group-hover:text-white transition-all">
-                <Sparkles className="w-3.5 h-3.5" />
-                <span>Hover mouse to automatically view full details window ↗</span>
-              </div>
+              <button
+                onClick={() => setActiveWindow('governance')}
+                className="inline-flex items-center gap-2.5 px-6 py-3 rounded-xl text-xs font-mono font-bold bg-teal-600 text-white hover:bg-teal-700 transition-all shadow-md shadow-teal-900/10 active:scale-95 self-start sm:self-auto cursor-pointer"
+              >
+                <Sparkles className="w-4 h-4" />
+                <span>Click to Open Architecture Window ↗</span>
+              </button>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:w-96 shrink-0">
-              <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 group-hover:border-teal-300 transition">
-                <div className="text-xs font-bold text-slate-900">Synthetic PII</div>
-                <div className="text-[10px] font-mono text-teal-700 font-bold">0.24ms Redactor</div>
+            <div 
+              onClick={() => setActiveWindow('governance')}
+              className="w-full rounded-3xl bg-white border-2 border-slate-200/90 hover:border-teal-500 p-8 sm:p-14 shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer group"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-4 pb-6 mb-8 border-b border-slate-200/80 font-mono text-xs">
+                <div className="flex items-center gap-2.5 text-teal-800 font-bold">
+                  <Layers className="w-4 h-4 text-teal-600" />
+                  <span>INLINE POLICY FIREWALL & PAYLOAD SANITIZER</span>
+                </div>
+                <div className="flex items-center gap-4 text-slate-600">
+                  <span className="hidden sm:inline">SUB-0.5MS LATENCY OVERHEAD</span>
+                  <span className="px-3 py-1 rounded-full bg-teal-100/80 text-teal-800 font-bold">
+                    DETERMINISTIC SHA-256 VERDICT
+                  </span>
+                </div>
               </div>
-              <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 group-hover:border-teal-300 transition">
-                <div className="text-xs font-bold text-slate-900">Jailbreak Defense</div>
-                <div className="text-[10px] font-mono text-teal-700 font-bold">0.31ms Interceptor</div>
+
+              {/* 3 Governance Filters across full width */}
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                {Object.entries(governanceData).map(([key, item]) => (
+                  <div
+                    key={key}
+                    className="p-6 rounded-2xl bg-slate-50/70 border border-slate-200 group-hover:border-slate-300 hover:shadow-md transition-all space-y-3"
+                  >
+                    <div className="flex items-center justify-between">
+                      <span className="w-3 h-3 rounded-full bg-teal-500" />
+                      <span className="text-[10px] font-mono font-bold px-2.5 py-0.5 rounded bg-teal-100 text-teal-800">
+                        {item.overhead.split(' ')[0]}
+                      </span>
+                    </div>
+                    <div>
+                      <h4 className="text-base font-bold text-slate-900">{item.title}</h4>
+                      <p className="text-xs font-mono text-teal-700 font-bold mt-1">{item.overhead}</p>
+                    </div>
+                    <div className="pt-2 border-t border-slate-200 text-xs text-slate-600 font-mono">
+                      {item.details}
+                    </div>
+                  </div>
+                ))}
               </div>
-              <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 group-hover:border-teal-300 transition">
-                <div className="text-xs font-bold text-slate-900">RBAC Token Clear</div>
-                <div className="text-[10px] font-mono text-teal-700 font-bold">0.19ms Entitlements</div>
+
+              <div className="mt-8 pt-6 border-t border-slate-200/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-slate-500">
+                <span>Click anywhere on this section to inspect live before/after PII synthetic redaction, jailbreak filtering, and RBAC token clearance.</span>
+                <span className="text-teal-700 font-bold group-hover:translate-x-1 transition-transform flex items-center gap-1.5">
+                  <span>Open Full Details Window</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </span>
               </div>
+
             </div>
 
           </div>
-        </div>
+        </section>
 
       </div>
 
