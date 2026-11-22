@@ -13,24 +13,6 @@ export default function Navbar({ onBriefingClick }) {
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-slate-200 bg-white/95 backdrop-blur-md">
-      {/* Topmost Sovereign Telemetry Bar */}
-      <div className="w-full bg-slate-900 text-white py-1.5 px-4 sm:px-8 text-[11px] font-mono flex items-center justify-between">
-        <div className="flex items-center gap-3">
-          <span className="flex items-center gap-1.5 text-emerald-400 font-semibold">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-            NXPI SOVEREIGN AI PLATFORM
-          </span>
-          <span className="hidden md:inline text-slate-600">|</span>
-          <span className="hidden md:inline text-slate-300">ZERO DATA EGRESS GUARANTEE</span>
-          <span className="hidden lg:inline text-slate-600">|</span>
-          <span className="hidden lg:inline text-slate-300">EU AI ACT & FEDRAMP COMPLIANT</span>
-        </div>
-        <div className="flex items-center gap-3">
-          <span className="text-slate-400 hidden sm:inline">PROVENANCE:</span>
-          <span className="text-emerald-400 font-bold">SHA-256 ATTESTED</span>
-        </div>
-      </div>
-
       <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
         {/* Brand Logo */}
         <div className="flex items-center gap-3.5">
@@ -77,14 +59,14 @@ export default function Navbar({ onBriefingClick }) {
         <div className="hidden sm:flex items-center gap-3">
           <button
             onClick={onBriefingClick}
-            className="px-4 py-2.5 rounded-xl text-xs font-bold text-slate-700 hover:text-slate-900 border border-slate-300 hover:border-slate-400 bg-white hover:bg-slate-50 transition-all shadow-xs"
+            className="px-4 py-2.5 rounded-lg text-xs font-bold text-slate-700 hover:text-slate-900 border border-slate-300 hover:border-slate-400 bg-white hover:bg-slate-50 transition-all shadow-xs"
           >
             Executive Dossier
           </button>
 
           <button
             onClick={onBriefingClick}
-            className="px-4 py-2.5 rounded-xl text-xs font-bold text-white bg-slate-900 hover:bg-slate-800 transition-all shadow-md flex items-center gap-1.5 active:scale-95"
+            className="px-4 py-2.5 rounded-lg text-xs font-bold text-white bg-slate-900 hover:bg-slate-800 transition-all shadow-md flex items-center gap-1.5 active:scale-95"
           >
             <Lock className="w-3.5 h-3.5 text-emerald-400" />
             <span>Schedule CXO Briefing</span>

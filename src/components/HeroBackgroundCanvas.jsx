@@ -11,111 +11,139 @@ export default function HeroBackgroundCanvas() {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    let width = 1200;
-    let height = 700;
+    let width = 1400;
+    let height = 750;
     let dpr = 1;
 
-    const updateSize = () => {
-      const parent = canvas.parentElement;
-      const w = parent?.clientWidth || window.innerWidth || 1200;
-      const h = parent?.clientHeight || window.innerHeight || 700;
-      dpr = window.devicePixelRatio || 1;
+    // Node & Edge data structures (recalculated dynamically on resize for full-screen breadth)
+    let allNodes = [];
+    let edges = [];
+    let photons = [];
 
-      width = w;
-      height = h;
+    const buildFullWidthGeometry = (w, h) => {
+      const halfW = w * 0.48;
+      const halfH = h * 0.46;
 
-      // Scale canvas for retina high-DPI crispness
-      canvas.width = Math.max(w * dpr, 320);
-      canvas.height = Math.max(h * dpr, 320);
-      ctx.scale(dpr, dpr);
-    };
+      const nodes = [];
 
-    updateSize();
-    window.addEventListener('resize', updateSize);
+      // 1. Central Sovereign Citadel (16 core vault points)
+      const coreR = Math.min(w, h) * 0.15;
+      for (let i = 0; i < 16; i++) {
+        const angle = (i / 16) * Math.PI * 2;
+        const layer = (i % 2 === 0) ? 1.0 : 0.65;
+        nodes.push({
+          id: i,
+          isCore: true,
+          tx: Math.cos(angle) * coreR * layer,
+          ty: Math.sin(angle) * (coreR * 0.72) * layer,
+          tz: (i % 3 - 1) * 35,
+          cx: (Math.random() - 0.5) * (w * 0.5),
+          cy: (Math.random() - 0.5) * (h * 0.5),
+          cz: (Math.random() - 0.5) * 200,
+          driftPhase: Math.random() * Math.PI * 2,
+          driftSpeed: 0.35 + Math.random() * 0.3,
+        });
+      }
 
-    // -------------------------------------------------------------------------
-    // Sovereign Governance Matrix Geometry
-    // -------------------------------------------------------------------------
-    // 1. Central Sovereign Citadel (12 vertices of an isometric cuboctahedron)
-    const citadelRadius = 110;
-    const coreNodes = [];
-    for (let i = 0; i < 12; i++) {
-      const angle = (i / 12) * Math.PI * 2;
-      const zLayer = (i % 3 - 1) * 45;
-      const r = citadelRadius * (1 - Math.abs(zLayer) / 180);
-      coreNodes.push({
-        id: i,
-        isCore: true,
-        // Target ordered grid position in 3D
-        tx: Math.cos(angle) * r,
-        ty: Math.sin(angle) * (r * 0.7),
-        tz: zLayer,
-        // Initial chaotic floating position
-        cx: (Math.random() - 0.5) * 600,
-        cy: (Math.random() - 0.5) * 420,
-        cz: (Math.random() - 0.5) * 220,
-        driftPhase: Math.random() * Math.PI * 2,
-        driftSpeed: 0.35 + Math.random() * 0.3,
-      });
-    }
+      // 2. Wide Regional Enterprise Wings (Left Flank, Right Flank, Upper & Lower Arcs)
+      // Generates 76 nodes distributed across the FULL width and height
+      const wingCount = 76;
+      for (let i = 0; i < wingCount; i++) {
+        // Distribute systematically across 4 wide quadrants
+        const quad = i % 4;
+        let normX, normY;
 
-    // 2. Concentric Sovereign Boundary Fences & Regional Nodes (48 points)
-    // 3 concentric perimeter rings: EU Sovereign, US FedRAMP, Swiss Banking Vault
-    const perimeterRings = [210, 330, 460];
-    const ringNodes = [];
-    perimeterRings.forEach((rRadius, rIdx) => {
-      const pointsInRing = 16 + rIdx * 2;
-      for (let p = 0; p < pointsInRing; p++) {
-        const angle = (p / pointsInRing) * Math.PI * 2 + (rIdx * 0.25);
-        const ySquish = 0.58; // Isometric tilt
-        ringNodes.push({
-          id: coreNodes.length + ringNodes.length,
+        if (quad === 0) {
+          // Left Enterprise Wing (Far Left to Mid-Left)
+          normX = -0.15 - Math.random() * 0.82; // -0.15 to -0.97
+          normY = (Math.random() - 0.5) * 1.8;  // -0.9 to +0.9
+        } else if (quad === 1) {
+          // Right Enterprise Wing (Mid-Right to Far Right)
+          normX = 0.15 + Math.random() * 0.82;  // +0.15 to +0.97
+          normY = (Math.random() - 0.5) * 1.8;
+        } else if (quad === 2) {
+          // Upper Boundary Arc
+          normX = (Math.random() - 0.5) * 1.9;
+          normY = -0.45 - Math.random() * 0.5;  // -0.45 to -0.95
+        } else {
+          // Lower Boundary Arc
+          normX = (Math.random() - 0.5) * 1.9;
+          normY = 0.45 + Math.random() * 0.5;   // +0.45 to +0.95
+        }
+
+        const tx = normX * halfW;
+        const ty = normY * halfH;
+        const tz = (normX * normX + normY * normY) * -50;
+
+        nodes.push({
+          id: nodes.length,
           isCore: false,
-          ringIdx: rIdx,
-          tx: Math.cos(angle) * rRadius,
-          ty: Math.sin(angle) * (rRadius * ySquish),
-          tz: (rIdx - 1) * -40,
-          cx: (Math.random() - 0.5) * 850,
-          cy: (Math.random() - 0.5) * 550,
+          tx,
+          ty,
+          tz,
+          cx: (Math.random() - 0.5) * (w * 1.05),
+          cy: (Math.random() - 0.5) * (h * 1.05),
           cz: (Math.random() - 0.5) * 300,
           driftPhase: Math.random() * Math.PI * 2,
           driftSpeed: 0.2 + Math.random() * 0.25,
         });
       }
-    });
 
-    const allNodes = [...coreNodes, ...ringNodes];
+      allNodes = nodes;
 
-    // Define Network Edges (Architectural Blueprint Lattice)
-    const edges = [];
-    allNodes.forEach((n1, i) => {
-      allNodes.forEach((n2, j) => {
-        if (i < j) {
-          const distOrdered = Math.hypot(n1.tx - n2.tx, n1.ty - n2.ty, n1.tz - n2.tz);
-          // Architectural proximity threshold
-          if (distOrdered < 125) {
-            edges.push({
-              source: i,
-              target: j,
-              dist: distOrdered,
-              isCore: n1.isCore && n2.isCore,
-            });
+      // Build Edges spanning wide distances
+      const newEdges = [];
+      const edgeThreshold = Math.max(w * 0.14, 160);
+
+      nodes.forEach((n1, i) => {
+        nodes.forEach((n2, j) => {
+          if (i < j) {
+            const dist = Math.hypot(n1.tx - n2.tx, n1.ty - n2.ty, n1.tz - n2.tz);
+            if (dist < edgeThreshold) {
+              newEdges.push({
+                source: i,
+                target: j,
+                dist,
+                isCore: n1.isCore && n2.isCore,
+              });
+            }
           }
-        }
+        });
       });
-    });
+      edges = newEdges;
 
-    // Traveling Validation Photons (Warm Burnished Gold & Sovereign Emerald)
-    const photons = [];
-    for (let p = 0; p < 36; p++) {
-      photons.push({
-        edgeIdx: Math.floor(Math.random() * Math.max(edges.length, 1)),
-        progress: Math.random(),
-        speed: 0.4 + Math.random() * 0.5,
-        reverse: Math.random() > 0.5,
-        isGold: p % 2 === 0, // Alternate between burnished gold and emerald
-      });
-    }
+      // Traveling Photons (Fine Gold & Emerald Validation Light)
+      const newPhotons = [];
+      for (let p = 0; p < 56; p++) {
+        newPhotons.push({
+          edgeIdx: Math.floor(Math.random() * Math.max(edges.length, 1)),
+          progress: Math.random(),
+          speed: 0.35 + Math.random() * 0.55,
+          reverse: Math.random() > 0.5,
+          isGold: p % 2 === 0,
+        });
+      }
+      photons = newPhotons;
+    };
+
+    const updateSize = () => {
+      const parent = canvas.parentElement;
+      const w = parent?.clientWidth || window.innerWidth || 1400;
+      const h = parent?.clientHeight || window.innerHeight || 750;
+      dpr = window.devicePixelRatio || 1;
+
+      width = w;
+      height = h;
+
+      canvas.width = Math.max(w * dpr, 320);
+      canvas.height = Math.max(h * dpr, 320);
+      ctx.scale(dpr, dpr);
+
+      buildFullWidthGeometry(w, h);
+    };
+
+    updateSize();
+    window.addEventListener('resize', updateSize);
 
     const startTime = performance.now();
     let animFrameId = null;
@@ -133,18 +161,18 @@ export default function HeroBackgroundCanvas() {
         // ---------------------------------------------------------------------
         // LUXURY PORCELAIN BACKGROUND
         // ---------------------------------------------------------------------
-        const maxBgRad = Math.max(Math.max(width, height) * 0.75, 120);
-        const bgGrad = ctx.createRadialGradient(cx, cy, 20, cx, cy, maxBgRad);
+        const maxBgRad = Math.max(width, height) * 0.8;
+        const bgGrad = ctx.createRadialGradient(cx, cy, 30, cx, cy, maxBgRad);
         bgGrad.addColorStop(0, '#ffffff');
-        bgGrad.addColorStop(0.45, '#fafbfc');
+        bgGrad.addColorStop(0.4, '#fafbfc');
         bgGrad.addColorStop(1, '#f1f5f9');
         ctx.fillStyle = bgGrad;
         ctx.fillRect(0, 0, width, height);
 
-        // Architectural drafting crosshairs & subtle coordinate grid
+        // Full-width architectural coordinate grid lines
         ctx.strokeStyle = 'rgba(100, 116, 139, 0.04)';
         ctx.lineWidth = 0.75;
-        const spacing = 54;
+        const spacing = 52;
         for (let x = 0; x < width; x += spacing) {
           ctx.beginPath();
           ctx.moveTo(x, 0);
@@ -169,7 +197,6 @@ export default function HeroBackgroundCanvas() {
         // ---------------------------------------------------------------------
         // TIMELINE INTERPOLATION MATHEMATICS
         // ---------------------------------------------------------------------
-        // 1. Grid alignment factor
         let gridFactor = 0;
         if (elapsed < 4.0) {
           gridFactor = 0;
@@ -183,7 +210,6 @@ export default function HeroBackgroundCanvas() {
           gridFactor = Math.max(0, 1.0 - t * t);
         }
 
-        // 2. Connectivity factor
         let connectFactor = 0;
         if (elapsed < 2.0) {
           connectFactor = 0;
@@ -195,7 +221,6 @@ export default function HeroBackgroundCanvas() {
           connectFactor = Math.max(0, 1.0 - (elapsed - 9.5) / 0.5);
         }
 
-        // 3. Validation light pulse factor
         let pulseFactor = 0;
         if (elapsed < 2.0) {
           pulseFactor = 0;
@@ -209,14 +234,14 @@ export default function HeroBackgroundCanvas() {
           pulseFactor = Math.max(0, 0.85 * (1.0 - (elapsed - 9.4) / 0.6));
         }
 
-        // Slow, majestic architectural 3D camera rotation
-        const rotY = Math.sin(elapsed * 0.18) * 0.08;
-        const rotX = -0.15 + Math.cos(elapsed * 0.14) * 0.03;
+        // Subtle 3D camera rotation for depth
+        const rotY = Math.sin(elapsed * 0.16) * 0.08;
+        const rotX = -0.14 + Math.cos(elapsed * 0.12) * 0.03;
 
-        // Project 3D nodes to 2D
+        // Project all nodes from 3D to 2D
         const projectedNodes = allNodes.map((node) => {
-          const driftX = Math.sin(elapsed * node.driftSpeed + node.driftPhase) * 20;
-          const driftY = Math.cos(elapsed * node.driftSpeed * 1.2 + node.driftPhase) * 20;
+          const driftX = Math.sin(elapsed * node.driftSpeed + node.driftPhase) * 22;
+          const driftY = Math.cos(elapsed * node.driftSpeed * 1.2 + node.driftPhase) * 22;
           const driftZ = Math.sin(elapsed * 0.4 + node.driftPhase) * 14;
 
           const liveChaosX = node.cx + driftX;
@@ -227,7 +252,6 @@ export default function HeroBackgroundCanvas() {
           const y3d = liveChaosY * (1 - gridFactor) + node.ty * gridFactor;
           const z3d = liveChaosZ * (1 - gridFactor) + node.tz * gridFactor;
 
-          // 3D Rotation
           const x1 = x3d * Math.cos(rotY) + z3d * Math.sin(rotY);
           const y1 = y3d;
           const z1 = -x3d * Math.sin(rotY) + z3d * Math.cos(rotY);
@@ -252,14 +276,20 @@ export default function HeroBackgroundCanvas() {
         });
 
         // ---------------------------------------------------------------------
-        // SOVEREIGN GEOFENCE CONCENTRIC BOUNDARY RINGS
-        // Professional Slate & Sovereign Emerald hairline perimeter rings
+        // FULL-WIDTH CONCENTRIC GEOFENCE RINGS (Sovereign Boundaries)
+        // Stretches across the wide viewport
         // ---------------------------------------------------------------------
         if (gridFactor > 0.05) {
-          const ringAlphas = [0.22, 0.16, 0.11];
-          perimeterRings.forEach((rRad, rIdx) => {
-            const currentRad = rRad * (0.85 + gridFactor * 0.15);
-            const ySquish = 0.58;
+          const ringRadii = [
+            Math.min(width, height) * 0.28,
+            Math.min(width * 0.42, height * 0.62),
+            Math.max(width * 0.48, 620)
+          ];
+          const ringAlphas = [0.22, 0.16, 0.10];
+          const ySquish = 0.58;
+
+          ringRadii.forEach((rRad, rIdx) => {
+            const currentRad = rRad * (0.88 + gridFactor * 0.12);
             const rx = Math.max(currentRad, 1);
             const ry = Math.max(currentRad * ySquish, 1);
 
@@ -268,30 +298,27 @@ export default function HeroBackgroundCanvas() {
             ctx.ellipse(cx, cy, rx, ry, rotY * 0.5, 0, Math.PI * 2);
 
             if (gridFactor > 0.85) {
-              // Solid hairline sovereign boundary
               ctx.setLineDash([]);
-              // Ring 0: Sovereign Emerald | Ring 1 & 2: Institutional Slate
               ctx.strokeStyle = rIdx === 0
                 ? `rgba(4, 120, 87, ${ringAlphas[rIdx] * 1.5 * gridFactor})` // Deep Emerald
                 : `rgba(51, 65, 85, ${ringAlphas[rIdx] * gridFactor})`;       // Deep Slate
-              ctx.lineWidth = rIdx === 0 ? 1.0 : 0.75;
+              ctx.lineWidth = rIdx === 0 ? 1.1 : 0.75;
             } else {
-              // Establishing perimeter: fine architectural dashed lines
-              ctx.setLineDash([4, 6]);
+              ctx.setLineDash([6, 8]);
               ctx.strokeStyle = `rgba(51, 65, 85, ${ringAlphas[rIdx] * gridFactor})`;
               ctx.lineWidth = 0.75;
             }
             ctx.stroke();
 
-            // Subtle compass cardinal ticks on outer ring
+            // Precision compass cardinal ticks on perimeter ring
             if (rIdx === 0 && gridFactor > 0.7) {
-              for (let a = 0; a < Math.PI * 2; a += Math.PI / 4) {
-                const tx1 = cx + Math.cos(a) * (rx - 4);
-                const ty1 = cy + Math.sin(a) * (ry - 4);
-                const tx2 = cx + Math.cos(a) * (rx + 4);
-                const ty2 = cy + Math.sin(a) * (ry + 4);
+              for (let a = 0; a < Math.PI * 2; a += Math.PI / 6) {
+                const tx1 = cx + Math.cos(a) * (rx - 5);
+                const ty1 = cy + Math.sin(a) * (ry - 5);
+                const tx2 = cx + Math.cos(a) * (rx + 5);
+                const ty2 = cy + Math.sin(a) * (ry + 5);
                 ctx.setLineDash([]);
-                ctx.strokeStyle = `rgba(4, 120, 87, ${0.3 * gridFactor})`;
+                ctx.strokeStyle = `rgba(4, 120, 87, ${0.28 * gridFactor})`;
                 ctx.beginPath();
                 ctx.moveTo(tx1, ty1);
                 ctx.lineTo(tx2, ty2);
@@ -304,16 +331,16 @@ export default function HeroBackgroundCanvas() {
         }
 
         // ---------------------------------------------------------------------
-        // REFINED WARM CHAMPAGNE & SAGE CORE AMBIENT WASH (Sovereign Vault)
+        // REFINED WARM CHAMPAGNE & EMERALD CORE AMBIENT WASH
         // ---------------------------------------------------------------------
         if (pulseFactor > 0 && elapsed >= 3.0) {
-          const coreAlpha = (elapsed >= 7.0 ? 0.22 : ((elapsed - 3.0) / 4.0) * 0.18) * pulseFactor;
-          const coreGlowRadius = Math.max(50, 220 + Math.sin(elapsed * 2.2) * 18);
+          const coreAlpha = (elapsed >= 7.0 ? 0.20 : ((elapsed - 3.0) / 4.0) * 0.16) * pulseFactor;
+          const coreGlowRadius = Math.max(60, Math.min(width, height) * 0.32 + Math.sin(elapsed * 2.2) * 18);
 
           const coreGrad = ctx.createRadialGradient(cx, cy, 5, cx, cy, coreGlowRadius);
-          coreGrad.addColorStop(0, `rgba(217, 119, 6, ${coreAlpha * 0.65})`);  // Warm Burnished Gold
-          coreGrad.addColorStop(0.35, `rgba(4, 120, 87, ${coreAlpha * 0.35})`); // Deep Forest Emerald
-          coreGrad.addColorStop(0.7, `rgba(2, 132, 199, ${coreAlpha * 0.12})`);  // Blueprint Sapphire
+          coreGrad.addColorStop(0, `rgba(217, 119, 6, ${coreAlpha * 0.65})`);
+          coreGrad.addColorStop(0.35, `rgba(4, 120, 87, ${coreAlpha * 0.35})`);
+          coreGrad.addColorStop(0.7, `rgba(2, 132, 199, ${coreAlpha * 0.12})`);
           coreGrad.addColorStop(1, 'rgba(217, 119, 6, 0)');
 
           ctx.fillStyle = coreGrad;
@@ -323,7 +350,7 @@ export default function HeroBackgroundCanvas() {
         }
 
         // ---------------------------------------------------------------------
-        // 0–2s: COMPLEXITY (Delicate Disconnected Lines in Open Space)
+        // 0–2s: COMPLEXITY (Full-width floating disconnected lines)
         // ---------------------------------------------------------------------
         if (elapsed < 2.5) {
           const chaosAlpha = elapsed < 2.0 ? 0.32 : 0.32 * (1.0 - (elapsed - 2.0) / 0.5);
@@ -331,17 +358,16 @@ export default function HeroBackgroundCanvas() {
 
           projectedNodes.forEach((pn, i) => {
             const shardAngle = pn.id * 1.37 + elapsed * 0.35;
-            const shardLen = 18 + (pn.id % 6) * 4;
+            const shardLen = 22 + (pn.id % 7) * 4;
             const xEnd = pn.x + Math.cos(shardAngle) * shardLen;
             const yEnd = pn.y + Math.sin(shardAngle) * shardLen;
 
-            ctx.strokeStyle = `rgba(51, 65, 85, ${chaosAlpha * pn.alpha})`; // Slate
+            ctx.strokeStyle = `rgba(51, 65, 85, ${chaosAlpha * pn.alpha})`;
             ctx.beginPath();
             ctx.moveTo(pn.x, pn.y);
             ctx.lineTo(xEnd, yEnd);
             ctx.stroke();
 
-            // Hair-thin floating architectural tick
             if (pn.id % 5 === 0) {
               ctx.strokeStyle = `rgba(100, 116, 139, ${chaosAlpha * 0.5 * pn.alpha})`;
               ctx.strokeRect(pn.x - 2.5, pn.y - 2.5, 5, 5);
@@ -350,7 +376,7 @@ export default function HeroBackgroundCanvas() {
         }
 
         // ---------------------------------------------------------------------
-        // 2–4s: CONNECTIONS & 4–10s: ARCHITECTURAL ORDER LATTICE
+        // 2–4s: CONNECTIONS & 4–10s: ARCHITECTURAL LATTICE (Spanning Full Width)
         // ---------------------------------------------------------------------
         if (connectFactor > 0) {
           edges.forEach((edge) => {
@@ -360,9 +386,8 @@ export default function HeroBackgroundCanvas() {
 
             const baseLineAlpha = (edge.isCore ? 0.28 : 0.14) * connectFactor * Math.min(p1.alpha, p2.alpha);
 
-            // Refined hairline vectors (0.75px)
             ctx.lineWidth = gridFactor > 0.5 ? 0.9 : 0.7;
-            ctx.strokeStyle = `rgba(51, 65, 85, ${baseLineAlpha})`; // Deep Slate
+            ctx.strokeStyle = `rgba(51, 65, 85, ${baseLineAlpha})`;
 
             ctx.beginPath();
             ctx.moveTo(p1.x, p1.y);
@@ -374,8 +399,8 @@ export default function HeroBackgroundCanvas() {
               const accentAlpha = (edge.isCore ? 0.38 : 0.15) * pulseFactor * connectFactor;
               ctx.lineWidth = 0.75;
               ctx.strokeStyle = edge.isCore
-                ? `rgba(217, 119, 6, ${accentAlpha})`  // Warm Burnished Gold
-                : `rgba(4, 120, 87, ${accentAlpha * 0.8})`; // Forest Emerald
+                ? `rgba(217, 119, 6, ${accentAlpha})`
+                : `rgba(4, 120, 87, ${accentAlpha * 0.8})`;
               ctx.beginPath();
               ctx.moveTo(p1.x, p1.y);
               ctx.lineTo(p2.x, p2.y);
@@ -383,7 +408,7 @@ export default function HeroBackgroundCanvas() {
             }
           });
 
-          // TRAVELING VALIDATION PHOTONS
+          // TRAVELING VALIDATION PHOTONS ACROSS THE ENTIRE WIDTH
           if (pulseFactor > 0) {
             photons.forEach((photon) => {
               photon.progress += photon.speed * 0.014;
@@ -404,15 +429,13 @@ export default function HeroBackgroundCanvas() {
 
               const pAlpha = pulseFactor * Math.sin(photon.progress * Math.PI) * Math.min(p1.alpha, p2.alpha);
 
-              // Refined halo (Gold or Emerald)
               ctx.beginPath();
               ctx.arc(px, py, 3.5, 0, Math.PI * 2);
               ctx.fillStyle = photon.isGold
-                ? `rgba(217, 119, 6, ${pAlpha * 0.4})`
-                : `rgba(4, 120, 87, ${pAlpha * 0.4})`;
+                ? `rgba(217, 119, 6, ${pAlpha * 0.45})`
+                : `rgba(4, 120, 87, ${pAlpha * 0.45})`;
               ctx.fill();
 
-              // Sharp photon core
               ctx.beginPath();
               ctx.arc(px, py, 1.2, 0, Math.PI * 2);
               ctx.fillStyle = photon.isGold
@@ -424,16 +447,15 @@ export default function HeroBackgroundCanvas() {
         }
 
         // ---------------------------------------------------------------------
-        // NODES & VERTICES (Architectural Precision Pins)
+        // NODES & VERTICES (Spanning full left-to-right breadth)
         // ---------------------------------------------------------------------
         projectedNodes.forEach((pn) => {
           const radius = pn.isCore ? 2.6 : 1.8;
 
           if (gridFactor > 0.6) {
-            // Ordered Diamond Pin
             ctx.beginPath();
             ctx.arc(pn.x, pn.y, radius, 0, Math.PI * 2);
-            ctx.fillStyle = pn.isCore ? '#047857' : '#0f172a'; // Forest Emerald / Deep Obsidian Navy
+            ctx.fillStyle = pn.isCore ? '#047857' : '#0f172a';
             ctx.fill();
 
             if (pulseFactor > 0) {
@@ -446,7 +468,6 @@ export default function HeroBackgroundCanvas() {
               ctx.stroke();
             }
           } else {
-            // Floating points in chaos
             ctx.beginPath();
             ctx.arc(pn.x, pn.y, radius, 0, Math.PI * 2);
             ctx.fillStyle = `rgba(51, 65, 85, ${0.45 * pn.alpha})`;
@@ -455,7 +476,7 @@ export default function HeroBackgroundCanvas() {
         });
 
         // ---------------------------------------------------------------------
-        // 7–10s SOVEREIGN ORDER: Sacred Isometric Seal (Negentropy Vault)
+        // 7–10s SOVEREIGN ORDER: Central Geometric Vault Seal
         // ---------------------------------------------------------------------
         if (gridFactor > 0.85) {
           ctx.save();
@@ -463,19 +484,16 @@ export default function HeroBackgroundCanvas() {
 
           const corePulse = Math.sin(elapsed * 2.2) * 2;
 
-          // Outer Enclave Diamond (Burnished Gold)
           ctx.rotate(elapsed * 0.03);
           ctx.strokeStyle = `rgba(217, 119, 6, ${0.55 * pulseFactor})`;
           ctx.lineWidth = 1.0;
           ctx.strokeRect(-22 - corePulse, -22 - corePulse, 44 + corePulse * 2, 44 + corePulse * 2);
 
-          // Inner Governance Diamond (Forest Emerald)
           ctx.rotate(Math.PI / 4);
           ctx.strokeStyle = `rgba(4, 120, 87, ${0.45 * pulseFactor})`;
           ctx.lineWidth = 0.8;
           ctx.strokeRect(-16, -16, 32, 32);
 
-          // Center Core Pin
           ctx.beginPath();
           ctx.arc(0, 0, 3, 0, Math.PI * 2);
           ctx.fillStyle = '#b45309';
@@ -501,7 +519,6 @@ export default function HeroBackgroundCanvas() {
   return (
     <div className="absolute inset-0 w-full h-full pointer-events-none overflow-hidden select-none">
       <canvas ref={canvasRef} className="w-full h-full block" />
-      {/* Delicate gradient fade into next section */}
       <div className="absolute bottom-0 inset-x-0 h-24 bg-gradient-to-t from-[#f8fafc] via-[#f8fafc]/60 to-transparent pointer-events-none" />
     </div>
   );
