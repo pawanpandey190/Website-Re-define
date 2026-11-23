@@ -1,6 +1,11 @@
 import React from 'react';
-import { Shield, Lock, Terminal, Globe, ArrowRight } from 'lucide-react';
+import { Shield, Lock, ArrowRight, CheckCircle2 } from 'lucide-react';
 
+/*
+ * Executive Footer
+ * Contains the comprehensive site map and navigation links
+ * migrated from the top navbar, organized into clear architectural columns.
+ */
 export default function Footer({ onBriefingClick, onNavigateSection }) {
   const handleNav = (e, sectionId) => {
     e.preventDefault();
@@ -11,6 +16,7 @@ export default function Footer({ onBriefingClick, onNavigateSection }) {
 
   return (
     <footer className="bg-white border-t border-slate-200 text-slate-600 text-xs">
+      
       {/* Top Pre-Footer Call to Action (Bright Executive Theme) */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 border-b border-slate-200">
         <div className="p-8 sm:p-12 rounded-3xl bg-gradient-to-br from-white via-emerald-50/40 to-slate-50 text-slate-900 border border-slate-200 flex flex-col lg:flex-row items-center justify-between gap-8 shadow-sm">
@@ -23,7 +29,7 @@ export default function Footer({ onBriefingClick, onNavigateSection }) {
               Win the Enterprise AI Race with Sovereign Order
             </h3>
             <p className="text-slate-600 text-sm leading-relaxed">
-              Join Global 2000 CIOs, CISOs, and General Counsels who deploy generative AI at 4x speed without ever compromising enterprise data.
+              Join Global 2000 CIOs, CISOs, and General Counsels who deploy generative AI at 4x velocity without ever compromising enterprise data.
             </p>
           </div>
 
@@ -44,9 +50,10 @@ export default function Footer({ onBriefingClick, onNavigateSection }) {
         </div>
       </div>
 
-      {/* Main Footer Links */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 mb-12">
+      {/* Main Footer Links & Site Map (Containing all Navbar Destinations) */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-8 mb-14">
+          
           {/* Brand Col */}
           <div className="lg:col-span-2 space-y-4">
             <div className="flex items-center gap-3">
@@ -67,50 +74,133 @@ export default function Footer({ onBriefingClick, onNavigateSection }) {
               <span className="text-slate-900 font-bold">Negentropy</span> (/nɛɡˈɛntrəpi/): The physical creation of order out of chaos. Negentrophi engineers NXπ—the independent, self-hosted control plane for governed enterprise AI agents.
             </p>
 
-            <div className="font-mono text-[11px] text-slate-500 font-semibold">
-              OPERATING ENCLAVES: ZURICH • FRANKFURT • NEW YORK • TOKYO • SINGAPORE
+            <div className="font-mono text-[11px] text-slate-500 font-semibold space-y-1">
+              <div>OPERATING ENCLAVES:</div>
+              <div className="text-slate-700">ZURICH • FRANKFURT • NEW YORK • TOKYO • SINGAPORE</div>
             </div>
           </div>
 
-          {/* Col 2 */}
+          {/* Col 1: Platform & Architecture (from Navbar) */}
           <div className="space-y-3">
             <div className="text-xs font-mono font-bold text-slate-900 uppercase tracking-wider">
               Platform
             </div>
             <ul className="space-y-2 text-xs">
-              <li><button onClick={(e) => handleNav(e, 'detail-control-plane')} className="hover:text-emerald-700 transition cursor-pointer text-left">What NXπ Is</button></li>
-              <li><button onClick={(e) => handleNav(e, 'detail-governed-run')} className="hover:text-emerald-700 transition cursor-pointer text-left">10-Stage Governed Run</button></li>
-              <li><button onClick={(e) => handleNav(e, 'detail-architecture')} className="hover:text-emerald-700 transition cursor-pointer text-left">6 Architectural Moats</button></li>
-              <li><button onClick={(e) => handleNav(e, 'detail-engineering')} className="hover:text-emerald-700 transition cursor-pointer text-left">Engineering Facts</button></li>
+              <li>
+                <button onClick={(e) => handleNav(e, 'detail-control-plane')} className="hover:text-emerald-700 transition cursor-pointer text-left">
+                  What NXπ Is
+                </button>
+              </li>
+              <li>
+                <button onClick={(e) => handleNav(e, 'detail-governed-run')} className="hover:text-emerald-700 transition cursor-pointer text-left">
+                  10-Stage Governed Run
+                </button>
+              </li>
+              <li>
+                <button onClick={(e) => handleNav(e, 'detail-architecture')} className="hover:text-emerald-700 transition cursor-pointer text-left">
+                  6 Architectural Moats
+                </button>
+              </li>
+              <li>
+                <button onClick={(e) => handleNav(e, 'detail-engineering')} className="hover:text-emerald-700 transition cursor-pointer text-left">
+                  Engineering Facts
+                </button>
+              </li>
             </ul>
           </div>
 
-          {/* Col 3 */}
+          {/* Col 2: Regulated Industries (from Navbar) */}
           <div className="space-y-3">
             <div className="text-xs font-mono font-bold text-slate-900 uppercase tracking-wider">
-              Solutions & Trust
+              Industries
             </div>
             <ul className="space-y-2 text-xs">
-              <li><button onClick={(e) => handleNav(e, 'detail-industries')} className="hover:text-emerald-700 transition cursor-pointer text-left">Regulated Industries</button></li>
-              <li><button onClick={(e) => handleNav(e, 'detail-perspectives')} className="hover:text-emerald-700 transition cursor-pointer text-left">CISO & Architect Path</button></li>
-              <li><button onClick={(e) => handleNav(e, 'detail-perspectives')} className="hover:text-emerald-700 transition cursor-pointer text-left">Developer Gateway</button></li>
-              <li><button onClick={(e) => handleNav(e, 'detail-perspectives')} className="hover:text-emerald-700 transition cursor-pointer text-left">EU AI Act Conformity</button></li>
+              <li>
+                <button onClick={(e) => handleNav(e, 'detail-industries')} className="hover:text-emerald-700 transition cursor-pointer text-left">
+                  Banking & Capital Markets
+                </button>
+              </li>
+              <li>
+                <button onClick={(e) => handleNav(e, 'detail-industries')} className="hover:text-emerald-700 transition cursor-pointer text-left">
+                  Healthcare & Life Sciences
+                </button>
+              </li>
+              <li>
+                <button onClick={(e) => handleNav(e, 'detail-industries')} className="hover:text-emerald-700 transition cursor-pointer text-left">
+                  Insurance & Actuarial
+                </button>
+              </li>
+              <li>
+                <button onClick={(e) => handleNav(e, 'detail-industries')} className="hover:text-emerald-700 transition cursor-pointer text-left">
+                  Sovereign & Public Sector
+                </button>
+              </li>
+              <li>
+                <button onClick={(e) => handleNav(e, 'detail-industries')} className="hover:text-emerald-700 transition cursor-pointer text-left">
+                  Telecom & Critical Infra
+                </button>
+              </li>
             </ul>
           </div>
 
-          {/* Col 4 */}
+          {/* Col 3: Role Perspectives (from Navbar) */}
           <div className="space-y-3">
             <div className="text-xs font-mono font-bold text-slate-900 uppercase tracking-wider">
-              Executive Briefings
+              Perspectives
             </div>
             <ul className="space-y-2 text-xs">
-              <li><button onClick={onBriefingClick} className="hover:text-emerald-700 transition text-left cursor-pointer">Schedule CIO Briefing</button></li>
-              <li><button onClick={onBriefingClick} className="hover:text-emerald-700 transition text-left cursor-pointer">Request CISO Threat Model</button></li>
-              <li><button onClick={onBriefingClick} className="hover:text-emerald-700 transition text-left cursor-pointer">Legal Counsel Dossier</button></li>
-              <li><button onClick={onBriefingClick} className="hover:text-emerald-700 transition text-left cursor-pointer">Bare-Metal Enclave Specs</button></li>
-              <li><button onClick={(e) => handleNav(e, 'detail-industries')} className="hover:text-emerald-700 transition text-left cursor-pointer">View Industry Use Cases</button></li>
+              <li>
+                <button onClick={(e) => handleNav(e, 'detail-perspectives')} className="hover:text-emerald-700 transition cursor-pointer text-left">
+                  CISOs & Architects
+                </button>
+              </li>
+              <li>
+                <button onClick={(e) => handleNav(e, 'detail-perspectives')} className="hover:text-emerald-700 transition cursor-pointer text-left">
+                  Enterprise Buyers
+                </button>
+              </li>
+              <li>
+                <button onClick={(e) => handleNav(e, 'detail-perspectives')} className="hover:text-emerald-700 transition cursor-pointer text-left">
+                  Platform Developers
+                </button>
+              </li>
+              <li>
+                <button onClick={(e) => handleNav(e, 'detail-perspectives')} className="hover:text-emerald-700 transition cursor-pointer text-left">
+                  General Counsel & EU AI Act
+                </button>
+              </li>
             </ul>
           </div>
+
+          {/* Col 4: Executive Briefings */}
+          <div className="space-y-3">
+            <div className="text-xs font-mono font-bold text-slate-900 uppercase tracking-wider">
+              Engagement
+            </div>
+            <ul className="space-y-2 text-xs">
+              <li>
+                <button onClick={onBriefingClick} className="hover:text-emerald-700 transition text-left cursor-pointer font-semibold text-slate-900">
+                  Schedule CXO Briefing
+                </button>
+              </li>
+              <li>
+                <button onClick={onBriefingClick} className="hover:text-emerald-700 transition text-left cursor-pointer">
+                  Request CISO Threat Model
+                </button>
+              </li>
+              <li>
+                <button onClick={onBriefingClick} className="hover:text-emerald-700 transition text-left cursor-pointer">
+                  Legal Counsel Dossier
+                </button>
+              </li>
+              <li>
+                <button onClick={onBriefingClick} className="hover:text-emerald-700 transition text-left cursor-pointer">
+                  Bare-Metal Enclave Specs
+                </button>
+              </li>
+            </ul>
+          </div>
+
         </div>
 
         {/* Bottom Line */}
