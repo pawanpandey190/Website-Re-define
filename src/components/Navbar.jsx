@@ -5,20 +5,20 @@ export default function Navbar({ onBriefingClick }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const navLinks = [
-    { label: 'Platform', href: '#platform' },
-    { label: 'Governed Run', href: '#governed-run' },
-    { label: 'Architecture', href: '#architecture' },
-    { label: 'Facts', href: '#metrics' },
-    { label: 'Industries', href: '#industries' },
-    { label: 'Perspectives', href: '#perspectives' },
+    { label: 'Platform', href: '#detail-control-plane' },
+    { label: 'Governed Run', href: '#detail-governed-run' },
+    { label: 'Architecture', href: '#detail-architecture' },
+    { label: 'Facts', href: '#detail-engineering' },
+    { label: 'Industries', href: '#detail-industries' },
+    { label: 'Perspectives', href: '#detail-perspectives' },
   ];
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 w-full border-b border-slate-200 bg-white/95 backdrop-blur-md">
+    <header className="sticky top-0 z-50 w-full border-b border-slate-200 bg-white/95 backdrop-blur-md">
       <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
         {/* Brand Logo */}
         <div className="flex items-center gap-3.5">
-          <a href="#" className="flex items-center gap-3 group">
+          <a href="#" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className="flex items-center gap-3 group">
             <div className="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center shadow-xs">
               <div className="relative w-5 h-5">
                 <div className="absolute inset-0 rounded-sm border border-emerald-600 rotate-45 transform"></div>

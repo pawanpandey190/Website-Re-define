@@ -28,7 +28,7 @@ export default function Footer({ onBriefingClick }) {
               Schedule CXO Briefing
             </button>
             <a
-              href="#governed-run"
+              href="#detail-governed-run"
               className="px-6 py-3.5 rounded-xl font-semibold text-xs text-slate-800 hover:text-slate-950 bg-white border border-slate-300 text-center transition shadow-xs hover:bg-slate-50"
             >
               Walk Through a Governed Run
@@ -71,10 +71,10 @@ export default function Footer({ onBriefingClick }) {
               Platform
             </div>
             <ul className="space-y-2 text-xs">
-              <li><a href="#platform" className="hover:text-emerald-700 transition">What NXπ Is</a></li>
-              <li><a href="#governed-run" className="hover:text-emerald-700 transition">10-Stage Governed Run</a></li>
-              <li><a href="#architecture" className="hover:text-emerald-700 transition">6 Architectural Moats</a></li>
-              <li><a href="#metrics" className="hover:text-emerald-700 transition">Engineering Facts</a></li>
+              <li><a href="#detail-control-plane" className="hover:text-emerald-700 transition">What NXπ Is</a></li>
+              <li><a href="#detail-governed-run" className="hover:text-emerald-700 transition">10-Stage Governed Run</a></li>
+              <li><a href="#detail-architecture" className="hover:text-emerald-700 transition">6 Architectural Moats</a></li>
+              <li><a href="#detail-engineering" className="hover:text-emerald-700 transition">Engineering Facts</a></li>
             </ul>
           </div>
 
@@ -84,10 +84,10 @@ export default function Footer({ onBriefingClick }) {
               Solutions & Trust
             </div>
             <ul className="space-y-2 text-xs">
-              <li><a href="#industries" className="hover:text-emerald-700 transition">Regulated Industries</a></li>
-              <li><a href="#perspectives" className="hover:text-emerald-700 transition">CISO & Architect Path</a></li>
-              <li><a href="#perspectives" className="hover:text-emerald-700 transition">Developer Gateway</a></li>
-              <li><a href="#perspectives" className="hover:text-emerald-700 transition">EU AI Act Conformity</a></li>
+              <li><a href="#detail-industries" className="hover:text-emerald-700 transition">Regulated Industries</a></li>
+              <li><a href="#detail-perspectives" className="hover:text-emerald-700 transition">CISO & Architect Path</a></li>
+              <li><a href="#detail-perspectives" className="hover:text-emerald-700 transition">Developer Gateway</a></li>
+              <li><a href="#detail-perspectives" className="hover:text-emerald-700 transition">EU AI Act Conformity</a></li>
             </ul>
           </div>
 

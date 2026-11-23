@@ -7,6 +7,7 @@
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
     font-size: 16px;
     letter-spacing: -0.011em;
+    scroll-behavior: smooth;
   }
   body {
     background-color: #f8fafc;
@@ -70,63 +71,37 @@
   background: #94a3b8;
 }
 
-/* ═══════════════════════════════════════════════════════════
-   ANTHROPIC ONE-SWIPE SCROLL SNAP SYSTEM
-   Full-viewport sections with mandatory snap on scroll
-   ═══════════════════════════════════════════════════════════ */
+/* ═══════════════════════════════════════════════════════
+   FIRST VIEWPORT — The "One Swipe" Page
+   Hero + compact overview fit within one screen height.
+   The hero is constrained to ~60vh so the overview bar
+   is visible immediately below without scrolling.
+   ═══════════════════════════════════════════════════════ */
 
-/* The snap container: entire page snaps section-by-section */
-.snap-scroll-container {
-  scroll-snap-type: y mandatory;
-  overflow-y: auto;
-  height: 100vh;
-  scroll-behavior: smooth;
-  -webkit-overflow-scrolling: touch;
-}
-
-/* Each snap panel fills the viewport and snaps to top */
-.snap-panel {
-  scroll-snap-align: start;
-  scroll-snap-stop: always;
+.first-viewport {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  position: relative;
-  scroll-margin-top: 0px;
 }
 
-/* Hero snap panel — exact 100vh, vertically centered content */
-.snap-panel-hero {
-  scroll-snap-align: start;
-  scroll-snap-stop: always;
-  height: 100vh;
-  min-height: 100vh;
-  max-height: 100vh;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
+/* Constrain the Hero section to leave room for overview */
+.first-viewport > section:first-child,
+.first-viewport > div:first-child > section {
+  min-height: 55vh !important;
+  max-height: 65vh;
+  flex: 0 0 auto;
 }
 
-/* Hero inner section override to fill the snap panel */
-.snap-panel-hero > section {
-  flex: 1;
-  min-height: 100% !important;
-  height: 100%;
+/* Deep-dive sections: smooth scroll target offset for fixed navbar */
+[id^="detail-"] {
+  scroll-margin-top: 5rem;
 }
 
-/* Footer doesn't need to be 100vh */
-.snap-panel-footer {
-  scroll-snap-align: start;
-  min-height: auto;
-}
-
-/* On very small screens / mobile, relax snap to proximity for better UX */
-@media (max-height: 600px) {
-  .snap-scroll-container {
-    scroll-snap-type: y proximity;
-  }
-  .snap-panel {
-    min-height: auto;
+/* On short viewports, let content flow naturally */
+@media (max-height: 700px) {
+  .first-viewport > section:first-child,
+  .first-viewport > div:first-child > section {
+    min-height: auto !important;
+    max-height: none;
   }
 }
