@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
-import PlatformPillars from './components/PlatformPillars';
+import AnthropicPlatformExperience from './components/AnthropicPlatformExperience';
 import BriefingModal from './components/BriefingModal';
 import Footer from './components/Footer';
 
@@ -18,11 +18,11 @@ export default function App() {
 
       {/* Main Content Sections */}
       <main className="flex-1">
-        {/* 1. Hero Section with Executive System Architecture Canvas */}
+        {/* 1. Hero Section (Untouched as requested) */}
         <Hero onBriefingClick={openBriefingModal} />
 
-        {/* 2. Five Sovereign Platform Pillars (Data Residency, Sovereignty, Air-Gap, Governance, Auditability) */}
-        <PlatformPillars onBriefingClick={openBriefingModal} />
+        {/* 2. Anthropic-Style Storytelling Platform Experience (Sovereign AgentOps) */}
+        <AnthropicPlatformExperience onBriefingClick={openBriefingModal} />
       </main>
 
       {/* Footer */}

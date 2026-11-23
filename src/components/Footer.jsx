@@ -28,10 +28,10 @@ export default function Footer({ onBriefingClick }) {
               Schedule CXO Briefing
             </button>
             <a
-              href="#section-1"
+              href="#governed-run"
               className="px-6 py-3.5 rounded-xl font-semibold text-xs text-slate-800 hover:text-slate-950 bg-white border border-slate-300 text-center transition shadow-xs hover:bg-slate-50"
             >
-              Explore 4 Platform Pillars
+              Walk Through a Governed Run
             </a>
           </div>
         </div>
@@ -50,14 +50,14 @@ export default function Footer({ onBriefingClick }) {
                 <span className="font-extrabold text-lg text-slate-900 font-sans tracking-tight">
                   Negentrophi
                 </span>
-                <span className="px-1.5 py-0.5 text-[9px] font-mono font-bold uppercase rounded bg-emerald-100 text-emerald-800 border border-emerald-300">
-                  NXPI
+                <span className="px-1.5 py-0.5 text-[10px] font-mono font-bold uppercase rounded bg-emerald-100 text-emerald-800 border border-emerald-300">
+                  NXπ
                 </span>
               </div>
             </div>
 
             <p className="text-xs text-slate-600 leading-relaxed max-w-sm">
-              <span className="text-slate-900 font-bold">Negentropy</span> (/nɛɡˈɛntrəpi/): The physical creation of order out of chaos. Negentrophi engineers NXPI—the sovereign governance, air-gap, and cryptographic auditability control plane for the enterprise AI universe.
+              <span className="text-slate-900 font-bold">Negentropy</span> (/nɛɡˈɛntrəpi/): The physical creation of order out of chaos. Negentrophi engineers NXπ—the independent, self-hosted control plane for governed enterprise AI agents.
             </p>
 
             <div className="font-mono text-[11px] text-slate-500 font-semibold">
@@ -68,27 +68,26 @@ export default function Footer({ onBriefingClick }) {
           {/* Col 2 */}
           <div className="space-y-3">
             <div className="text-xs font-mono font-bold text-slate-900 uppercase tracking-wider">
-              Platform Pillars
+              Platform
             </div>
             <ul className="space-y-2 text-xs">
-              <li><a href="#section-1" className="hover:text-emerald-700 transition">Section 1: Data Residency</a></li>
-              <li><a href="#section-2" className="hover:text-emerald-700 transition">Section 2: Sovereignty</a></li>
-              <li><a href="#section-3" className="hover:text-emerald-700 transition">Section 3: Air-Gap Solution</a></li>
-              <li><a href="#section-4" className="hover:text-emerald-700 transition">Section 4: Governance</a></li>
+              <li><a href="#platform" className="hover:text-emerald-700 transition">What NXπ Is</a></li>
+              <li><a href="#governed-run" className="hover:text-emerald-700 transition">10-Stage Governed Run</a></li>
+              <li><a href="#architecture" className="hover:text-emerald-700 transition">6 Architectural Moats</a></li>
+              <li><a href="#metrics" className="hover:text-emerald-700 transition">Engineering Facts</a></li>
             </ul>
           </div>
 
           {/* Col 3 */}
           <div className="space-y-3">
             <div className="text-xs font-mono font-bold text-slate-900 uppercase tracking-wider">
-              Sovereignty & Trust
+              Solutions & Trust
             </div>
             <ul className="space-y-2 text-xs">
-              <li><a href="#section-4" className="hover:text-emerald-700 transition">EU AI Act Conformity</a></li>
-              <li><a href="#section-3" className="hover:text-emerald-700 transition">FedRAMP High Readiness</a></li>
-              <li><a href="#section-1" className="hover:text-emerald-700 transition">Swiss Banking Cloud Specs</a></li>
-              <li><a href="#section-4" className="hover:text-emerald-700 transition">SOC 2 Type II Certification</a></li>
-              <li><a href="#section-3" className="hover:text-emerald-700 transition">Zero Egress Guarantee</a></li>
+              <li><a href="#industries" className="hover:text-emerald-700 transition">Regulated Industries</a></li>
+              <li><a href="#perspectives" className="hover:text-emerald-700 transition">CISO & Architect Path</a></li>
+              <li><a href="#perspectives" className="hover:text-emerald-700 transition">Developer Gateway</a></li>
+              <li><a href="#perspectives" className="hover:text-emerald-700 transition">EU AI Act Conformity</a></li>
             </ul>
           </div>
 

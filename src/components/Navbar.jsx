@@ -5,10 +5,12 @@ export default function Navbar({ onBriefingClick }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const navLinks = [
-    { label: 'Section 1', href: '#section-1' },
-    { label: 'Section 2', href: '#section-2' },
-    { label: 'Section 3', href: '#section-3' },
-    { label: 'Section 4', href: '#section-4' },
+    { label: 'Platform', href: '#platform' },
+    { label: 'Governed Run', href: '#governed-run' },
+    { label: 'Architecture', href: '#architecture' },
+    { label: 'Facts', href: '#metrics' },
+    { label: 'Industries', href: '#industries' },
+    { label: 'Perspectives', href: '#perspectives' },
   ];
 
   return (
@@ -30,8 +32,8 @@ export default function Navbar({ onBriefingClick }) {
                 <span className="font-extrabold text-xl tracking-tight text-slate-900 font-sans">
                   Negentrophi
                 </span>
-                <span className="px-1.5 py-0.5 text-[10px] font-mono font-bold uppercase rounded bg-emerald-100 text-emerald-800 border border-emerald-300">
-                  NXPI
+                <span className="px-1.5 py-0.5 text-[11px] font-mono font-bold uppercase rounded bg-emerald-100 text-emerald-800 border border-emerald-300">
+                  NXπ
                 </span>
               </div>
               <span className="text-[10px] font-mono text-slate-500 tracking-wider uppercase -mt-0.5 font-semibold">
