@@ -12,21 +12,22 @@ export default function App() {
   const closeBriefingModal = () => setBriefingModalOpen(false);
 
   return (
-    <div className="min-h-screen bg-[#f8fafc] text-slate-900 flex flex-col font-sans selection:bg-emerald-100 selection:text-emerald-900">
-      {/* Top Executive Navigation */}
+    <div className="snap-scroll-container bg-[#f8fafc] text-slate-900 font-sans selection:bg-emerald-100 selection:text-emerald-900">
+      {/* Top Executive Navigation — fixed on top, outside snap flow */}
       <Navbar onBriefingClick={openBriefingModal} />
 
-      {/* Main Content Sections */}
-      <main className="flex-1">
-        {/* 1. Hero Section (Untouched as requested) */}
+      {/* ═══ SNAP PANEL 1: HERO (Full Viewport, One Swipe) ═══ */}
+      <div className="snap-panel-hero">
         <Hero onBriefingClick={openBriefingModal} />
+      </div>
 
-        {/* 2. Anthropic-Style Storytelling Platform Experience (Sovereign AgentOps) */}
-        <AnthropicPlatformExperience onBriefingClick={openBriefingModal} />
-      </main>
+      {/* ═══ SNAP PANELS 2–8: Anthropic-Style Editorial Chapters ═══ */}
+      <AnthropicPlatformExperience onBriefingClick={openBriefingModal} />
 
-      {/* Footer */}
-      <Footer onBriefingClick={openBriefingModal} />
+      {/* ═══ FOOTER ═══ */}
+      <div className="snap-panel-footer">
+        <Footer onBriefingClick={openBriefingModal} />
+      </div>
 
       {/* Confidential CXO Briefing Modal */}
       <BriefingModal isOpen={briefingModalOpen} onClose={closeBriefingModal} />

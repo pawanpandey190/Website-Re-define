@@ -244,7 +244,7 @@ export default function AnthropicPlatformExperience({ onBriefingClick }) {
           ===================================================================== */}
       <section 
         id="platform" 
-        className="w-full py-28 sm:py-36 border-t border-slate-200 bg-[#ffffff] relative overflow-hidden"
+        className="snap-panel w-full py-28 sm:py-36 border-t border-slate-200 bg-[#ffffff] relative overflow-hidden"
       >
         <div className="max-w-7xl mx-auto px-6 sm:px-12 lg:px-16">
           
@@ -395,7 +395,7 @@ export default function AnthropicPlatformExperience({ onBriefingClick }) {
           ===================================================================== */}
       <section 
         id="governed-run" 
-        className="w-full py-28 sm:py-36 border-t border-slate-200 bg-[#f8fafc] relative overflow-hidden"
+        className="snap-panel w-full py-28 sm:py-36 border-t border-slate-200 bg-[#f8fafc] relative overflow-hidden"
       >
         <div className="max-w-7xl mx-auto px-6 sm:px-12 lg:px-16">
           
@@ -510,7 +510,7 @@ export default function AnthropicPlatformExperience({ onBriefingClick }) {
           ===================================================================== */}
       <section 
         id="architecture" 
-        className="w-full py-28 sm:py-36 border-t border-slate-200 bg-white relative overflow-hidden"
+        className="snap-panel w-full py-28 sm:py-36 border-t border-slate-200 bg-white relative overflow-hidden"
       >
         <div className="max-w-7xl mx-auto px-6 sm:px-12 lg:px-16">
           
@@ -606,7 +606,7 @@ export default function AnthropicPlatformExperience({ onBriefingClick }) {
           ===================================================================== */}
       <section 
         id="metrics" 
-        className="w-full py-28 sm:py-36 border-t border-slate-200 bg-[#f8fafc] relative overflow-hidden"
+        className="snap-panel w-full py-28 sm:py-36 border-t border-slate-200 bg-[#f8fafc] relative overflow-hidden"
       >
         <div className="max-w-7xl mx-auto px-6 sm:px-12 lg:px-16">
           
@@ -710,7 +710,7 @@ export default function AnthropicPlatformExperience({ onBriefingClick }) {
           ===================================================================== */}
       <section 
         id="industries" 
-        className="w-full py-28 sm:py-36 border-t border-slate-200 bg-white relative overflow-hidden"
+        className="snap-panel w-full py-28 sm:py-36 border-t border-slate-200 bg-white relative overflow-hidden"
       >
         <div className="max-w-7xl mx-auto px-6 sm:px-12 lg:px-16">
           
@@ -814,7 +814,7 @@ export default function AnthropicPlatformExperience({ onBriefingClick }) {
           ===================================================================== */}
       <section 
         id="perspectives" 
-        className="w-full py-28 sm:py-36 border-t border-slate-200 bg-[#f8fafc] relative overflow-hidden"
+        className="snap-panel w-full py-28 sm:py-36 border-t border-slate-200 bg-[#f8fafc] relative overflow-hidden"
       >
         <div className="max-w-7xl mx-auto px-6 sm:px-12 lg:px-16">
           
@@ -918,7 +918,7 @@ export default function AnthropicPlatformExperience({ onBriefingClick }) {
           ===================================================================== */}
       <section 
         id="briefing" 
-        className="w-full py-28 sm:py-36 border-t border-slate-200 bg-white relative overflow-hidden"
+        className="snap-panel w-full py-28 sm:py-36 border-t border-slate-200 bg-white relative overflow-hidden"
       >
         <div className="max-w-7xl mx-auto px-6 sm:px-12 lg:px-16">
           <div className="p-10 sm:p-16 rounded-3xl bg-gradient-to-br from-white via-emerald-50/30 to-slate-50 border-2 border-slate-200 shadow-md space-y-8">

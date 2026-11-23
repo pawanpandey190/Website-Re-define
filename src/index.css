@@ -69,3 +69,64 @@
 ::-webkit-scrollbar-thumb:hover {
   background: #94a3b8;
 }
+
+/* ═══════════════════════════════════════════════════════════
+   ANTHROPIC ONE-SWIPE SCROLL SNAP SYSTEM
+   Full-viewport sections with mandatory snap on scroll
+   ═══════════════════════════════════════════════════════════ */
+
+/* The snap container: entire page snaps section-by-section */
+.snap-scroll-container {
+  scroll-snap-type: y mandatory;
+  overflow-y: auto;
+  height: 100vh;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Each snap panel fills the viewport and snaps to top */
+.snap-panel {
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  scroll-margin-top: 0px;
+}
+
+/* Hero snap panel — exact 100vh, vertically centered content */
+.snap-panel-hero {
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  height: 100vh;
+  min-height: 100vh;
+  max-height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Hero inner section override to fill the snap panel */
+.snap-panel-hero > section {
+  flex: 1;
+  min-height: 100% !important;
+  height: 100%;
+}
+
+/* Footer doesn't need to be 100vh */
+.snap-panel-footer {
+  scroll-snap-align: start;
+  min-height: auto;
+}
+
+/* On very small screens / mobile, relax snap to proximity for better UX */
+@media (max-height: 600px) {
+  .snap-scroll-container {
+    scroll-snap-type: y proximity;
+  }
+  .snap-panel {
+    min-height: auto;
+  }
+}
