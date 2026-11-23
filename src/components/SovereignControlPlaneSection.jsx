@@ -57,26 +57,26 @@ export default function SovereignControlPlaneSection({ onExploreDetails, onBrief
       {/* Expansive Wide Container (Increased Width for Tiles) */}
       <div className="max-w-[94rem] mx-auto px-6 sm:px-10 lg:px-14 relative z-10">
         
-        {/* Horizontal Header Block: Left Headline + Right Text (Reduced Font Size) */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 lg:gap-14 pb-12 sm:pb-16 border-b border-slate-200/80 mb-12 sm:mb-14">
+        {/* Horizontal Header Block: Architectural 2-Column Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-start pb-12 sm:pb-16 border-b border-slate-200 mb-12 sm:mb-16">
           
           {/* Left: Refined Headline */}
-          <div className="max-w-2xl">
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight leading-[1.1]">
+          <div className="lg:col-span-7">
+            <h2 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-black text-slate-900 tracking-[-0.03em] leading-[1.12]">
               An independent control plane.{' '}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-700 via-teal-700 to-slate-900 block mt-1">
+              <span className="text-slate-500 font-extrabold block sm:inline">
                 Not another agent builder.
               </span>
             </h2>
           </div>
 
-          {/* Right: Horizontal Descriptive Copy */}
-          <div className="max-w-xl">
-            <p className="text-base sm:text-lg text-slate-600 font-normal leading-relaxed">
+          {/* Right: Architectural Column with Clean Vertical Divider */}
+          <div className="lg:col-span-5 lg:pl-8 lg:border-l lg:border-slate-200 space-y-3">
+            <p className="text-base sm:text-lg text-slate-600 leading-relaxed font-normal">
               Hyperscalers govern agents inside their own cloud. Model vendors govern their own models.
-              <span className="text-slate-900 font-semibold block mt-1.5">
-                NXπ sits above all of them: self-hosted, provider-neutral, and open by protocol.
-              </span>
+            </p>
+            <p className="text-base sm:text-lg text-slate-900 font-semibold leading-relaxed">
+              NXπ sits above all of them: <span className="text-emerald-700 font-bold">self-hosted</span>, <span className="text-emerald-700 font-bold">provider-neutral</span>, and open by protocol.
             </p>
           </div>
 
