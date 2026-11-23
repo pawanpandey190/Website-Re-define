@@ -70,7 +70,7 @@ export default function Hero() {
 
             {/* Constant Stationary Sentence (Rock-solid, never moves or wraps differently) */}
             <span className="block text-slate-900 mt-2 sm:mt-4 text-left">
-              every AI system in your enterprise.
+              your entire AI workforce.
             </span>
           </h1>
 
