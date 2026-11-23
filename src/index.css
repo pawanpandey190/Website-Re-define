@@ -71,37 +71,7 @@
   background: #94a3b8;
 }
 
-/* ═══════════════════════════════════════════════════════
-   FIRST VIEWPORT — The "One Swipe" Page
-   Hero + compact overview fit within one screen height.
-   The hero is constrained to ~60vh so the overview bar
-   is visible immediately below without scrolling.
-   ═══════════════════════════════════════════════════════ */
-
-.first-viewport {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-}
-
-/* Constrain the Hero section to leave room for overview */
-.first-viewport > section:first-child,
-.first-viewport > div:first-child > section {
-  min-height: 55vh !important;
-  max-height: 65vh;
-  flex: 0 0 auto;
-}
-
-/* Deep-dive sections: smooth scroll target offset for fixed navbar */
+/* Deep-dive sections: smooth scroll target offset for sticky navbar */
 [id^="detail-"] {
-  scroll-margin-top: 5rem;
-}
-
-/* On short viewports, let content flow naturally */
-@media (max-height: 700px) {
-  .first-viewport > section:first-child,
-  .first-viewport > div:first-child > section {
-    min-height: auto !important;
-    max-height: none;
-  }
+  scroll-margin-top: 6rem;
 }

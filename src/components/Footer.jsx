@@ -1,7 +1,14 @@
 import React from 'react';
 import { Shield, Lock, Terminal, Globe, ArrowRight } from 'lucide-react';
 
-export default function Footer({ onBriefingClick }) {
+export default function Footer({ onBriefingClick, onNavigateSection }) {
+  const handleNav = (e, sectionId) => {
+    e.preventDefault();
+    if (onNavigateSection) {
+      onNavigateSection(sectionId);
+    }
+  };
+
   return (
     <footer className="bg-white border-t border-slate-200 text-slate-600 text-xs">
       {/* Top Pre-Footer Call to Action (Bright Executive Theme) */}
@@ -23,16 +30,16 @@ export default function Footer({ onBriefingClick }) {
           <div className="flex flex-col sm:flex-row gap-3 w-full lg:w-auto">
             <button
               onClick={onBriefingClick}
-              className="px-7 py-3.5 rounded-xl font-bold text-xs font-mono text-white bg-emerald-600 hover:bg-emerald-700 transition shadow-sm text-center whitespace-nowrap active:scale-95"
+              className="px-7 py-3.5 rounded-xl font-bold text-xs font-mono text-white bg-emerald-600 hover:bg-emerald-700 transition shadow-sm text-center whitespace-nowrap active:scale-95 cursor-pointer"
             >
               Schedule CXO Briefing
             </button>
-            <a
-              href="#detail-governed-run"
-              className="px-6 py-3.5 rounded-xl font-semibold text-xs text-slate-800 hover:text-slate-950 bg-white border border-slate-300 text-center transition shadow-xs hover:bg-slate-50"
+            <button
+              onClick={(e) => handleNav(e, 'detail-governed-run')}
+              className="px-6 py-3.5 rounded-xl font-semibold text-xs text-slate-800 hover:text-slate-950 bg-white border border-slate-300 text-center transition shadow-xs hover:bg-slate-50 cursor-pointer"
             >
               Walk Through a Governed Run
-            </a>
+            </button>
           </div>
         </div>
       </div>
@@ -71,10 +78,10 @@ export default function Footer({ onBriefingClick }) {
               Platform
             </div>
             <ul className="space-y-2 text-xs">
-              <li><a href="#detail-control-plane" className="hover:text-emerald-700 transition">What NXπ Is</a></li>
-              <li><a href="#detail-governed-run" className="hover:text-emerald-700 transition">10-Stage Governed Run</a></li>
-              <li><a href="#detail-architecture" className="hover:text-emerald-700 transition">6 Architectural Moats</a></li>
-              <li><a href="#detail-engineering" className="hover:text-emerald-700 transition">Engineering Facts</a></li>
+              <li><button onClick={(e) => handleNav(e, 'detail-control-plane')} className="hover:text-emerald-700 transition cursor-pointer text-left">What NXπ Is</button></li>
+              <li><button onClick={(e) => handleNav(e, 'detail-governed-run')} className="hover:text-emerald-700 transition cursor-pointer text-left">10-Stage Governed Run</button></li>
+              <li><button onClick={(e) => handleNav(e, 'detail-architecture')} className="hover:text-emerald-700 transition cursor-pointer text-left">6 Architectural Moats</button></li>
+              <li><button onClick={(e) => handleNav(e, 'detail-engineering')} className="hover:text-emerald-700 transition cursor-pointer text-left">Engineering Facts</button></li>
             </ul>
           </div>
 
@@ -84,10 +91,10 @@ export default function Footer({ onBriefingClick }) {
               Solutions & Trust
             </div>
             <ul className="space-y-2 text-xs">
-              <li><a href="#detail-industries" className="hover:text-emerald-700 transition">Regulated Industries</a></li>
-              <li><a href="#detail-perspectives" className="hover:text-emerald-700 transition">CISO & Architect Path</a></li>
-              <li><a href="#detail-perspectives" className="hover:text-emerald-700 transition">Developer Gateway</a></li>
-              <li><a href="#detail-perspectives" className="hover:text-emerald-700 transition">EU AI Act Conformity</a></li>
+              <li><button onClick={(e) => handleNav(e, 'detail-industries')} className="hover:text-emerald-700 transition cursor-pointer text-left">Regulated Industries</button></li>
+              <li><button onClick={(e) => handleNav(e, 'detail-perspectives')} className="hover:text-emerald-700 transition cursor-pointer text-left">CISO & Architect Path</button></li>
+              <li><button onClick={(e) => handleNav(e, 'detail-perspectives')} className="hover:text-emerald-700 transition cursor-pointer text-left">Developer Gateway</button></li>
+              <li><button onClick={(e) => handleNav(e, 'detail-perspectives')} className="hover:text-emerald-700 transition cursor-pointer text-left">EU AI Act Conformity</button></li>
             </ul>
           </div>
 
@@ -97,11 +104,11 @@ export default function Footer({ onBriefingClick }) {
               Executive Briefings
             </div>
             <ul className="space-y-2 text-xs">
-              <li><button onClick={onBriefingClick} className="hover:text-emerald-700 transition text-left">Schedule CIO Briefing</button></li>
-              <li><button onClick={onBriefingClick} className="hover:text-emerald-700 transition text-left">Request CISO Threat Model</button></li>
-              <li><button onClick={onBriefingClick} className="hover:text-emerald-700 transition text-left">Legal Counsel Dossier</button></li>
-              <li><button onClick={onBriefingClick} className="hover:text-emerald-700 transition text-left">Bare-Metal Enclave Specs</button></li>
-              <li><a href="#use-cases" className="hover:text-emerald-700 transition">View Industry Use Cases</a></li>
+              <li><button onClick={onBriefingClick} className="hover:text-emerald-700 transition text-left cursor-pointer">Schedule CIO Briefing</button></li>
+              <li><button onClick={onBriefingClick} className="hover:text-emerald-700 transition text-left cursor-pointer">Request CISO Threat Model</button></li>
+              <li><button onClick={onBriefingClick} className="hover:text-emerald-700 transition text-left cursor-pointer">Legal Counsel Dossier</button></li>
+              <li><button onClick={onBriefingClick} className="hover:text-emerald-700 transition text-left cursor-pointer">Bare-Metal Enclave Specs</button></li>
+              <li><button onClick={(e) => handleNav(e, 'detail-industries')} className="hover:text-emerald-700 transition text-left cursor-pointer">View Industry Use Cases</button></li>
             </ul>
           </div>
         </div>

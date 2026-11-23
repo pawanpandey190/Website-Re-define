@@ -1,25 +1,36 @@
 import React, { useState } from 'react';
 import { Shield, Lock, Menu, X, ArrowRight } from 'lucide-react';
 
-export default function Navbar({ onBriefingClick }) {
+export default function Navbar({ currentView, onNavigateHome, onNavigateSection, onBriefingClick }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const navLinks = [
-    { label: 'Platform', href: '#detail-control-plane' },
-    { label: 'Governed Run', href: '#detail-governed-run' },
-    { label: 'Architecture', href: '#detail-architecture' },
-    { label: 'Facts', href: '#detail-engineering' },
-    { label: 'Industries', href: '#detail-industries' },
-    { label: 'Perspectives', href: '#detail-perspectives' },
+    { label: 'Platform', section: 'detail-control-plane' },
+    { label: 'Governed Run', section: 'detail-governed-run' },
+    { label: 'Architecture', section: 'detail-architecture' },
+    { label: 'Facts', section: 'detail-engineering' },
+    { label: 'Industries', section: 'detail-industries' },
+    { label: 'Perspectives', section: 'detail-perspectives' },
   ];
+
+  const handleLinkClick = (e, sectionId) => {
+    e.preventDefault();
+    if (onNavigateSection) {
+      onNavigateSection(sectionId);
+    }
+  };
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-slate-200 bg-white/95 backdrop-blur-md">
       <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-        {/* Brand Logo */}
+        
+        {/* Brand Logo: Always returns to Homepage */}
         <div className="flex items-center gap-3.5">
-          <a href="#" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className="flex items-center gap-3 group">
-            <div className="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center shadow-xs">
+          <button 
+            onClick={onNavigateHome}
+            className="flex items-center gap-3 group text-left cursor-pointer focus:outline-none"
+          >
+            <div className="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center shadow-xs group-hover:border-emerald-400 transition-colors">
               <div className="relative w-5 h-5">
                 <div className="absolute inset-0 rounded-sm border border-emerald-600 rotate-45 transform"></div>
                 <div className="absolute inset-1 rounded-sm border border-teal-500 rotate-12 transform"></div>
@@ -40,35 +51,35 @@ export default function Navbar({ onBriefingClick }) {
                 Order in AI Chaos
               </span>
             </div>
-          </a>
+          </button>
         </div>
 
         {/* Desktop Navigation Links */}
         <div className="hidden md:flex items-center gap-8 text-xs font-semibold text-slate-700">
           {navLinks.map((link) => (
-            <a
+            <button
               key={link.label}
-              href={link.href}
-              className="hover:text-emerald-700 transition-colors py-1 relative group"
+              onClick={(e) => handleLinkClick(e, link.section)}
+              className="hover:text-emerald-700 transition-colors py-1 relative group cursor-pointer focus:outline-none"
             >
               {link.label}
               <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-emerald-600 group-hover:w-full transition-all duration-200"></span>
-            </a>
+            </button>
           ))}
         </div>
 
         {/* Executive Action CTAs */}
         <div className="hidden sm:flex items-center gap-3">
           <button
-            onClick={onBriefingClick}
-            className="px-4 py-2.5 rounded-lg text-xs font-bold text-slate-700 hover:text-slate-900 border border-slate-300 hover:border-slate-400 bg-white hover:bg-slate-50 transition-all shadow-xs"
+            onClick={() => onNavigateSection('detail-control-plane')}
+            className="px-4 py-2.5 rounded-lg text-xs font-bold text-slate-700 hover:text-slate-900 border border-slate-300 hover:border-slate-400 bg-white hover:bg-slate-50 transition-all shadow-xs cursor-pointer"
           >
-            Executive Dossier
+            Explore Platform
           </button>
 
           <button
             onClick={onBriefingClick}
-            className="px-4 py-2.5 rounded-lg text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700 transition-all shadow-sm flex items-center gap-1.5 active:scale-95"
+            className="px-4 py-2.5 rounded-lg text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700 transition-all shadow-sm flex items-center gap-1.5 active:scale-95 cursor-pointer"
           >
             <Lock className="w-3.5 h-3.5 text-white" />
             <span>Schedule CXO Briefing</span>
@@ -92,14 +103,16 @@ export default function Navbar({ onBriefingClick }) {
         <div className="md:hidden border-b border-slate-200 bg-white px-6 py-5 space-y-4 shadow-lg">
           <div className="space-y-3">
             {navLinks.map((link) => (
-              <a
+              <button
                 key={link.label}
-                href={link.href}
-                onClick={() => setMobileMenuOpen(false)}
-                className="block text-sm font-semibold text-slate-800 hover:text-emerald-700 py-1"
+                onClick={(e) => {
+                  setMobileMenuOpen(false);
+                  handleLinkClick(e, link.section);
+                }}
+                className="block w-full text-left text-sm font-semibold text-slate-800 hover:text-emerald-700 py-1"
               >
                 {link.label}
-              </a>
+              </button>
             ))}
           </div>
 
@@ -116,11 +129,11 @@ export default function Navbar({ onBriefingClick }) {
             <button
               onClick={() => {
                 setMobileMenuOpen(false);
-                onBriefingClick();
+                onNavigateSection('detail-control-plane');
               }}
               className="w-full py-2 rounded-lg text-xs font-semibold text-slate-700 border border-slate-300 bg-white"
             >
-              Request Executive Dossier
+              Explore Full Platform
             </button>
           </div>
         </div>
