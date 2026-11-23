@@ -4,15 +4,14 @@ import { ArrowUp, ArrowRight } from 'lucide-react';
 /*
  * Synchronized Executive Footer (100% Unified Palette & Typography)
  * 
- * Synchronized with the entire website design system:
- * - Canvas Background: bg-[#f8fafc] (matching body & hero)
- * - Borders: border-slate-200
- * - Typography: Inter (font-sans) & JetBrains Mono (font-mono)
- * - Font Colors:
- *   - Primary Headings: text-slate-900 font-black
- *   - Secondary Text: text-slate-600 font-normal
- *   - Interactive Links: text-slate-600 hover:text-slate-950 font-medium
- *   - Monospace Accents: text-xs font-mono font-bold text-slate-500 / text-emerald-800
+ * Uses the exact color combination of the Sovereign Control Plane section:
+ * - Canvas Background: bg-white (pure white) with border-slate-200
+ * - Primary Headline: text-slate-900 font-black
+ * - Secondary Headline Accent: text-slate-500 font-extrabold
+ * - Body Copy: text-slate-600 font-normal leading-relaxed
+ * - Brand Accent: text-emerald-700 font-bold
+ * - Cards & Tiles: bg-slate-50/80 border border-slate-200 hover:border-emerald-500 hover:bg-white
+ * - Buttons & Actions: text-slate-900 hover:text-emerald-700 / bg-slate-900 text-white
  */
 export default function Footer({ onBriefingClick, onNavigateSection }) {
   const handleNav = (e, sectionId) => {
@@ -27,47 +26,51 @@ export default function Footer({ onBriefingClick, onNavigateSection }) {
   };
 
   return (
-    <footer className="w-full bg-[#f8fafc] border-t border-slate-200 text-slate-600 text-sm font-sans">
+    <footer className="w-full bg-white border-t border-slate-200 text-slate-600 text-sm font-sans relative overflow-hidden">
       
       {/* ═══════════════════════════════════════════════════════════
           1. PRE-FOOTER EDITORIAL CALL TO ACTION
-          Synchronized typography & colors with SovereignControlPlaneSection
+          Matches "An independent control plane. Not another agent builder."
           ═══════════════════════════════════════════════════════════ */}
       <div className="max-w-[94rem] mx-auto px-6 sm:px-10 lg:px-14 pt-20 sm:pt-28 pb-16 border-b border-slate-200">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-start">
           
-          <div className="max-w-2xl space-y-3">
-            <span className="text-xs font-mono font-bold tracking-wider text-emerald-800 uppercase block">
-              ENTERPRISE AGENT GOVERNANCE
-            </span>
-            
-            <h3 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight leading-[1.12]">
-              Govern your entire AI workforce{' '}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-700 via-teal-700 to-slate-900 block mt-1">
-                with mathematical certainty.
+          {/* Left: Synchronized 2-tone Headline */}
+          <div className="lg:col-span-7 space-y-3">
+            <h3 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-black text-slate-900 tracking-[-0.03em] leading-[1.12]">
+              Govern your entire AI workforce.{' '}
+              <span className="text-slate-500 font-extrabold block sm:inline">
+                With mathematical certainty.
               </span>
             </h3>
-
-            <p className="text-base sm:text-lg text-slate-600 leading-relaxed font-normal pt-1">
-              Independent, self-hosted control plane for autonomous enterprise agents under customer-held cryptographic keys.
-            </p>
           </div>
 
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
-            <button
-              onClick={onBriefingClick}
-              className="px-7 py-3.5 rounded-xl text-sm font-bold text-white bg-emerald-600 hover:bg-emerald-700 transition-all shadow-sm cursor-pointer flex items-center justify-center gap-2 active:scale-95"
-            >
-              <span>Schedule CXO Briefing</span>
-              <ArrowRight className="w-4 h-4" />
-            </button>
+          {/* Right: Architectural Column with Clean Vertical Divider */}
+          <div className="lg:col-span-5 lg:pl-8 lg:border-l lg:border-slate-200 space-y-5">
+            <p className="text-base sm:text-lg text-slate-600 leading-relaxed font-normal">
+              Autonomous enterprise agents under customer-held cryptographic keys.
+            </p>
+            <p className="text-base sm:text-lg text-slate-900 font-semibold leading-relaxed">
+              NXπ sits above all models: <span className="text-emerald-700 font-bold">self-hosted</span>, <span className="text-emerald-700 font-bold">provider-neutral</span>, and open by protocol.
+            </p>
 
-            <button
-              onClick={(e) => handleNav(e, 'detail-control-plane')}
-              className="px-7 py-3.5 rounded-xl text-sm font-bold text-slate-800 hover:text-slate-950 bg-white border border-slate-300 hover:border-slate-400 shadow-xs transition-all cursor-pointer text-center"
-            >
-              Explore Architecture
-            </button>
+            {/* Action Buttons */}
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">
+              <button
+                onClick={onBriefingClick}
+                className="px-7 py-3.5 rounded-xl font-bold text-xs sm:text-sm text-white bg-slate-900 hover:bg-slate-800 transition-all shadow-sm flex items-center justify-center gap-2 cursor-pointer active:scale-95"
+              >
+                <span>Schedule CXO Briefing</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
+
+              <button
+                onClick={(e) => handleNav(e, 'detail-control-plane')}
+                className="px-7 py-3.5 rounded-xl font-bold text-xs sm:text-sm text-slate-900 bg-slate-50/80 hover:bg-white border border-slate-200 hover:border-emerald-500 transition-all cursor-pointer text-center"
+              >
+                Explore Architecture
+              </button>
+            </div>
           </div>
 
         </div>
@@ -107,27 +110,27 @@ export default function Footer({ onBriefingClick, onNavigateSection }) {
             </div>
             <ul className="space-y-2.5 text-xs sm:text-sm">
               <li>
-                <button onClick={(e) => handleNav(e, 'detail-control-plane')} className="text-slate-600 hover:text-slate-950 transition-colors cursor-pointer text-left block font-medium">
+                <button onClick={(e) => handleNav(e, 'detail-control-plane')} className="text-slate-600 hover:text-emerald-700 transition-colors cursor-pointer text-left block font-medium">
                   What NXπ Is
                 </button>
               </li>
               <li>
-                <button onClick={(e) => handleNav(e, 'detail-governed-run')} className="text-slate-600 hover:text-slate-950 transition-colors cursor-pointer text-left block font-medium">
+                <button onClick={(e) => handleNav(e, 'detail-governed-run')} className="text-slate-600 hover:text-emerald-700 transition-colors cursor-pointer text-left block font-medium">
                   10-Stage Governed Run
                 </button>
               </li>
               <li>
-                <button onClick={(e) => handleNav(e, 'detail-architecture')} className="text-slate-600 hover:text-slate-950 transition-colors cursor-pointer text-left block font-medium">
+                <button onClick={(e) => handleNav(e, 'detail-architecture')} className="text-slate-600 hover:text-emerald-700 transition-colors cursor-pointer text-left block font-medium">
                   6 Architectural Moats
                 </button>
               </li>
               <li>
-                <button onClick={(e) => handleNav(e, 'detail-engineering')} className="text-slate-600 hover:text-slate-950 transition-colors cursor-pointer text-left block font-medium">
+                <button onClick={(e) => handleNav(e, 'detail-engineering')} className="text-slate-600 hover:text-emerald-700 transition-colors cursor-pointer text-left block font-medium">
                   Engineering Facts
                 </button>
               </li>
               <li>
-                <button onClick={(e) => handleNav(e, 'detail-control-plane')} className="text-slate-600 hover:text-slate-950 transition-colors cursor-pointer text-left block font-medium">
+                <button onClick={(e) => handleNav(e, 'detail-control-plane')} className="text-slate-600 hover:text-emerald-700 transition-colors cursor-pointer text-left block font-medium">
                   Model Providers (11 / 63)
                 </button>
               </li>
@@ -141,27 +144,27 @@ export default function Footer({ onBriefingClick, onNavigateSection }) {
             </div>
             <ul className="space-y-2.5 text-xs sm:text-sm">
               <li>
-                <button onClick={(e) => handleNav(e, 'detail-industries')} className="text-slate-600 hover:text-slate-950 transition-colors cursor-pointer text-left block font-medium">
+                <button onClick={(e) => handleNav(e, 'detail-industries')} className="text-slate-600 hover:text-emerald-700 transition-colors cursor-pointer text-left block font-medium">
                   Banking & Capital Markets
                 </button>
               </li>
               <li>
-                <button onClick={(e) => handleNav(e, 'detail-industries')} className="text-slate-600 hover:text-slate-950 transition-colors cursor-pointer text-left block font-medium">
+                <button onClick={(e) => handleNav(e, 'detail-industries')} className="text-slate-600 hover:text-emerald-700 transition-colors cursor-pointer text-left block font-medium">
                   Healthcare & Life Sciences
                 </button>
               </li>
               <li>
-                <button onClick={(e) => handleNav(e, 'detail-industries')} className="text-slate-600 hover:text-slate-950 transition-colors cursor-pointer text-left block font-medium">
+                <button onClick={(e) => handleNav(e, 'detail-industries')} className="text-slate-600 hover:text-emerald-700 transition-colors cursor-pointer text-left block font-medium">
                   Insurance & Actuarial
                 </button>
               </li>
               <li>
-                <button onClick={(e) => handleNav(e, 'detail-industries')} className="text-slate-600 hover:text-slate-950 transition-colors cursor-pointer text-left block font-medium">
+                <button onClick={(e) => handleNav(e, 'detail-industries')} className="text-slate-600 hover:text-emerald-700 transition-colors cursor-pointer text-left block font-medium">
                   Sovereign & Public Sector
                 </button>
               </li>
               <li>
-                <button onClick={(e) => handleNav(e, 'detail-industries')} className="text-slate-600 hover:text-slate-950 transition-colors cursor-pointer text-left block font-medium">
+                <button onClick={(e) => handleNav(e, 'detail-industries')} className="text-slate-600 hover:text-emerald-700 transition-colors cursor-pointer text-left block font-medium">
                   Telecom & Infrastructure
                 </button>
               </li>
@@ -175,27 +178,27 @@ export default function Footer({ onBriefingClick, onNavigateSection }) {
             </div>
             <ul className="space-y-2.5 text-xs sm:text-sm">
               <li>
-                <button onClick={(e) => handleNav(e, 'detail-perspectives')} className="text-slate-600 hover:text-slate-950 transition-colors cursor-pointer text-left block font-medium">
+                <button onClick={(e) => handleNav(e, 'detail-perspectives')} className="text-slate-600 hover:text-emerald-700 transition-colors cursor-pointer text-left block font-medium">
                   CISOs & Security Architects
                 </button>
               </li>
               <li>
-                <button onClick={(e) => handleNav(e, 'detail-perspectives')} className="text-slate-600 hover:text-slate-950 transition-colors cursor-pointer text-left block font-medium">
+                <button onClick={(e) => handleNav(e, 'detail-perspectives')} className="text-slate-600 hover:text-emerald-700 transition-colors cursor-pointer text-left block font-medium">
                   Enterprise Buyers & CXOs
                 </button>
               </li>
               <li>
-                <button onClick={(e) => handleNav(e, 'detail-perspectives')} className="text-slate-600 hover:text-slate-950 transition-colors cursor-pointer text-left block font-medium">
+                <button onClick={(e) => handleNav(e, 'detail-perspectives')} className="text-slate-600 hover:text-emerald-700 transition-colors cursor-pointer text-left block font-medium">
                   AI Platform Developers
                 </button>
               </li>
               <li>
-                <button onClick={(e) => handleNav(e, 'detail-perspectives')} className="text-slate-600 hover:text-slate-950 transition-colors cursor-pointer text-left block font-medium">
+                <button onClick={(e) => handleNav(e, 'detail-perspectives')} className="text-slate-600 hover:text-emerald-700 transition-colors cursor-pointer text-left block font-medium">
                   General Counsel & Legal
                 </button>
               </li>
               <li>
-                <button onClick={(e) => handleNav(e, 'detail-perspectives')} className="text-slate-600 hover:text-slate-950 transition-colors cursor-pointer text-left block font-medium">
+                <button onClick={(e) => handleNav(e, 'detail-perspectives')} className="text-slate-600 hover:text-emerald-700 transition-colors cursor-pointer text-left block font-medium">
                   EU AI Act Art. 14 Dossier
                 </button>
               </li>
@@ -214,22 +217,22 @@ export default function Footer({ onBriefingClick, onNavigateSection }) {
                 </button>
               </li>
               <li>
-                <button onClick={onBriefingClick} className="text-slate-600 hover:text-slate-950 transition-colors cursor-pointer text-left block font-medium">
+                <button onClick={onBriefingClick} className="text-slate-600 hover:text-emerald-700 transition-colors cursor-pointer text-left block font-medium">
                   Request CISO Threat Model
                 </button>
               </li>
               <li>
-                <button onClick={onBriefingClick} className="text-slate-600 hover:text-slate-950 transition-colors cursor-pointer text-left block font-medium">
+                <button onClick={onBriefingClick} className="text-slate-600 hover:text-emerald-700 transition-colors cursor-pointer text-left block font-medium">
                   Legal Counsel Dossier
                 </button>
               </li>
               <li>
-                <button onClick={onBriefingClick} className="text-slate-600 hover:text-slate-950 transition-colors cursor-pointer text-left block font-medium">
+                <button onClick={onBriefingClick} className="text-slate-600 hover:text-emerald-700 transition-colors cursor-pointer text-left block font-medium">
                   Enclave Architecture Specs
                 </button>
               </li>
               <li>
-                <button onClick={(e) => handleNav(e, 'detail-briefing')} className="text-slate-600 hover:text-slate-950 transition-colors cursor-pointer text-left block font-medium">
+                <button onClick={(e) => handleNav(e, 'detail-briefing')} className="text-slate-600 hover:text-emerald-700 transition-colors cursor-pointer text-left block font-medium">
                   Book Technical Evaluation
                 </button>
               </li>
