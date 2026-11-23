@@ -1,9 +1,5 @@
 import React from 'react';
-import { 
-  Shield, Database, RefreshCw, Lock, ArrowRight, 
-  Layers, ShieldCheck, Zap, Scale,
-  CheckCircle2, Terminal, ChevronRight, Cpu
-} from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 
 /*
  * SovereignControlPlaneSection — Palantir-Style Refined Homepage Section
@@ -134,74 +130,6 @@ export default function SovereignControlPlaneSection({ onExploreDetails, onBrief
               </div>
             </div>
           ))}
-        </div>
-
-        {/* Live Engineering Proof Banner */}
-        <div className="rounded-3xl bg-slate-900 text-white p-8 sm:p-12 mb-14 shadow-xl relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
-          
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8 relative z-10">
-            <div className="space-y-2 max-w-2xl">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-950/80 border border-emerald-500/30 text-emerald-400 text-xs font-mono font-bold uppercase">
-                <Terminal className="w-3.5 h-3.5" />
-                <span>VERIFIABLE ENGINEERING AUDIT</span>
-              </div>
-              <h3 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-white">
-                562 API routes. 0 handler permission checks. 40,000+ tests.
-              </h3>
-              <p className="text-slate-400 text-sm sm:text-base leading-relaxed">
-                Centralised policy enforcement at the gateway ensures zero authorization bypass bugs. Documented in 164 Architecture Decision Records (ADRs).
-              </p>
-            </div>
-
-            <div className="flex flex-col sm:flex-row items-center gap-4 shrink-0">
-              <button
-                onClick={() => onExploreDetails('detail-engineering')}
-                className="w-full sm:w-auto px-7 py-3.5 rounded-xl font-bold text-xs sm:text-sm text-slate-900 bg-white hover:bg-slate-100 transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer"
-              >
-                <span>Read Technical Audit</span>
-                <ChevronRight className="w-4 h-4 text-slate-900" />
-              </button>
-              
-              <button
-                onClick={onBriefingClick}
-                className="w-full sm:w-auto px-7 py-3.5 rounded-xl font-bold text-xs sm:text-sm text-white bg-emerald-600 hover:bg-emerald-500 transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer"
-              >
-                <Lock className="w-4 h-4" />
-                <span>Schedule CXO Briefing</span>
-              </button>
-            </div>
-          </div>
-        </div>
-
-        {/* Primary Action Row */}
-        <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-6 pt-6 border-t border-slate-200">
-          <div>
-            <span className="text-[11px] font-mono font-bold text-slate-400 uppercase tracking-wider block mb-1">
-              READY FOR AUDIT & EVALUATION
-            </span>
-            <p className="text-sm sm:text-base text-slate-700 font-semibold">
-              Explore the complete 10-stage lifecycle, 6 defensibility moats, and regulated industry blueprints.
-            </p>
-          </div>
-
-          <div className="flex flex-col sm:flex-row items-center gap-3">
-            <button
-              onClick={() => onExploreDetails('detail-control-plane')}
-              className="w-full sm:w-auto px-7 py-3.5 rounded-xl font-bold text-xs sm:text-sm text-white bg-slate-900 hover:bg-slate-800 transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer"
-            >
-              <span>Explore Full Architecture & Details</span>
-              <ArrowRight className="w-4 h-4" />
-            </button>
-
-            <button
-              onClick={onBriefingClick}
-              className="w-full sm:w-auto px-7 py-3.5 rounded-xl font-bold text-xs sm:text-sm text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 transition-all flex items-center justify-center gap-2 cursor-pointer"
-            >
-              <Lock className="w-4 h-4" />
-              <span>Book 90-Min Briefing</span>
-            </button>
-          </div>
         </div>
 
       </div>
