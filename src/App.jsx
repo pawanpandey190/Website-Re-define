@@ -80,7 +80,7 @@ export default function App() {
 
       {/* VIEW 2: DEDICATED TECHNICAL DETAIL PAGE */}
       {currentView === 'details' && (
-        <main className="flex-1">
+        <main className="flex-1 pt-20">
           <PlatformDetailPage 
             initialSectionId={detailTargetSection}
             onBackHome={navigateToHome}

@@ -11,7 +11,7 @@ import React from 'react';
  */
 export default function Hero() {
   return (
-    <section className="relative w-full h-[calc(100vh-5rem)] sm:h-[calc(100dvh-5rem)] min-h-[360px] bg-black overflow-hidden border-b border-slate-200">
+    <section className="relative w-full h-screen sm:h-[100dvh] min-h-[480px] bg-black overflow-hidden border-b border-slate-200">
       <video
         className="w-full h-full object-cover"
         controls
