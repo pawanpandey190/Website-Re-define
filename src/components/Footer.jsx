@@ -86,13 +86,11 @@ export default function Footer({ onBriefingClick, onNavigateSection }) {
           {/* Column 1 & 2: Brand Identity */}
           <div className="col-span-2 space-y-4 pr-6">
             <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-lg bg-slate-50 border border-slate-200 flex items-center justify-center p-1.5 shadow-xs">
-                <img 
-                  src="/logo.png" 
-                  alt="Negentrophi logo" 
-                  className="w-full h-full object-contain"
-                />
-              </div>
+              <img 
+                src="/logo.png" 
+                alt="Negentrophi logo" 
+                className="h-8 w-auto object-contain"
+              />
               <div className="flex items-baseline gap-2">
                 <span className="text-xl font-black tracking-tight text-slate-900 font-sans">
                   NX<span className="italic font-normal">π</span>

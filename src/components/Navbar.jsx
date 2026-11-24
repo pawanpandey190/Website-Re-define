@@ -20,13 +20,11 @@ export default function Navbar({ onNavigateHome, onBriefingClick }) {
             className="flex items-center gap-3 group text-left cursor-pointer focus:outline-none"
             aria-label="NXπ home"
           >
-            <div className="w-10 h-10 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-center p-1.5 shadow-xs group-hover:border-slate-400 group-hover:bg-white transition-all">
-              <img 
-                src="/logo.png" 
-                alt="Negentrophi logo" 
-                className="w-full h-full object-contain"
-              />
-            </div>
+            <img 
+              src="/logo.png" 
+              alt="Negentrophi logo" 
+              className="h-9 sm:h-10 w-auto object-contain transition-transform group-hover:scale-105"
+            />
 
             <div className="flex flex-col leading-none">
               <div className="flex items-baseline gap-2">
