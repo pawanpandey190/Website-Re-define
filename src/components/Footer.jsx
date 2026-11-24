@@ -85,13 +85,22 @@ export default function Footer({ onBriefingClick, onNavigateSection }) {
           
           {/* Column 1 & 2: Brand Identity */}
           <div className="col-span-2 space-y-4 pr-6">
-            <div className="flex items-center gap-2.5">
-              <span className="text-xl font-black tracking-tight text-slate-900 font-sans">
-                Negentrophi
-              </span>
-              <span className="px-1.5 py-0.5 text-[11px] font-mono font-bold uppercase rounded bg-emerald-100 text-emerald-800 border border-emerald-300">
-                NXπ
-              </span>
+            <div className="flex items-center gap-3">
+              <div className="w-9 h-9 rounded-lg bg-slate-50 border border-slate-200 flex items-center justify-center p-1.5 shadow-xs">
+                <img 
+                  src="/logo.png" 
+                  alt="Negentrophi logo" 
+                  className="w-full h-full object-contain"
+                />
+              </div>
+              <div className="flex items-baseline gap-2">
+                <span className="text-xl font-black tracking-tight text-slate-900 font-sans">
+                  NX<span className="italic font-normal">π</span>
+                </span>
+                <span className="text-xs font-medium text-slate-500 tracking-wide">
+                  powered by <strong className="font-semibold text-slate-900">Negentrophi</strong>
+                </span>
+              </div>
             </div>
 
             <p className="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-sm font-normal">

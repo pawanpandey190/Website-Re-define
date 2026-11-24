@@ -13,30 +13,31 @@ export default function Navbar({ onNavigateHome, onBriefingClick }) {
     <header className="sticky top-0 z-50 w-full border-b border-slate-200 bg-white/95 backdrop-blur-md">
       <nav className="w-full px-6 sm:px-10 lg:px-16 xl:px-20 h-20 flex items-center justify-between">
         
-        {/* Brand Logo: Negentrophi */}
+        {/* Brand Logo: NXπ powered by Negentrophi */}
         <div className="flex items-center gap-3.5">
           <button 
             onClick={onNavigateHome}
             className="flex items-center gap-3 group text-left cursor-pointer focus:outline-none"
+            aria-label="NXπ home"
           >
-            <div className="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center shadow-xs group-hover:border-emerald-400 transition-colors">
-              <div className="relative w-5 h-5">
-                <div className="absolute inset-0 rounded-sm border border-emerald-600 rotate-45 transform"></div>
-                <div className="absolute inset-1 rounded-sm border border-teal-500 rotate-12 transform"></div>
-                <div className="absolute inset-2 bg-emerald-600 rounded-full"></div>
-              </div>
+            <div className="w-10 h-10 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-center p-1.5 shadow-xs group-hover:border-slate-400 group-hover:bg-white transition-all">
+              <img 
+                src="/logo.png" 
+                alt="Negentrophi logo" 
+                className="w-full h-full object-contain"
+              />
             </div>
 
-            <div className="flex flex-col">
-              <div className="flex items-center gap-2">
-                <span className="font-extrabold text-xl tracking-tight text-slate-900 font-sans">
-                  Negentrophi
+            <div className="flex flex-col leading-none">
+              <div className="flex items-baseline gap-2">
+                <span className="font-extrabold text-xl sm:text-2xl tracking-tight text-slate-900 font-sans">
+                  NX<span className="italic font-normal">π</span>
                 </span>
-                <span className="px-1.5 py-0.5 text-[11px] font-mono font-bold uppercase rounded bg-emerald-100 text-emerald-800 border border-emerald-300">
-                  NXπ
+                <span className="text-xs font-medium text-slate-500 tracking-wide">
+                  powered by <strong className="font-semibold text-slate-900">Negentrophi</strong>
                 </span>
               </div>
-              <span className="text-[10px] font-mono text-slate-500 tracking-wider uppercase -mt-0.5 font-semibold">
+              <span className="text-[10px] font-mono text-slate-400 tracking-wider uppercase font-semibold mt-0.5">
                 Order in AI Chaos
               </span>
             </div>
