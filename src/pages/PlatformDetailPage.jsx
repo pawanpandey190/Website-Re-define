@@ -35,8 +35,8 @@ export default function PlatformDetailPage({ initialSectionId, onBackHome, onBri
     <div className="min-h-screen bg-white text-slate-900 font-sans">
       
       {/* Detail Page Top Navigation Bar */}
-      <header className="sticky top-20 z-40 w-full border-b border-slate-200 bg-white/95 backdrop-blur-md px-4 sm:px-8 py-3.5 shadow-xs">
-        <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
+      <header className="sticky top-20 z-40 w-full border-b border-slate-200 bg-white/95 backdrop-blur-md py-3.5 shadow-xs">
+        <div className="w-full px-6 sm:px-10 lg:px-16 xl:px-20 flex items-center justify-between gap-4">
           
           {/* Back to Home Button */}
           <button

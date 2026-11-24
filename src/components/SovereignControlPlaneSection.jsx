@@ -50,8 +50,8 @@ export default function SovereignControlPlaneSection({ onExploreDetails, onBrief
       {/* Background Subtle Blueprint Grid Accent */}
       <div className="absolute inset-0 bg-grid-blueprint opacity-60 pointer-events-none" />
 
-      {/* Expansive Wide Container (Increased Width for Tiles) */}
-      <div className="max-w-[94rem] mx-auto px-6 sm:px-10 lg:px-14 relative z-10">
+      {/* Full-Width Expansive Container (Spans 100% Screen Width) */}
+      <div className="w-full px-6 sm:px-10 lg:px-16 xl:px-20 relative z-10">
         
         {/* Horizontal Header Block: Architectural 2-Column Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-start pb-12 sm:pb-16 border-b border-slate-200 mb-12 sm:mb-16">

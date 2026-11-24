@@ -32,7 +32,7 @@ export default function Footer({ onBriefingClick, onNavigateSection }) {
           1. PRE-FOOTER EDITORIAL CALL TO ACTION
           Matches "An independent control plane. Not another agent builder."
           ═══════════════════════════════════════════════════════════ */}
-      <div className="max-w-[94rem] mx-auto px-6 sm:px-10 lg:px-14 pt-20 sm:pt-28 pb-16 border-b border-slate-200">
+      <div className="w-full px-6 sm:px-10 lg:px-16 xl:px-20 pt-20 sm:pt-28 pb-16 border-b border-slate-200">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-start">
           
           {/* Left: Synchronized 2-tone Headline */}
@@ -80,7 +80,7 @@ export default function Footer({ onBriefingClick, onNavigateSection }) {
           2. UNIFIED 5-COLUMN DIRECTORY
           Clean typography hierarchy & consistent contrast
           ═══════════════════════════════════════════════════════════ */}
-      <div className="max-w-[94rem] mx-auto px-6 sm:px-10 lg:px-14 py-16 sm:py-20">
+      <div className="w-full px-6 sm:px-10 lg:px-16 xl:px-20 py-16 sm:py-20">
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-10 lg:gap-8">
           
           {/* Column 1 & 2: Brand Identity */}
@@ -246,7 +246,7 @@ export default function Footer({ onBriefingClick, onNavigateSection }) {
           3. BOTTOM LEGAL & METADATA BAR
           Synchronized border-slate-200 and text-slate-500
           ═══════════════════════════════════════════════════════════ */}
-      <div className="max-w-[94rem] mx-auto px-6 sm:px-10 lg:px-14 py-8 border-t border-slate-200">
+      <div className="w-full px-6 sm:px-10 lg:px-16 xl:px-20 py-8 border-t border-slate-200">
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-slate-500">
           
           <div>

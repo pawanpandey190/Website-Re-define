@@ -222,7 +222,7 @@ export default function DetailSections({ onBriefingClick }) {
           DETAIL 1: CONTROL PLANE — What NXπ Is
           ════════════════════════════════════════════════════ */}
       <section id="detail-control-plane" className="w-full py-24 sm:py-32 border-t-2 border-slate-200 bg-[#ffffff] relative scroll-mt-20">
-        <div className="max-w-7xl mx-auto px-6 sm:px-12 lg:px-16">
+        <div className="w-full px-6 sm:px-10 lg:px-16 xl:px-20">
           
           <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-widest text-emerald-800 mb-6">
             <span className="w-2 h-2 rounded-full bg-emerald-600 animate-pulse" />
@@ -304,7 +304,7 @@ export default function DetailSections({ onBriefingClick }) {
           DETAIL 2: GOVERNED RUN — Ten Stages
           ════════════════════════════════════════════════════ */}
       <section id="detail-governed-run" className="w-full py-24 sm:py-32 border-t-2 border-slate-200 bg-[#f8fafc] relative scroll-mt-20">
-        <div className="max-w-7xl mx-auto px-6 sm:px-12 lg:px-16">
+        <div className="w-full px-6 sm:px-10 lg:px-16 xl:px-20">
           
           <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-widest text-emerald-800 mb-6">
             <span className="w-2 h-2 rounded-full bg-emerald-600 animate-pulse" />
@@ -395,7 +395,7 @@ export default function DetailSections({ onBriefingClick }) {
           DETAIL 3: ARCHITECTURE — Six Moats
           ════════════════════════════════════════════════════ */}
       <section id="detail-architecture" className="w-full py-24 sm:py-32 border-t-2 border-slate-200 bg-white relative scroll-mt-20">
-        <div className="max-w-7xl mx-auto px-6 sm:px-12 lg:px-16">
+        <div className="w-full px-6 sm:px-10 lg:px-16 xl:px-20">
           
           <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-widest text-emerald-800 mb-6">
             <span className="w-2 h-2 rounded-full bg-emerald-600 animate-pulse" />
@@ -461,7 +461,7 @@ export default function DetailSections({ onBriefingClick }) {
           DETAIL 4: ENGINEERING FACTS
           ════════════════════════════════════════════════════ */}
       <section id="detail-engineering" className="w-full py-24 sm:py-32 border-t-2 border-slate-200 bg-[#f8fafc] relative scroll-mt-20">
-        <div className="max-w-7xl mx-auto px-6 sm:px-12 lg:px-16">
+        <div className="w-full px-6 sm:px-10 lg:px-16 xl:px-20">
           
           <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-widest text-emerald-800 mb-6">
             <span className="w-2 h-2 rounded-full bg-emerald-600 animate-pulse" />
@@ -504,7 +504,7 @@ export default function DetailSections({ onBriefingClick }) {
           DETAIL 5: REGULATED INDUSTRIES
           ════════════════════════════════════════════════════ */}
       <section id="detail-industries" className="w-full py-24 sm:py-32 border-t-2 border-slate-200 bg-white relative scroll-mt-20">
-        <div className="max-w-7xl mx-auto px-6 sm:px-12 lg:px-16">
+        <div className="w-full px-6 sm:px-10 lg:px-16 xl:px-20">
           
           <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-widest text-emerald-800 mb-6">
             <span className="w-2 h-2 rounded-full bg-emerald-600 animate-pulse" />
@@ -582,7 +582,7 @@ export default function DetailSections({ onBriefingClick }) {
           DETAIL 6: AUDIENCE PERSPECTIVES
           ════════════════════════════════════════════════════ */}
       <section id="detail-perspectives" className="w-full py-24 sm:py-32 border-t-2 border-slate-200 bg-[#f8fafc] relative scroll-mt-20">
-        <div className="max-w-7xl mx-auto px-6 sm:px-12 lg:px-16">
+        <div className="w-full px-6 sm:px-10 lg:px-16 xl:px-20">
           
           <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-widest text-emerald-800 mb-6">
             <span className="w-2 h-2 rounded-full bg-emerald-600 animate-pulse" />
@@ -647,7 +647,7 @@ export default function DetailSections({ onBriefingClick }) {
           DETAIL 7: BRIEFING CTA
           ════════════════════════════════════════════════════ */}
       <section id="detail-briefing" className="w-full py-24 sm:py-32 border-t-2 border-slate-200 bg-white relative scroll-mt-20">
-        <div className="max-w-7xl mx-auto px-6 sm:px-12 lg:px-16">
+        <div className="w-full px-6 sm:px-10 lg:px-16 xl:px-20">
           <div className="p-8 sm:p-14 rounded-2xl bg-gradient-to-br from-white via-emerald-50/30 to-slate-50 border border-slate-200 shadow-sm space-y-6">
             
             <div className="space-y-3 max-w-3xl">

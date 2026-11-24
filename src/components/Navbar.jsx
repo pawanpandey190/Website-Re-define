@@ -11,7 +11,7 @@ import { Lock } from 'lucide-react';
 export default function Navbar({ onNavigateHome, onBriefingClick }) {
   return (
     <header className="sticky top-0 z-50 w-full border-b border-slate-200 bg-white/95 backdrop-blur-md">
-      <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <nav className="w-full px-6 sm:px-10 lg:px-16 xl:px-20 h-20 flex items-center justify-between">
         
         {/* Brand Logo: Negentrophi */}
         <div className="flex items-center gap-3.5">
