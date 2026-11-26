@@ -41,7 +41,7 @@ export default function PlatformDetailPage({ initialSectionId, onBackHome, onBri
           {/* Back to Home Button */}
           <button
             onClick={onBackHome}
-            className="flex items-center gap-2 text-xs font-mono font-bold text-slate-700 hover:text-emerald-700 bg-slate-100 hover:bg-emerald-50 px-3.5 py-2 rounded-xl border border-slate-300 hover:border-emerald-300 transition-all"
+            className="flex items-center gap-2 text-xs font-mono font-bold text-slate-700 hover:text-slate-950 bg-slate-100 hover:bg-slate-200 px-3.5 py-2 rounded-xl border border-slate-300 hover:border-slate-400 transition-all"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>← Back to Negentrophi NXπ</span>
@@ -49,18 +49,18 @@ export default function PlatformDetailPage({ initialSectionId, onBackHome, onBri
 
           {/* Quick Sub-Section Jumper (Desktop) */}
           <nav className="hidden lg:flex items-center gap-6 text-xs font-mono font-semibold text-slate-600">
-            <a href="#detail-control-plane" className="hover:text-emerald-700 transition">01. Control Plane</a>
-            <a href="#detail-governed-run" className="hover:text-emerald-700 transition">02. 10-Stage Run</a>
-            <a href="#detail-architecture" className="hover:text-emerald-700 transition">03. 6 Moats</a>
-            <a href="#detail-engineering" className="hover:text-emerald-700 transition">04. Engineering Facts</a>
-            <a href="#detail-industries" className="hover:text-emerald-700 transition">05. Industries</a>
-            <a href="#detail-perspectives" className="hover:text-emerald-700 transition">06. Perspectives</a>
+            <a href="#detail-control-plane" className="hover:text-slate-950 transition">01. Control Plane</a>
+            <a href="#detail-governed-run" className="hover:text-slate-950 transition">02. 10-Stage Run</a>
+            <a href="#detail-architecture" className="hover:text-slate-950 transition">03. 6 Moats</a>
+            <a href="#detail-engineering" className="hover:text-slate-950 transition">04. Engineering Facts</a>
+            <a href="#detail-industries" className="hover:text-slate-950 transition">05. Industries</a>
+            <a href="#detail-perspectives" className="hover:text-slate-950 transition">06. Perspectives</a>
           </nav>
 
           {/* CXO Briefing CTA */}
           <button
             onClick={onBriefingClick}
-            className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-mono font-bold text-white bg-emerald-600 hover:bg-emerald-700 transition shadow-xs"
+            className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-mono font-bold text-white bg-slate-900 hover:bg-black transition shadow-xs"
           >
             <Lock className="w-3.5 h-3.5" />
             <span>Schedule Briefing</span>

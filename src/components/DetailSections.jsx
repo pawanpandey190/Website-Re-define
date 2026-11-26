@@ -224,8 +224,8 @@ export default function DetailSections({ onBriefingClick }) {
       <section id="detail-control-plane" className="w-full py-24 sm:py-32 border-t-2 border-slate-200 bg-[#ffffff] relative scroll-mt-20">
         <div className="w-full px-6 sm:px-10 lg:px-16 xl:px-20">
           
-          <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-widest text-emerald-800 mb-6">
-            <span className="w-2 h-2 rounded-full bg-emerald-600 animate-pulse" />
+          <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-widest text-slate-900 mb-6">
+            <span className="w-2 h-2 rounded-full bg-slate-900 animate-pulse" />
             <span>DEEP DIVE // INDEPENDENT AGENTOPS</span>
           </div>
 
@@ -247,15 +247,15 @@ export default function DetailSections({ onBriefingClick }) {
               { icon: ShieldCheck, title: 'Governance is part of execution', desc: 'Policy, approval, evaluation, and audit sit directly in the request path rather than in an analytics dashboard added after the fact.', badge: 'SUB-0.5MS REQUEST PATH' },
               { icon: RefreshCw, title: 'Every governed run can be reconstructed', desc: 'Checkpoints, parked approvals, recorded tool results, and a chained HMAC audit make any decision replayable months later.', badge: 'DETERMINISTIC REPLAY' },
             ].map((card) => (
-              <div key={card.title} className="p-7 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col justify-between space-y-5 hover:border-emerald-300 transition-all">
+              <div key={card.title} className="p-7 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col justify-between space-y-5 hover:border-slate-400 transition-all">
                 <div className="space-y-3">
-                  <div className="w-10 h-10 rounded-xl bg-white border border-slate-200 flex items-center justify-center text-emerald-700">
+                  <div className="w-10 h-10 rounded-xl bg-white border border-slate-200 flex items-center justify-center text-slate-900">
                     <card.icon className="w-5 h-5" />
                   </div>
                   <h3 className="text-lg font-bold text-slate-900 leading-snug">{card.title}</h3>
                   <p className="text-sm text-slate-600 leading-relaxed">{card.desc}</p>
                 </div>
-                <div className="text-[10px] font-mono font-bold text-emerald-800 bg-emerald-50 px-3 py-1.5 rounded-lg w-fit border border-emerald-200">
+                <div className="text-[10px] font-mono font-bold text-slate-900 bg-slate-100 px-3 py-1.5 rounded-lg w-fit border border-slate-300">
                   {card.badge}
                 </div>
               </div>
@@ -272,7 +272,7 @@ export default function DetailSections({ onBriefingClick }) {
                 <div>CAPABILITY</div>
                 <div>HYPERSCALERS</div>
                 <div>MODEL VENDORS</div>
-                <div className="text-emerald-800">NXπ CONTROL PLANE</div>
+                <div className="text-slate-900">NXπ CONTROL PLANE</div>
               </div>
               <div className="divide-y divide-slate-200 text-sm">
                 {[
@@ -285,8 +285,8 @@ export default function DetailSections({ onBriefingClick }) {
                     <div className="font-bold text-slate-900 text-xs">{label}</div>
                     <div className="text-slate-500 text-xs">{hyper}</div>
                     <div className="text-slate-500 text-xs">{model}</div>
-                    <div className="font-bold text-emerald-700 text-xs flex items-center gap-1">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                    <div className="font-bold text-slate-900 text-xs flex items-center gap-1">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-slate-900 shrink-0" />
                       <span>{nxpi}</span>
                     </div>
                   </div>
@@ -306,8 +306,8 @@ export default function DetailSections({ onBriefingClick }) {
       <section id="detail-governed-run" className="w-full py-24 sm:py-32 border-t-2 border-slate-200 bg-[#f8fafc] relative scroll-mt-20">
         <div className="w-full px-6 sm:px-10 lg:px-16 xl:px-20">
           
-          <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-widest text-emerald-800 mb-6">
-            <span className="w-2 h-2 rounded-full bg-emerald-600 animate-pulse" />
+          <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-widest text-slate-900 mb-6">
+            <span className="w-2 h-2 rounded-full bg-slate-900 animate-pulse" />
             <span>DEEP DIVE // CHAIN OF CUSTODY</span>
           </div>
 
@@ -330,11 +330,11 @@ export default function DetailSections({ onBriefingClick }) {
                   onClick={() => setActiveStage(idx)}
                   className={`p-3 rounded-xl border text-left transition-all duration-200 flex flex-col justify-between h-20 ${
                     isActive
-                      ? 'bg-emerald-600 text-white border-emerald-600 shadow-md ring-2 ring-emerald-600/30'
+                      ? 'bg-slate-900 text-white border-slate-900 shadow-md ring-2 ring-slate-900/30'
                       : 'bg-white text-slate-700 border-slate-200 hover:border-slate-400'
                   }`}
                 >
-                  <span className={`text-[10px] font-mono font-bold ${isActive ? 'text-emerald-100' : 'text-slate-400'}`}>
+                  <span className={`text-[10px] font-mono font-bold ${isActive ? 'text-slate-300' : 'text-slate-400'}`}>
                     {stage.id}
                   </span>
                   <span className="text-[11px] font-bold leading-tight line-clamp-2">
@@ -350,7 +350,7 @@ export default function DetailSections({ onBriefingClick }) {
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-slate-200">
               <div>
                 <div className="flex items-center gap-3 mb-1">
-                  <span className="px-2.5 py-1 rounded-md bg-emerald-100 text-emerald-800 text-[10px] font-mono font-bold">
+                  <span className="px-2.5 py-1 rounded-md bg-slate-200 text-slate-900 text-[10px] font-mono font-bold">
                     STAGE {runStages[activeStage].id} OF 10
                   </span>
                   <span className="text-[10px] font-mono font-bold text-slate-500 uppercase">
@@ -361,7 +361,7 @@ export default function DetailSections({ onBriefingClick }) {
                   {runStages[activeStage].title}: {runStages[activeStage].subtitle}
                 </h3>
               </div>
-              <span className="px-3 py-1.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 text-[10px] font-mono font-bold self-start">
+              <span className="px-3 py-1.5 rounded-lg bg-slate-100 border border-slate-300 text-slate-900 text-[10px] font-mono font-bold self-start">
                 STATUS: {runStages[activeStage].status}
               </span>
             </div>
@@ -374,10 +374,10 @@ export default function DetailSections({ onBriefingClick }) {
                 </p>
               </div>
 
-              <div className="lg:col-span-5 p-5 rounded-xl bg-slate-900 text-emerald-400 font-mono text-xs space-y-3">
+              <div className="lg:col-span-5 p-5 rounded-xl bg-slate-900 text-slate-300 font-mono text-xs space-y-3">
                 <div className="flex items-center justify-between pb-2 border-b border-slate-800 text-slate-400 text-[10px]">
                   <span>CRYPTOGRAPHIC TELEMETRY</span>
-                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
+                  <span className="w-2 h-2 rounded-full bg-slate-300 animate-ping" />
                 </div>
                 <div className="text-slate-200 leading-relaxed break-all text-[11px]">
                   {runStages[activeStage].telemetry}
@@ -397,8 +397,8 @@ export default function DetailSections({ onBriefingClick }) {
       <section id="detail-architecture" className="w-full py-24 sm:py-32 border-t-2 border-slate-200 bg-white relative scroll-mt-20">
         <div className="w-full px-6 sm:px-10 lg:px-16 xl:px-20">
           
-          <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-widest text-emerald-800 mb-6">
-            <span className="w-2 h-2 rounded-full bg-emerald-600 animate-pulse" />
+          <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-widest text-slate-900 mb-6">
+            <span className="w-2 h-2 rounded-full bg-slate-900 animate-pulse" />
             <span>DEEP DIVE // ARCHITECTURAL MOATS</span>
           </div>
 
@@ -421,15 +421,15 @@ export default function DetailSections({ onBriefingClick }) {
                     onClick={() => setActiveMoat(idx)}
                     className={`w-full p-4 rounded-xl border text-left transition-all duration-200 flex items-center justify-between ${
                       isSelected
-                        ? 'bg-slate-50 border-emerald-600 shadow-md ring-2 ring-emerald-500/20'
+                        ? 'bg-slate-50 border-slate-900 shadow-md ring-2 ring-slate-900/20'
                         : 'bg-white border-slate-200 hover:border-slate-300'
                     }`}
                   >
                     <div>
-                      <div className="text-[10px] font-mono font-bold text-emerald-700 uppercase">{moat.badge}</div>
+                      <div className="text-[10px] font-mono font-bold text-slate-900 uppercase">{moat.badge}</div>
                       <div className="text-sm font-bold text-slate-900 mt-0.5">{moat.title}</div>
                     </div>
-                    <ChevronRight className={`w-4 h-4 transition-transform ${isSelected ? 'text-emerald-700 translate-x-1' : 'text-slate-400'}`} />
+                    <ChevronRight className={`w-4 h-4 transition-transform ${isSelected ? 'text-slate-900 translate-x-1' : 'text-slate-400'}`} />
                   </button>
                 );
               })}
@@ -437,7 +437,7 @@ export default function DetailSections({ onBriefingClick }) {
 
             <div className="lg:col-span-7 p-7 sm:p-10 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col justify-between space-y-6">
               <div className="space-y-4">
-                <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-mono font-bold uppercase">
+                <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-200 text-slate-900 text-[10px] font-mono font-bold uppercase">
                   MOAT 0{activeMoat + 1} // VERIFICATION
                 </span>
                 <h3 className="text-2xl font-extrabold text-slate-900">{moats[activeMoat].title}</h3>
@@ -445,7 +445,7 @@ export default function DetailSections({ onBriefingClick }) {
                 <p className="text-sm text-slate-600 leading-relaxed">{moats[activeMoat].details}</p>
               </div>
               <div className="pt-4 border-t border-slate-200">
-                <span className="text-emerald-800 font-bold font-mono text-[11px] bg-white px-3 py-1.5 rounded-lg border border-slate-200">
+                <span className="text-slate-900 font-bold font-mono text-[11px] bg-white px-3 py-1.5 rounded-lg border border-slate-200">
                   {moats[activeMoat].metrics}
                 </span>
               </div>
@@ -463,8 +463,8 @@ export default function DetailSections({ onBriefingClick }) {
       <section id="detail-engineering" className="w-full py-24 sm:py-32 border-t-2 border-slate-200 bg-[#f8fafc] relative scroll-mt-20">
         <div className="w-full px-6 sm:px-10 lg:px-16 xl:px-20">
           
-          <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-widest text-emerald-800 mb-6">
-            <span className="w-2 h-2 rounded-full bg-emerald-600 animate-pulse" />
+          <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-widest text-slate-900 mb-6">
+            <span className="w-2 h-2 rounded-full bg-slate-900 animate-pulse" />
             <span>DEEP DIVE // ENGINEERING FACTS</span>
           </div>
 
@@ -479,7 +479,7 @@ export default function DetailSections({ onBriefingClick }) {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {[
               { value: '562', label: 'API Routes Under One Policy', desc: 'Every route sits behind the same centralized cryptographic authorization check.', color: 'text-slate-900' },
-              { value: '0', label: 'Handler-Level Permission Checks', desc: 'Zero chance of an engineer forgetting an authorization gate.', color: 'text-emerald-700' },
+              { value: '0', label: 'Handler-Level Permission Checks', desc: 'Zero chance of an engineer forgetting an authorization gate.', color: 'text-slate-900' },
               { value: '164', label: 'Architecture Decisions (ADRs)', desc: 'Every trade-off and protocol boundary is documented for auditability.', color: 'text-slate-900' },
               { value: '40,000+', label: 'Automated Test Suites', desc: 'Route boundaries, regression evaluation, concurrency deadlocks, and HMAC chains.', color: 'text-slate-900' },
               { value: '11 / 63', label: 'Model Providers & Catalog', desc: 'Native support for 11 providers across 63 cataloged models.', color: 'text-blue-700' },
@@ -506,8 +506,8 @@ export default function DetailSections({ onBriefingClick }) {
       <section id="detail-industries" className="w-full py-24 sm:py-32 border-t-2 border-slate-200 bg-white relative scroll-mt-20">
         <div className="w-full px-6 sm:px-10 lg:px-16 xl:px-20">
           
-          <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-widest text-emerald-800 mb-6">
-            <span className="w-2 h-2 rounded-full bg-emerald-600 animate-pulse" />
+          <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-widest text-slate-900 mb-6">
+            <span className="w-2 h-2 rounded-full bg-slate-900 animate-pulse" />
             <span>DEEP DIVE // REGULATED INDUSTRIES</span>
           </div>
 
@@ -525,15 +525,15 @@ export default function DetailSections({ onBriefingClick }) {
                     onClick={() => setActiveIndustry(key)}
                     className={`w-full p-4 rounded-xl border text-left transition-all duration-200 flex items-center justify-between ${
                       isSelected
-                        ? 'bg-slate-50 border-emerald-600 shadow-md ring-2 ring-emerald-500/20'
+                        ? 'bg-slate-50 border-slate-900 shadow-md ring-2 ring-slate-900/20'
                         : 'bg-white border-slate-200 hover:border-slate-300'
                     }`}
                   >
                     <div>
-                      <div className="text-[10px] font-mono font-bold text-emerald-700 uppercase">{ind.tag}</div>
+                      <div className="text-[10px] font-mono font-bold text-slate-900 uppercase">{ind.tag}</div>
                       <div className="text-sm font-bold text-slate-900 mt-0.5">{ind.name}</div>
                     </div>
-                    <ChevronRight className={`w-4 h-4 transition-transform ${isSelected ? 'text-emerald-700 translate-x-1' : 'text-slate-400'}`} />
+                    <ChevronRight className={`w-4 h-4 transition-transform ${isSelected ? 'text-slate-900 translate-x-1' : 'text-slate-400'}`} />
                   </button>
                 );
               })}
@@ -541,7 +541,7 @@ export default function DetailSections({ onBriefingClick }) {
 
             <div className="lg:col-span-7 p-7 sm:p-10 rounded-2xl bg-slate-50 border border-slate-200 space-y-6">
               <div className="space-y-3">
-                <span className="px-2.5 py-1 rounded-md bg-emerald-100 text-emerald-800 text-[10px] font-mono font-bold uppercase">
+                <span className="px-2.5 py-1 rounded-md bg-slate-200 text-slate-900 text-[10px] font-mono font-bold uppercase">
                   {industries[activeIndustry].tag}
                 </span>
                 <h3 className="text-2xl font-extrabold text-slate-900">{industries[activeIndustry].name}</h3>
@@ -555,9 +555,9 @@ export default function DetailSections({ onBriefingClick }) {
                 <p className="text-sm text-slate-700 leading-relaxed">{industries[activeIndustry].challenge}</p>
               </div>
 
-              <div className="space-y-2 p-4 rounded-xl bg-emerald-50/70 border border-emerald-200">
-                <div className="text-[10px] font-mono font-bold text-emerald-800 uppercase flex items-center gap-1.5">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-700" />
+              <div className="space-y-2 p-4 rounded-xl bg-slate-100 border border-slate-200">
+                <div className="text-[10px] font-mono font-bold text-slate-900 uppercase flex items-center gap-1.5">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-slate-900" />
                   <span>The NXπ Mechanism:</span>
                 </div>
                 <p className="text-sm text-slate-800 font-medium leading-relaxed">{industries[activeIndustry].solution}</p>
@@ -565,7 +565,7 @@ export default function DetailSections({ onBriefingClick }) {
 
               <button
                 onClick={onBriefingClick}
-                className="px-5 py-2.5 rounded-xl text-xs font-mono font-bold text-white bg-emerald-600 hover:bg-emerald-700 transition shadow-sm flex items-center gap-2"
+                className="px-5 py-2.5 rounded-xl text-xs font-mono font-bold text-white bg-slate-900 hover:bg-black transition shadow-sm flex items-center gap-2"
               >
                 <Lock className="w-3.5 h-3.5" />
                 <span>Request {industries[activeIndustry].name.split(' ')[0]} Blueprint</span>
@@ -584,8 +584,8 @@ export default function DetailSections({ onBriefingClick }) {
       <section id="detail-perspectives" className="w-full py-24 sm:py-32 border-t-2 border-slate-200 bg-[#f8fafc] relative scroll-mt-20">
         <div className="w-full px-6 sm:px-10 lg:px-16 xl:px-20">
           
-          <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-widest text-emerald-800 mb-6">
-            <span className="w-2 h-2 rounded-full bg-emerald-600 animate-pulse" />
+          <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-widest text-slate-900 mb-6">
+            <span className="w-2 h-2 rounded-full bg-slate-900 animate-pulse" />
             <span>DEEP DIVE // PERSPECTIVES</span>
           </div>
 
@@ -617,12 +617,12 @@ export default function DetailSections({ onBriefingClick }) {
           <div className="rounded-2xl bg-white border border-slate-200 p-6 sm:p-10 shadow-sm space-y-5">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-200">
               <div>
-                <span className="text-[10px] font-mono font-bold text-emerald-700 uppercase">{personas[activePersona].badge}</span>
+                <span className="text-[10px] font-mono font-bold text-slate-900 uppercase">{personas[activePersona].badge}</span>
                 <h3 className="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1">{personas[activePersona].role}</h3>
               </div>
               <button
                 onClick={onBriefingClick}
-                className="px-5 py-2.5 rounded-xl text-xs font-mono font-bold text-white bg-emerald-600 hover:bg-emerald-700 transition shadow-sm self-start sm:self-auto"
+                className="px-5 py-2.5 rounded-xl text-xs font-mono font-bold text-white bg-slate-900 hover:bg-black transition shadow-sm self-start sm:self-auto"
               >
                 {personas[activePersona].ctaText}
               </button>
@@ -631,7 +631,7 @@ export default function DetailSections({ onBriefingClick }) {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {personas[activePersona].points.map((pt, i) => (
                 <div key={i} className="flex items-start gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-4 h-4 text-slate-900 shrink-0 mt-0.5" />
                   <span className="text-sm text-slate-700 font-medium leading-relaxed">{pt}</span>
                 </div>
               ))}
@@ -648,10 +648,10 @@ export default function DetailSections({ onBriefingClick }) {
           ════════════════════════════════════════════════════ */}
       <section id="detail-briefing" className="w-full py-24 sm:py-32 border-t-2 border-slate-200 bg-white relative scroll-mt-20">
         <div className="w-full px-6 sm:px-10 lg:px-16 xl:px-20">
-          <div className="p-8 sm:p-14 rounded-2xl bg-gradient-to-br from-white via-emerald-50/30 to-slate-50 border border-slate-200 shadow-sm space-y-6">
+          <div className="p-8 sm:p-14 rounded-2xl bg-gradient-to-br from-white via-slate-50 to-slate-100/60 border border-slate-200 shadow-sm space-y-6">
             
             <div className="space-y-3 max-w-3xl">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-mono font-bold uppercase">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-200 text-slate-900 text-[10px] font-mono font-bold uppercase">
                 <ShieldCheck className="w-3.5 h-3.5" />
                 <span>CONFIDENTIAL ENTERPRISE CONSULTATION</span>
               </div>
@@ -666,9 +666,9 @@ export default function DetailSections({ onBriefingClick }) {
             <div className="flex flex-col sm:flex-row items-center gap-3 pt-2">
               <button
                 onClick={onBriefingClick}
-                className="w-full sm:w-auto px-7 py-3.5 rounded-xl font-bold text-sm text-white bg-emerald-600 hover:bg-emerald-700 transition-all shadow-md flex items-center justify-center gap-2 active:scale-95"
+                className="w-full sm:w-auto px-7 py-3.5 rounded-xl font-bold text-sm text-white bg-slate-900 hover:bg-black transition-all shadow-md flex items-center justify-center gap-2 active:scale-95"
               >
-                <Lock className="w-4 h-4 text-emerald-100" />
+                <Lock className="w-4 h-4 text-slate-300" />
                 <span>Book an Architecture Briefing</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
@@ -680,7 +680,7 @@ export default function DetailSections({ onBriefingClick }) {
                 }}
                 className="w-full sm:w-auto px-7 py-3.5 rounded-xl font-bold text-sm text-slate-800 bg-white border border-slate-300 hover:bg-slate-50 transition-all flex items-center justify-center gap-2"
               >
-                <Play className="w-4 h-4 text-emerald-700" />
+                <Play className="w-4 h-4 text-slate-900" />
                 <span>Walk Through a Governed Run</span>
               </button>
             </div>
@@ -705,7 +705,7 @@ function BackToOverview() {
     <div className="mt-12 pt-6 border-t border-slate-200 flex items-center justify-between">
       <button
         onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-        className="flex items-center gap-2 text-xs font-bold text-slate-500 hover:text-emerald-700 transition group"
+        className="flex items-center gap-2 text-xs font-bold text-slate-500 hover:text-slate-900 transition group"
       >
         <ArrowUp className="w-4 h-4 group-hover:-translate-y-0.5 transition-transform" />
         <span>Back to overview</span>

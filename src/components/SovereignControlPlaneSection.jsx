@@ -72,7 +72,7 @@ export default function SovereignControlPlaneSection({ onExploreDetails, onBrief
               Hyperscalers govern agents inside their own cloud. Model vendors govern their own models.
             </p>
             <p className="text-base sm:text-lg text-slate-900 font-semibold leading-relaxed">
-              NXπ sits above all of them: <span className="text-emerald-700 font-bold">self-hosted</span>, <span className="text-emerald-700 font-bold">provider-neutral</span>, and open by protocol.
+              NXπ sits above all of them: <span className="text-slate-900 font-bold">self-hosted</span>, <span className="text-slate-900 font-bold">provider-neutral</span>, and open by protocol.
             </p>
           </div>
 
@@ -83,17 +83,17 @@ export default function SovereignControlPlaneSection({ onExploreDetails, onBrief
           {pillars.map((pillar) => (
             <div
               key={pillar.index}
-              className="group p-8 sm:p-10 rounded-3xl bg-slate-50/80 border-2 border-slate-200 hover:border-emerald-500 hover:bg-white transition-all duration-300 flex flex-col justify-between shadow-xs hover:shadow-xl w-full"
+              className="group p-8 sm:p-10 rounded-3xl bg-slate-50/80 border-2 border-slate-200 hover:border-slate-800 hover:bg-white transition-all duration-300 flex flex-col justify-between shadow-xs hover:shadow-xl w-full"
             >
               <div className="space-y-6">
                 
                 {/* Index & Stat Badge */}
                 <div className="flex items-center justify-between pb-4 border-b border-slate-200">
-                  <span className="text-xs font-mono font-bold text-slate-400 group-hover:text-emerald-700 transition-colors">
+                  <span className="text-xs font-mono font-bold text-slate-400 group-hover:text-slate-900 transition-colors">
                     {pillar.index}
                   </span>
                   <div className="text-right">
-                    <span className="block text-2xl font-mono font-black text-slate-900 group-hover:text-emerald-700 transition-colors">
+                    <span className="block text-2xl font-mono font-black text-slate-900 group-hover:text-black transition-colors">
                       {pillar.stat}
                     </span>
                     <span className="text-[10px] font-mono text-slate-500 uppercase tracking-wider">
@@ -107,7 +107,7 @@ export default function SovereignControlPlaneSection({ onExploreDetails, onBrief
                   <h3 className="text-2xl sm:text-2xl lg:text-[1.65rem] font-extrabold text-slate-900 leading-snug tracking-tight">
                     {pillar.title}
                   </h3>
-                  <p className="text-xs sm:text-sm font-semibold text-emerald-800">
+                  <p className="text-xs sm:text-sm font-semibold text-slate-500">
                     {pillar.subtitle}
                   </p>
                 </div>
@@ -122,7 +122,7 @@ export default function SovereignControlPlaneSection({ onExploreDetails, onBrief
               <div className="pt-6 mt-6 border-t border-slate-200">
                 <button
                   onClick={() => onExploreDetails(pillar.targetSection)}
-                  className="w-full inline-flex items-center justify-between py-3 px-4 rounded-xl text-xs sm:text-sm font-bold text-slate-900 group-hover:text-emerald-700 group-hover:bg-emerald-50/70 border border-transparent group-hover:border-emerald-200 transition-all cursor-pointer"
+                  className="w-full inline-flex items-center justify-between py-3 px-4 rounded-xl text-xs sm:text-sm font-bold text-slate-900 group-hover:text-white group-hover:bg-slate-900 border border-slate-200 group-hover:border-slate-900 transition-all cursor-pointer"
                 >
                   <span>{pillar.actionText}</span>
                   <ArrowRight className="w-4 h-4 transform group-hover:translate-x-1.5 transition-transform" />
