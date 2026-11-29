@@ -76,7 +76,7 @@ export default function SolutionExplainabilityPage({
           
           {/* Hero Section (Executive Scale & Synchronized Typography) */}
           <section className="w-full px-6 sm:px-10 lg:px-16 xl:px-20 pt-14 sm:pt-20 pb-14 border-b border-slate-200 bg-slate-50/50">
-            <div className="max-w-5xl space-y-6">
+            <div className="w-full space-y-6">
               
               <div className="flex items-center gap-3">
                 <span className="px-3 py-1 rounded bg-slate-900 text-white font-mono text-xs sm:text-[13px] font-bold uppercase tracking-wider">
@@ -88,29 +88,29 @@ export default function SolutionExplainabilityPage({
                 Self-hosted, federated to your directory, audited in a chain.
               </h1>
 
-              <p className="text-base sm:text-lg text-slate-600 font-normal leading-relaxed max-w-3xl">
+              <p className="text-base sm:text-lg text-slate-600 font-normal leading-relaxed">
                 NXπ runs on infrastructure you control, signs people in through your identity provider and records every governed action in a chained audit log. It is not yet independently certified.
               </p>
 
               {/* Status Counters Strip */}
-              <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 pt-4 border-t border-slate-200">
-                <div className="p-4 rounded-xl bg-white border border-slate-200">
+              <div className="grid grid-cols-2 sm:grid-cols-5 gap-4 pt-4 border-t border-slate-200">
+                <div className="p-5 rounded-2xl bg-white border border-slate-200">
                   <span className="block text-2xl sm:text-3xl font-mono font-black text-slate-900">56</span>
                   <span className="text-xs sm:text-[13px] font-mono font-bold text-slate-500 uppercase tracking-wider">Controls Mapped</span>
                 </div>
-                <div className="p-4 rounded-xl bg-white border border-slate-200">
+                <div className="p-5 rounded-2xl bg-white border border-slate-200">
                   <span className="block text-2xl sm:text-3xl font-mono font-black text-slate-900">3</span>
                   <span className="text-xs sm:text-[13px] font-mono font-bold text-slate-500 uppercase tracking-wider">In Place</span>
                 </div>
-                <div className="p-4 rounded-xl bg-white border border-slate-200">
+                <div className="p-5 rounded-2xl bg-white border border-slate-200">
                   <span className="block text-2xl sm:text-3xl font-mono font-black text-slate-700">28</span>
                   <span className="text-xs sm:text-[13px] font-mono font-bold text-slate-500 uppercase tracking-wider">Partial</span>
                 </div>
-                <div className="p-4 rounded-xl bg-white border border-slate-200">
+                <div className="p-5 rounded-2xl bg-white border border-slate-200">
                   <span className="block text-2xl sm:text-3xl font-mono font-black text-slate-500">23</span>
                   <span className="text-xs sm:text-[13px] font-mono font-bold text-slate-500 uppercase tracking-wider">Not Claimed</span>
                 </div>
-                <div className="p-4 rounded-xl bg-white border border-slate-200 col-span-2 sm:col-span-1">
+                <div className="p-5 rounded-2xl bg-white border border-slate-200 col-span-2 sm:col-span-1">
                   <span className="block text-2xl sm:text-3xl font-mono font-black text-slate-400">2</span>
                   <span className="text-xs sm:text-[13px] font-mono font-bold text-slate-500 uppercase tracking-wider">Out of Scope</span>
                 </div>
@@ -121,7 +121,7 @@ export default function SolutionExplainabilityPage({
 
           {/* Body Content */}
           <main className="w-full px-6 sm:px-10 lg:px-16 xl:px-20 py-14 sm:py-20">
-            <div className="max-w-5xl space-y-20">
+            <div className="w-full space-y-20">
               
               {/* 1. INDEPENDENT ASSURANCE */}
               <section id="sec-assurance" className="space-y-6 scroll-mt-28">
@@ -137,45 +137,53 @@ export default function SolutionExplainabilityPage({
                   </p>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div className="p-6 sm:p-7 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
-                    <div className="flex items-center justify-between">
-                      <h3 className="font-bold text-lg sm:text-xl text-slate-900">SOC 2 Type I or Type II report</h3>
-                      <span className="text-xs font-mono font-bold uppercase tracking-wider px-2.5 py-1 rounded bg-slate-200 text-slate-700">Not claimed</span>
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+                  <div className="p-6 sm:p-7 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col justify-between space-y-4">
+                    <div className="space-y-3">
+                      <div className="flex items-center justify-between">
+                        <h3 className="font-bold text-lg sm:text-xl text-slate-900">SOC 2 Type I or II</h3>
+                        <span className="text-xs font-mono font-bold uppercase tracking-wider px-2.5 py-1 rounded bg-slate-200 text-slate-700">Not claimed</span>
+                      </div>
+                      <p className="text-base sm:text-[1.05rem] text-slate-700 leading-relaxed font-normal">
+                        No report exists. The control register maps to the SOC 2 trust services criteria and is the evidence base for an engagement planned within the next six months.
+                      </p>
                     </div>
-                    <p className="text-base sm:text-[1.05rem] text-slate-700 leading-relaxed font-normal">
-                      No report exists. The control register maps to the SOC 2 trust services criteria and is the evidence base for an engagement planned within the next six months.
-                    </p>
                   </div>
 
-                  <div className="p-6 sm:p-7 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
-                    <div className="flex items-center justify-between">
-                      <h3 className="font-bold text-lg sm:text-xl text-slate-900">ISO 27001 and ISO 42001</h3>
-                      <span className="text-xs font-mono font-bold uppercase tracking-wider px-2.5 py-1 rounded bg-slate-200 text-slate-700">Not claimed</span>
+                  <div className="p-6 sm:p-7 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col justify-between space-y-4">
+                    <div className="space-y-3">
+                      <div className="flex items-center justify-between">
+                        <h3 className="font-bold text-lg sm:text-xl text-slate-900">ISO 27001 & 42001</h3>
+                        <span className="text-xs font-mono font-bold uppercase tracking-wider px-2.5 py-1 rounded bg-slate-200 text-slate-700">Not claimed</span>
+                      </div>
+                      <p className="text-base sm:text-[1.05rem] text-slate-700 leading-relaxed font-normal">
+                        Not certified. ISO 27001 is sequenced after SOC 2 on the engineering roadmap.
+                      </p>
                     </div>
-                    <p className="text-base sm:text-[1.05rem] text-slate-700 leading-relaxed font-normal">
-                      Not certified. ISO 27001 is sequenced after SOC 2 on the engineering roadmap.
-                    </p>
                   </div>
 
-                  <div className="p-6 sm:p-7 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
-                    <div className="flex items-center justify-between">
-                      <h3 className="font-bold text-lg sm:text-xl text-slate-900">External penetration test</h3>
-                      <span className="text-xs font-mono font-bold uppercase tracking-wider px-2.5 py-1 rounded bg-slate-200 text-slate-700">Not claimed</span>
+                  <div className="p-6 sm:p-7 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col justify-between space-y-4">
+                    <div className="space-y-3">
+                      <div className="flex items-center justify-between">
+                        <h3 className="font-bold text-lg sm:text-xl text-slate-900">Penetration Test</h3>
+                        <span className="text-xs font-mono font-bold uppercase tracking-wider px-2.5 py-1 rounded bg-slate-200 text-slate-700">Not claimed</span>
+                      </div>
+                      <p className="text-base sm:text-[1.05rem] text-slate-700 leading-relaxed font-normal">
+                        No external test has been performed. Authorisation was assessed internally against OWASP Testing Guide; an internal assessment is not a substitute for an external test.
+                      </p>
                     </div>
-                    <p className="text-base sm:text-[1.05rem] text-slate-700 leading-relaxed font-normal">
-                      No external test has been performed. Authorisation was assessed internally against the OWASP Web Security Testing Guide; an internal assessment is not a substitute for an external test.
-                    </p>
                   </div>
 
-                  <div className="p-6 sm:p-7 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
-                    <div className="flex items-center justify-between">
-                      <h3 className="font-bold text-lg sm:text-xl text-slate-900">Internal readiness assessments</h3>
-                      <span className="text-xs font-mono font-bold uppercase tracking-wider px-2.5 py-1 rounded bg-slate-900 text-white">Partial</span>
+                  <div className="p-6 sm:p-7 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col justify-between space-y-4">
+                    <div className="space-y-3">
+                      <div className="flex items-center justify-between">
+                        <h3 className="font-bold text-lg sm:text-xl text-slate-900">Internal Readiness</h3>
+                        <span className="text-xs font-mono font-bold uppercase tracking-wider px-2.5 py-1 rounded bg-slate-900 text-white">Partial</span>
+                      </div>
+                      <p className="text-base sm:text-[1.05rem] text-slate-700 leading-relaxed font-normal">
+                        Internal self-assessments against the OWASP Web and LLM Top 10 exist, with verification evidence and named open conditions. They are not independent attestations.
+                      </p>
                     </div>
-                    <p className="text-base sm:text-[1.05rem] text-slate-700 leading-relaxed font-normal">
-                      Internal self-assessments against the OWASP Web and LLM Top 10 exist, with verification evidence and named open conditions. They are not independent attestations.
-                    </p>
                   </div>
                 </div>
               </section>
@@ -194,47 +202,53 @@ export default function SolutionExplainabilityPage({
                   </p>
                 </div>
 
-                <div className="space-y-4">
-                  <div className="p-6 sm:p-7 rounded-2xl bg-white border border-slate-200 shadow-xs space-y-3">
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-2">
-                        <Server className="w-4 h-4 text-slate-900" />
-                        <h3 className="font-bold text-lg sm:text-xl text-slate-900">Self-hosted only</h3>
+                <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+                  <div className="p-6 sm:p-8 rounded-2xl bg-white border border-slate-200 shadow-xs flex flex-col justify-between space-y-4">
+                    <div className="space-y-3">
+                      <div className="flex items-center justify-between">
+                        <div className="flex items-center gap-2">
+                          <Server className="w-5 h-5 text-slate-900" />
+                          <h3 className="font-bold text-lg sm:text-xl text-slate-900">Self-hosted only</h3>
+                        </div>
+                        <span className="text-xs font-mono font-bold uppercase tracking-wider px-2.5 py-1 rounded bg-slate-900 text-white">Available</span>
                       </div>
-                      <span className="text-xs font-mono font-bold uppercase tracking-wider px-2.5 py-1 rounded bg-slate-900 text-white">Available</span>
-                    </div>
-                    <p className="text-base sm:text-[1.05rem] text-slate-700 leading-relaxed font-normal">
-                      No shared SaaS. Azure estate as code or a single-VM package on any Docker host. Negentrophi has no access to your deployment.
-                    </p>
-                  </div>
-
-                  <div className="p-6 sm:p-7 rounded-2xl bg-white border border-slate-200 shadow-xs space-y-3">
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-2">
-                        <Database className="w-4 h-4 text-slate-900" />
-                        <h3 className="font-bold text-lg sm:text-xl text-slate-900">Azure estate as code</h3>
-                      </div>
-                      <span className="text-xs font-mono font-bold uppercase tracking-wider px-2.5 py-1 rounded bg-slate-900 text-white">Available</span>
-                    </div>
-                    <p className="text-base sm:text-[1.05rem] text-slate-700 leading-relaxed font-normal">
-                      Container Apps, PostgreSQL 17, Redis, Blob storage, Key Vault and Front Door with WAF, defined in Bicep. Central India region, zone-redundant in the production profile.
-                    </p>
-                    <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm sm:text-base font-mono text-slate-700">
-                      <strong>Limit:</strong> The Front Door ingress check does not yet cover the storage upload route, and data-tier credentials are key-based rather than managed identity.
+                      <p className="text-base sm:text-[1.05rem] text-slate-700 leading-relaxed font-normal">
+                        No shared SaaS. Azure estate as code or a single-VM package on any Docker host. Negentrophi has no access to your deployment.
+                      </p>
                     </div>
                   </div>
 
-                  <div className="p-6 sm:p-7 rounded-2xl bg-slate-50/70 border border-dashed border-slate-300 space-y-3">
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-2">
-                        <Layers className="w-4 h-4 text-slate-500" />
-                        <h3 className="font-bold text-lg sm:text-xl text-slate-700">Kubernetes, Helm, Terraform, AWS, GCP</h3>
+                  <div className="p-6 sm:p-8 rounded-2xl bg-white border border-slate-200 shadow-xs flex flex-col justify-between space-y-4">
+                    <div className="space-y-3">
+                      <div className="flex items-center justify-between">
+                        <div className="flex items-center gap-2">
+                          <Database className="w-5 h-5 text-slate-900" />
+                          <h3 className="font-bold text-lg sm:text-xl text-slate-900">Azure estate as code</h3>
+                        </div>
+                        <span className="text-xs font-mono font-bold uppercase tracking-wider px-2.5 py-1 rounded bg-slate-900 text-white">Available</span>
                       </div>
-                      <span className="text-xs font-mono font-bold uppercase tracking-wider px-2.5 py-1 rounded bg-slate-200 text-slate-600">Planned</span>
+                      <p className="text-base sm:text-[1.05rem] text-slate-700 leading-relaxed font-normal">
+                        Container Apps, PostgreSQL 17, Redis, Blob storage, Key Vault and Front Door with WAF, defined in Bicep. Central India region, zone-redundant in the production profile.
+                      </p>
                     </div>
-                    <p className="text-base sm:text-[1.05rem] text-slate-700 leading-relaxed font-normal">
-                      No Kubernetes, Helm or Terraform deployment path exists today. A Helm chart with the web, worker and scheduler split is first on the engineering roadmap.
-                    </p>
+                    <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm font-mono text-slate-700">
+                      <strong>Limit:</strong> Front Door ingress check does not yet cover storage upload, and data-tier credentials are key-based.
+                    </div>
+                  </div>
+
+                  <div className="p-6 sm:p-8 rounded-2xl bg-slate-50/70 border border-dashed border-slate-300 flex flex-col justify-between space-y-4">
+                    <div className="space-y-3">
+                      <div className="flex items-center justify-between">
+                        <div className="flex items-center gap-2">
+                          <Layers className="w-5 h-5 text-slate-500" />
+                          <h3 className="font-bold text-lg sm:text-xl text-slate-700">Kubernetes & Multi-Cloud</h3>
+                        </div>
+                        <span className="text-xs font-mono font-bold uppercase tracking-wider px-2.5 py-1 rounded bg-slate-200 text-slate-600">Planned</span>
+                      </div>
+                      <p className="text-base sm:text-[1.05rem] text-slate-700 leading-relaxed font-normal">
+                        No Kubernetes, Helm or Terraform deployment path exists today. A Helm chart with the web, worker and scheduler split is first on the engineering roadmap.
+                      </p>
+                    </div>
                   </div>
                 </div>
               </section>
@@ -253,45 +267,51 @@ export default function SolutionExplainabilityPage({
                   </p>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                  <div className="p-6 sm:p-7 rounded-2xl bg-white border border-slate-200 space-y-3">
-                    <div className="flex items-center justify-between">
-                      <Key className="w-4 h-4 text-slate-900" />
-                      <span className="text-xs font-mono font-bold uppercase tracking-wider px-2.5 py-1 rounded bg-slate-900 text-white">Available</span>
+                <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+                  <div className="p-6 sm:p-8 rounded-2xl bg-white border border-slate-200 flex flex-col justify-between space-y-4">
+                    <div className="space-y-3">
+                      <div className="flex items-center justify-between">
+                        <Key className="w-5 h-5 text-slate-900" />
+                        <span className="text-xs font-mono font-bold uppercase tracking-wider px-2.5 py-1 rounded bg-slate-900 text-white">Available</span>
+                      </div>
+                      <h3 className="font-bold text-lg sm:text-xl text-slate-900">SAML 2.0 & OIDC Federation</h3>
+                      <p className="text-base sm:text-[1.05rem] text-slate-700 leading-relaxed font-normal">
+                        SAML with required signed assertions; OIDC presets for Okta, Auth0, Keycloak, OneLogin, Ping, Entra and Google.
+                      </p>
                     </div>
-                    <h3 className="font-bold text-lg sm:text-xl text-slate-900">SAML 2.0 & OIDC Federation</h3>
-                    <p className="text-base sm:text-[1.05rem] text-slate-700 leading-relaxed font-normal">
-                      SAML with required signed assertions; OIDC presets for Okta, Auth0, Keycloak, OneLogin, Ping, Entra and Google.
-                    </p>
-                    <p className="text-xs sm:text-sm font-mono text-slate-500 border-t border-slate-100 pt-2">
+                    <p className="text-xs sm:text-sm font-mono text-slate-500 border-t border-slate-100 pt-3">
                       Limit: No SAML encrypted assertions or single logout.
                     </p>
                   </div>
 
-                  <div className="p-6 sm:p-7 rounded-2xl bg-white border border-slate-200 space-y-3">
-                    <div className="flex items-center justify-between">
-                      <Shield className="w-4 h-4 text-slate-900" />
-                      <span className="text-xs font-mono font-bold uppercase tracking-wider px-2.5 py-1 rounded bg-slate-900 text-white">Partial</span>
+                  <div className="p-6 sm:p-8 rounded-2xl bg-white border border-slate-200 flex flex-col justify-between space-y-4">
+                    <div className="space-y-3">
+                      <div className="flex items-center justify-between">
+                        <Shield className="w-5 h-5 text-slate-900" />
+                        <span className="text-xs font-mono font-bold uppercase tracking-wider px-2.5 py-1 rounded bg-slate-900 text-white">Partial</span>
+                      </div>
+                      <h3 className="font-bold text-lg sm:text-xl text-slate-900">Multi-Factor & Step-Up</h3>
+                      <p className="text-base sm:text-[1.05rem] text-slate-700 leading-relaxed font-normal">
+                        TOTP, backup codes and email one-time codes; step-up authentication required for break-glass operations and dual approvals.
+                      </p>
                     </div>
-                    <h3 className="font-bold text-lg sm:text-xl text-slate-900">Multi-Factor & Step-Up</h3>
-                    <p className="text-base sm:text-[1.05rem] text-slate-700 leading-relaxed font-normal">
-                      TOTP, backup codes and email one-time codes; step-up authentication required for break-glass operations and dual approvals.
-                    </p>
-                    <p className="text-xs sm:text-sm font-mono text-slate-500 border-t border-slate-100 pt-2">
+                    <p className="text-xs sm:text-sm font-mono text-slate-500 border-t border-slate-100 pt-3">
                       Limit: MFA requirement and lockout are off by default.
                     </p>
                   </div>
 
-                  <div className="p-6 sm:p-7 rounded-2xl bg-white border border-slate-200 space-y-3">
-                    <div className="flex items-center justify-between">
-                      <Terminal className="w-4 h-4 text-slate-900" />
-                      <span className="text-xs font-mono font-bold uppercase tracking-wider px-2.5 py-1 rounded bg-slate-900 text-white">Available</span>
+                  <div className="p-6 sm:p-8 rounded-2xl bg-white border border-slate-200 flex flex-col justify-between space-y-4">
+                    <div className="space-y-3">
+                      <div className="flex items-center justify-between">
+                        <Terminal className="w-5 h-5 text-slate-900" />
+                        <span className="text-xs font-mono font-bold uppercase tracking-wider px-2.5 py-1 rounded bg-slate-900 text-white">Available</span>
+                      </div>
+                      <h3 className="font-bold text-lg sm:text-xl text-slate-900">Organisation API Keys</h3>
+                      <p className="text-base sm:text-[1.05rem] text-slate-700 leading-relaxed font-normal">
+                        Scoped, hashed keys with a required expiry and rotation with overlap; scopes are re-checked against permissions on every decision.
+                      </p>
                     </div>
-                    <h3 className="font-bold text-lg sm:text-xl text-slate-900">Organisation API Keys</h3>
-                    <p className="text-base sm:text-[1.05rem] text-slate-700 leading-relaxed font-normal">
-                      Scoped, hashed keys with a required expiry and rotation with overlap; scopes are re-checked against permissions on every decision.
-                    </p>
-                    <p className="text-xs sm:text-sm font-mono text-slate-500 border-t border-slate-100 pt-2">
+                    <p className="text-xs sm:text-sm font-mono text-slate-500 border-t border-slate-100 pt-3">
                       Limit: Keys must belong to a human holder identity.
                     </p>
                   </div>
@@ -312,43 +332,49 @@ export default function SolutionExplainabilityPage({
                   </p>
                 </div>
 
-                <div className="space-y-4">
-                  <div className="p-6 sm:p-7 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
-                    <div className="flex items-center justify-between">
-                      <h3 className="font-bold text-lg sm:text-xl text-slate-900">Credentials and tokens encrypted at rest</h3>
-                      <span className="text-xs font-mono font-bold uppercase tracking-wider px-2.5 py-1 rounded bg-slate-900 text-white">Available</span>
+                <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+                  <div className="p-6 sm:p-8 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col justify-between space-y-4">
+                    <div className="space-y-3">
+                      <div className="flex items-center justify-between">
+                        <h3 className="font-bold text-lg sm:text-xl text-slate-900">Encrypted at rest</h3>
+                        <span className="text-xs font-mono font-bold uppercase tracking-wider px-2.5 py-1 rounded bg-slate-900 text-white">Available</span>
+                      </div>
+                      <p className="text-base sm:text-[1.05rem] text-slate-700 leading-relaxed font-normal">
+                        Connector credentials, provider keys, OAuth tokens and webhook secrets are AES-256-GCM encrypted with versioned keys and rotation.
+                      </p>
                     </div>
-                    <p className="text-base sm:text-[1.05rem] text-slate-700 leading-relaxed font-normal">
-                      Connector credentials, provider keys, OAuth tokens and webhook secrets are AES-256-GCM encrypted with versioned keys and a rotation procedure.
-                    </p>
-                    <p className="text-xs sm:text-sm font-mono text-slate-500">
-                      Limit: User content (chats, documents, embeddings) relies on disk and database encryption, not application-level encryption. No customer-managed keys or HSM.
+                    <p className="text-xs sm:text-sm font-mono text-slate-500 border-t border-slate-200 pt-3">
+                      Limit: User content relies on disk/database encryption. No customer-managed HSM.
                     </p>
                   </div>
 
-                  <div className="p-6 sm:p-7 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
-                    <div className="flex items-center justify-between">
-                      <h3 className="font-bold text-lg sm:text-xl text-slate-900">PII masking before the model</h3>
-                      <span className="text-xs font-mono font-bold uppercase tracking-wider px-2.5 py-1 rounded bg-slate-900 text-white">Partial</span>
+                  <div className="p-6 sm:p-8 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col justify-between space-y-4">
+                    <div className="space-y-3">
+                      <div className="flex items-center justify-between">
+                        <h3 className="font-bold text-lg sm:text-xl text-slate-900">PII masking</h3>
+                        <span className="text-xs font-mono font-bold uppercase tracking-wider px-2.5 py-1 rounded bg-slate-900 text-white">Partial</span>
+                      </div>
+                      <p className="text-base sm:text-[1.05rem] text-slate-700 leading-relaxed font-normal">
+                        Aadhaar (Verhoeff-checked), PAN, GSTIN, credit cards, IBAN, SSN, email, and phone detected and masked before prompts leave your enclave.
+                      </p>
                     </div>
-                    <p className="text-base sm:text-[1.05rem] text-slate-700 leading-relaxed font-normal">
-                      Aadhaar (Verhoeff-checked), PAN, GSTIN, credit cards, IBAN, SSN, email, and phone detected and masked before prompts leave your enclave.
-                    </p>
-                    <p className="text-xs sm:text-sm font-mono text-slate-500">
-                      Limit: PII masking covers user prompts before the model call when enabled, not stored content, tool traffic, files or exports.
+                    <p className="text-xs sm:text-sm font-mono text-slate-500 border-t border-slate-200 pt-3">
+                      Limit: PII masking covers prompts when enabled, not tool traffic, files or exports.
                     </p>
                   </div>
 
-                  <div className="p-6 sm:p-7 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
-                    <div className="flex items-center justify-between">
-                      <h3 className="font-bold text-lg sm:text-xl text-slate-900">Retention and erasure</h3>
-                      <span className="text-xs font-mono font-bold uppercase tracking-wider px-2.5 py-1 rounded bg-slate-900 text-white">Available</span>
+                  <div className="p-6 sm:p-8 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col justify-between space-y-4">
+                    <div className="space-y-3">
+                      <div className="flex items-center justify-between">
+                        <h3 className="font-bold text-lg sm:text-xl text-slate-900">Retention & erasure</h3>
+                        <span className="text-xs font-mono font-bold uppercase tracking-wider px-2.5 py-1 rounded bg-slate-900 text-white">Available</span>
+                      </div>
+                      <p className="text-base sm:text-[1.05rem] text-slate-700 leading-relaxed font-normal">
+                        Chat history retention periods are configurable per organisation. Automated erasure deletes database records and associated blob attachments.
+                      </p>
                     </div>
-                    <p className="text-base sm:text-[1.05rem] text-slate-700 leading-relaxed font-normal">
-                      Chat history retention periods are configurable per organisation. Automated erasure deletes database records and associated blob attachments.
-                    </p>
-                    <p className="text-xs sm:text-sm font-mono text-slate-500">
-                      Limit: Erasure is administrator-driven, not self-service, and the export omits some stores.
+                    <p className="text-xs sm:text-sm font-mono text-slate-500 border-t border-slate-200 pt-3">
+                      Limit: Erasure is administrator-driven, not self-service.
                     </p>
                   </div>
                 </div>
@@ -371,7 +397,7 @@ export default function SolutionExplainabilityPage({
                 <div className="p-6 sm:p-8 rounded-2xl bg-white border border-slate-200 shadow-xs space-y-3">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                      <Globe className="w-4 h-4 text-slate-900" />
+                      <Globe className="w-5 h-5 text-slate-900" />
                       <h3 className="font-bold text-lg sm:text-xl text-slate-900">Data residency and region pinning</h3>
                     </div>
                     <span className="text-xs font-mono font-bold uppercase tracking-wider px-2.5 py-1 rounded bg-slate-900 text-white">Available</span>
@@ -396,10 +422,10 @@ export default function SolutionExplainabilityPage({
                   </p>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                  <div className="p-6 sm:p-7 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+                <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+                  <div className="p-6 sm:p-8 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
                     <div className="flex items-center justify-between">
-                      <Hash className="w-4 h-4 text-slate-900" />
+                      <Hash className="w-5 h-5 text-slate-900" />
                       <span className="text-xs font-mono font-bold uppercase tracking-wider px-2.5 py-1 rounded bg-slate-900 text-white">Available</span>
                     </div>
                     <h3 className="font-bold text-lg sm:text-xl text-slate-900">HMAC-SHA256 Hash Chain</h3>
@@ -408,9 +434,9 @@ export default function SolutionExplainabilityPage({
                     </p>
                   </div>
 
-                  <div className="p-6 sm:p-7 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+                  <div className="p-6 sm:p-8 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
                     <div className="flex items-center justify-between">
-                      <Database className="w-4 h-4 text-slate-900" />
+                      <Database className="w-5 h-5 text-slate-900" />
                       <span className="text-xs font-mono font-bold uppercase tracking-wider px-2.5 py-1 rounded bg-slate-900 text-white">Available</span>
                     </div>
                     <h3 className="font-bold text-lg sm:text-xl text-slate-900">Append-Only Audit Log</h3>
@@ -419,9 +445,9 @@ export default function SolutionExplainabilityPage({
                     </p>
                   </div>
 
-                  <div className="p-6 sm:p-7 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+                  <div className="p-6 sm:p-8 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
                     <div className="flex items-center justify-between">
-                      <CheckCircle2 className="w-4 h-4 text-slate-900" />
+                      <CheckCircle2 className="w-5 h-5 text-slate-900" />
                       <span className="text-xs font-mono font-bold uppercase tracking-wider px-2.5 py-1 rounded bg-slate-900 text-white">Available</span>
                     </div>
                     <h3 className="font-bold text-lg sm:text-xl text-slate-900">Nightly Verification</h3>
@@ -446,10 +472,10 @@ export default function SolutionExplainabilityPage({
                   </p>
                 </div>
 
-                <div className="space-y-4">
-                  <div className="p-6 sm:p-7 rounded-2xl bg-white border border-slate-200 shadow-xs space-y-2">
+                <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+                  <div className="p-6 sm:p-8 rounded-2xl bg-white border border-slate-200 shadow-xs space-y-3">
                     <div className="flex items-center justify-between">
-                      <h3 className="font-bold text-lg sm:text-xl text-slate-900">All inference passes the gateway</h3>
+                      <h3 className="font-bold text-lg sm:text-xl text-slate-900">All inference passes gateway</h3>
                       <span className="text-xs font-mono font-bold uppercase tracking-wider px-2.5 py-1 rounded bg-slate-900 text-white">Available</span>
                     </div>
                     <p className="text-base sm:text-[1.05rem] text-slate-700 leading-relaxed font-normal">
@@ -457,9 +483,9 @@ export default function SolutionExplainabilityPage({
                     </p>
                   </div>
 
-                  <div className="p-6 sm:p-7 rounded-2xl bg-white border border-slate-200 shadow-xs space-y-2">
+                  <div className="p-6 sm:p-8 rounded-2xl bg-white border border-slate-200 shadow-xs space-y-3">
                     <div className="flex items-center justify-between">
-                      <h3 className="font-bold text-lg sm:text-xl text-slate-900">Prompt injection and jailbreak detection</h3>
+                      <h3 className="font-bold text-lg sm:text-xl text-slate-900">Prompt injection detection</h3>
                       <span className="text-xs font-mono font-bold uppercase tracking-wider px-2.5 py-1 rounded bg-slate-900 text-white">Available</span>
                     </div>
                     <p className="text-base sm:text-[1.05rem] text-slate-700 leading-relaxed font-normal">
@@ -467,7 +493,7 @@ export default function SolutionExplainabilityPage({
                     </p>
                   </div>
 
-                  <div className="p-6 sm:p-7 rounded-2xl bg-white border border-slate-200 shadow-xs space-y-2">
+                  <div className="p-6 sm:p-8 rounded-2xl bg-white border border-slate-200 shadow-xs space-y-3">
                     <div className="flex items-center justify-between">
                       <h3 className="font-bold text-lg sm:text-xl text-slate-900">Evaluation gate before release</h3>
                       <span className="text-xs font-mono font-bold uppercase tracking-wider px-2.5 py-1 rounded bg-slate-900 text-white">Available</span>
@@ -493,7 +519,7 @@ export default function SolutionExplainabilityPage({
                   </p>
                 </div>
 
-                <div className="p-6 sm:p-8 rounded-2xl bg-slate-100 border-2 border-slate-300 space-y-4">
+                <div className="p-6 sm:p-10 rounded-2xl bg-slate-100 border-2 border-slate-300 space-y-4">
                   <div className="space-y-4 text-base sm:text-[1.05rem] text-slate-800 leading-relaxed font-normal">
                     <p>
                       <strong className="text-slate-900 font-bold">Authentication:</strong> No passkeys or WebAuthn, no SMS or push MFA, no risk-based or adaptive authentication, no geo-fencing. MFA requirement and account lockout are off by default per organisation. Identity provider presets are configured and verified by automated tests, not certified with each vendor.
@@ -529,7 +555,7 @@ export default function SolutionExplainabilityPage({
                 </div>
 
                 {/* Table */}
-                <div className="overflow-x-auto rounded-2xl border border-slate-200 shadow-xs">
+                <div className="overflow-x-auto rounded-2xl border border-slate-200 shadow-xs w-full">
                   <table className="w-full border-collapse text-left text-sm sm:text-base">
                     <thead>
                       <tr className="border-b border-slate-200 bg-slate-50 font-mono font-bold text-slate-900">
@@ -595,7 +621,7 @@ export default function SolutionExplainabilityPage({
                 </div>
 
                 {/* DPDP Detail Box */}
-                <div className="p-6 sm:p-8 rounded-2xl bg-slate-50 border border-slate-200 space-y-4">
+                <div className="p-6 sm:p-8 rounded-2xl bg-slate-50 border border-slate-200 space-y-4 w-full">
                   <h3 className="font-bold text-lg sm:text-xl text-slate-900">
                     Digital Personal Data Protection Act (India) — Built vs. Not Built
                   </h3>
@@ -659,7 +685,7 @@ export default function SolutionExplainabilityPage({
         <div>
           {/* Main Hero Block */}
           <section className="w-full px-6 sm:px-10 lg:px-16 xl:px-20 pt-14 sm:pt-20 pb-14 border-b border-slate-200 bg-slate-50/50">
-            <div className="max-w-5xl space-y-6">
+            <div className="w-full space-y-6">
               
               <div className="flex items-center gap-3">
                 <span className="px-3 py-1 rounded bg-slate-900 text-white font-mono text-xs sm:text-[13px] font-bold uppercase tracking-wider">
@@ -674,7 +700,7 @@ export default function SolutionExplainabilityPage({
                 {activeSolution.title}
               </h1>
 
-              <p className="text-base sm:text-lg text-slate-600 font-normal leading-relaxed max-w-3xl">
+              <p className="text-base sm:text-lg text-slate-600 font-normal leading-relaxed">
                 {activeSolution.subtitle}
               </p>
 
@@ -698,7 +724,7 @@ export default function SolutionExplainabilityPage({
 
           {/* Explainability Content */}
           <main className="w-full px-6 sm:px-10 lg:px-16 xl:px-20 py-14 sm:py-20">
-            <div className="max-w-5xl space-y-16">
+            <div className="w-full space-y-16">
               
               {/* 1. THE PROBLEM */}
               <section className="space-y-4">
