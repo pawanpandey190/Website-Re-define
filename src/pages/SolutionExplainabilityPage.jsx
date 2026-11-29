@@ -67,53 +67,6 @@ export default function SolutionExplainabilityPage({
 
   return (
     <div className="min-h-screen bg-white text-slate-900 font-sans selection:bg-slate-900 selection:text-white">
-      
-      {/* ═══════════════════════════════════════════════════════════
-          TOP STICKY SUB-HEADER WITH SOLUTION SWITCHER
-          ═══════════════════════════════════════════════════════════ */}
-      <header className="sticky top-20 z-40 w-full border-b border-slate-200 bg-white/95 backdrop-blur-md py-3.5 shadow-xs">
-        <div className="w-full px-6 sm:px-10 lg:px-16 xl:px-20 flex flex-wrap items-center justify-between gap-4">
-          
-          {/* Back to Home Button */}
-          <button
-            onClick={onBackHome}
-            className="flex items-center gap-2 text-xs font-mono font-bold text-slate-700 hover:text-slate-950 bg-slate-100 hover:bg-slate-200 px-3.5 py-2 rounded-xl border border-slate-300 hover:border-slate-400 transition-all cursor-pointer"
-          >
-            <ArrowLeft className="w-4 h-4" />
-            <span>← Back to Platform Solutions</span>
-          </button>
-
-          {/* Quick Solution Switcher Tabs */}
-          <nav className="flex items-center gap-2 overflow-x-auto py-1">
-            {PLATFORM_SOLUTIONS.map((sol) => (
-              <button
-                key={sol.id}
-                onClick={() => {
-                  setSelectedId(sol.id);
-                  window.location.hash = `solution-${sol.id}`;
-                }}
-                className={`px-3.5 py-1.5 rounded-lg text-xs font-mono font-bold transition-all cursor-pointer whitespace-nowrap ${
-                  sol.id === selectedId
-                    ? 'bg-slate-900 text-white shadow-xs'
-                    : 'text-slate-600 hover:text-slate-900 bg-slate-50 hover:bg-slate-100 border border-slate-200'
-                }`}
-              >
-                {sol.navLabel}
-              </button>
-            ))}
-          </nav>
-
-          {/* CXO Briefing CTA */}
-          <button
-            onClick={onBriefingClick}
-            className="hidden sm:flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-mono font-bold text-white bg-slate-900 hover:bg-black transition shadow-xs cursor-pointer"
-          >
-            <Lock className="w-3.5 h-3.5" />
-            <span>Schedule Briefing</span>
-          </button>
-
-        </div>
-      </header>
 
       {/* ═══════════════════════════════════════════════════════════
           CONDITION 1: IF GUARDRAILS -> COMPLETE SECURITY & SOVEREIGNTY DATA
