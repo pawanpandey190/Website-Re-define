@@ -3,23 +3,29 @@ import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import SovereignControlPlaneSection from './components/SovereignControlPlaneSection';
 import PlatformDetailPage from './pages/PlatformDetailPage';
+import SolutionExplainabilityPage from './pages/SolutionExplainabilityPage';
 import BriefingModal from './components/BriefingModal';
 import Footer from './components/Footer';
 
 export default function App() {
-  // 'home' | 'details'
+  // 'home' | 'details' | 'solution-detail'
   const [currentView, setCurrentView] = useState('home');
   const [detailTargetSection, setDetailTargetSection] = useState('detail-control-plane');
+  const [activeSolutionId, setActiveSolutionId] = useState('coding-gateway');
   const [briefingModalOpen, setBriefingModalOpen] = useState(false);
 
   const openBriefingModal = () => setBriefingModalOpen(true);
   const closeBriefingModal = () => setBriefingModalOpen(false);
 
-  // Sync with browser hash routing (#platform, #governed-run, etc.)
+  // Sync with browser hash routing (#platform, #solution-coding-gateway, etc.)
   useEffect(() => {
     const handleHashChange = () => {
       const hash = window.location.hash.replace('#', '');
-      if (hash && (hash.startsWith('detail-') || ['platform', 'governed-run', 'architecture', 'metrics', 'industries', 'perspectives'].includes(hash))) {
+      if (hash && hash.startsWith('solution-')) {
+        const solId = hash.replace('solution-', '');
+        setActiveSolutionId(solId || 'coding-gateway');
+        setCurrentView('solution-detail');
+      } else if (hash && (hash.startsWith('detail-') || ['platform', 'governed-run', 'architecture', 'metrics', 'industries', 'perspectives'].includes(hash))) {
         setCurrentView('details');
         setDetailTargetSection(hash.startsWith('detail-') ? hash : `detail-${hash === 'metrics' ? 'engineering' : hash}`);
       } else if (!hash || hash === 'home') {
@@ -36,6 +42,13 @@ export default function App() {
   const navigateToHome = () => {
     setCurrentView('home');
     window.location.hash = '';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const navigateToSolution = (solutionId) => {
+    setActiveSolutionId(solutionId);
+    setCurrentView('solution-detail');
+    window.location.hash = `solution-${solutionId}`;
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -70,15 +83,26 @@ export default function App() {
           {/* 1. Hero Section (100% UNTOUCHED, Full Palantir Breathable Scale) */}
           <Hero onBriefingClick={openBriefingModal} />
 
-          {/* 2. Big Sovereign AI Control Plane Section (Palantir-Style Monumental Cards) */}
+          {/* 2. Sovereign AI Control Plane Section (Compact 3 Tiles) */}
           <SovereignControlPlaneSection 
-            onExploreDetails={navigateToSection}
-            onBriefingClick={openBriefingModal}
+            onSelectSolution={navigateToSolution}
           />
         </main>
       )}
 
-      {/* VIEW 2: DEDICATED TECHNICAL DETAIL PAGE */}
+      {/* VIEW 2: DEDICATED SOLUTION EXPLAINABILITY PAGE (Full Page View, No Popups) */}
+      {currentView === 'solution-detail' && (
+        <main className="flex-1 pt-20">
+          <SolutionExplainabilityPage 
+            initialSolutionId={activeSolutionId}
+            onBackHome={navigateToHome}
+            onBriefingClick={openBriefingModal}
+            onExploreArchitecture={navigateToSection}
+          />
+        </main>
+      )}
+
+      {/* VIEW 3: DEDICATED TECHNICAL DETAIL PAGE */}
       {currentView === 'details' && (
         <main className="flex-1 pt-20">
           <PlatformDetailPage 
