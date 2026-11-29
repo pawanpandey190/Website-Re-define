@@ -82,9 +82,6 @@ export default function SolutionExplainabilityPage({
                 <span className="px-3 py-1 rounded bg-slate-900 text-white font-mono text-xs sm:text-[13px] font-bold uppercase tracking-wider">
                   TRUST & SECURITY REGISTER
                 </span>
-                <span className="text-xs sm:text-[13px] font-mono font-bold uppercase tracking-wider text-slate-500">
-                  Current as of 21 November 2026
-                </span>
               </div>
 
               <h1 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-black text-slate-900 tracking-[-0.03em] leading-[1.12]">
