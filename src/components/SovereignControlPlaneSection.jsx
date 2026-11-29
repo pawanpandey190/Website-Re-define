@@ -50,65 +50,54 @@ export default function SovereignControlPlaneSection({ onSelectSolution }) {
 
         </div>
 
-        {/* 3 Compact, Refined Solution Tiles (Not bloated / big) */}
+        {/* 3 Submerged Solution Tiles (Flush with screen, zero elevation shadow) */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8 mb-6 sm:mb-10">
           {PLATFORM_SOLUTIONS.map((solution) => (
             <div
               key={solution.index}
               onClick={() => onSelectSolution(solution.id)}
-              className="group p-7 sm:p-8 rounded-2xl bg-slate-50/80 border-2 border-slate-200 hover:border-slate-900 hover:bg-white transition-all duration-300 flex flex-col justify-between shadow-xs hover:shadow-xl cursor-pointer w-full"
+              className="group p-8 sm:p-10 rounded-3xl bg-slate-100/70 hover:bg-slate-100 border border-slate-200/90 hover:border-slate-300/90 transition-colors flex flex-col justify-between cursor-pointer w-full"
             >
-              <div className="space-y-5">
+              <div className="space-y-6">
                 
                 {/* Index & Badge */}
-                <div className="flex items-center justify-between pb-3.5 border-b border-slate-200">
-                  <span className="text-xs font-mono font-bold text-slate-400 group-hover:text-slate-900 transition-colors">
+                <div className="flex items-center justify-between pb-4 border-b border-slate-200/80">
+                  <span className="text-sm sm:text-base font-mono font-bold text-slate-400 group-hover:text-slate-900 transition-colors">
                     {solution.index}
                   </span>
-                  <span className="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-white border border-slate-200 text-slate-700 shadow-2xs">
+                  <span className="text-xs sm:text-[13px] font-mono font-bold uppercase tracking-wider px-3 py-1 rounded-md bg-white/90 border border-slate-200 text-slate-700">
                     {solution.badge}
                   </span>
                 </div>
 
                 {/* Title & Tagline */}
-                <div className="space-y-1.5">
-                  <h3 className="text-xl sm:text-2xl font-extrabold text-slate-900 leading-snug tracking-tight group-hover:text-black transition-colors">
+                <div className="space-y-2">
+                  <h3 className="text-2xl sm:text-[1.75rem] lg:text-[1.85rem] font-black text-slate-900 leading-snug tracking-tight group-hover:text-black transition-colors">
                     {solution.title}
                   </h3>
-                  <p className="text-xs sm:text-sm font-semibold text-slate-500">
+                  <p className="text-sm sm:text-base font-semibold text-slate-600 leading-snug">
                     {solution.subtitle}
                   </p>
                 </div>
 
-                {/* Compact Description */}
-                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
+                {/* Description (Increased Font Size) */}
+                <p className="text-base sm:text-[1.05rem] text-slate-700 leading-relaxed font-normal">
                   {solution.shortDesc}
                 </p>
 
-                {/* Metric Strip */}
-                <div className="pt-3 border-t border-slate-200 flex items-center justify-between">
-                  <span className="text-[11px] font-mono font-bold text-slate-900">
-                    {solution.stat}
-                  </span>
-                  <span className="text-[10px] font-mono text-slate-500 uppercase tracking-wider">
-                    {solution.statLabel}
-                  </span>
-                </div>
-
               </div>
 
-              {/* Action Trigger */}
-              <div className="pt-5 mt-5 border-t border-slate-200">
+              {/* Action Trigger (Centered 'Explore' button, no arrow) */}
+              <div className="pt-6 mt-8 border-t border-slate-200/80">
                 <button
                   type="button"
                   onClick={(e) => {
                     e.stopPropagation();
                     onSelectSolution(solution.id);
                   }}
-                  className="w-full inline-flex items-center justify-between py-2.5 px-3.5 rounded-xl text-xs sm:text-sm font-bold text-slate-900 group-hover:text-white group-hover:bg-slate-900 border border-slate-200 group-hover:border-slate-900 transition-all cursor-pointer"
+                  className="w-full text-center py-3.5 px-4 rounded-xl text-base font-bold text-slate-900 group-hover:text-white group-hover:bg-slate-900 border border-slate-300 group-hover:border-slate-900 transition-colors flex items-center justify-center cursor-pointer"
                 >
-                  <span>Explain solution & architecture</span>
-                  <ArrowRight className="w-4 h-4 transform group-hover:translate-x-1.5 transition-transform" />
+                  <span>Explore</span>
                 </button>
               </div>
 

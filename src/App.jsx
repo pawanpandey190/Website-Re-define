@@ -11,7 +11,7 @@ export default function App() {
   // 'home' | 'details' | 'solution-detail'
   const [currentView, setCurrentView] = useState('home');
   const [detailTargetSection, setDetailTargetSection] = useState('detail-control-plane');
-  const [activeSolutionId, setActiveSolutionId] = useState('coding-gateway');
+  const [activeSolutionId, setActiveSolutionId] = useState('guardrails');
   const [briefingModalOpen, setBriefingModalOpen] = useState(false);
 
   const openBriefingModal = () => setBriefingModalOpen(true);

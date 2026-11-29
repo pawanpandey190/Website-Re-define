@@ -1,81 +1,16 @@
 export const PLATFORM_SOLUTIONS = [
   {
-    id: 'coding-gateway',
-    index: '01',
-    badge: 'Developer Tooling',
-    navLabel: '01. Coding Gateway',
-    title: 'Governed Coding Gateway for Claude Code and Cursor',
-    subtitle: 'Centralized enterprise controls for developer AI seats.',
-    shortDesc: "Point Claude Code, Cursor, or any developer AI tool at NXπ's coding endpoints with an organization API key. Inherits model policy, quotas, PII masking, cost attribution, and audit chains.",
-    stat: '0 Personal Keys',
-    statLabel: 'Developer Seats Governed',
-    targetSection: 'detail-control-plane',
-    actionText: 'Explain solution & architecture',
-    problem: 'Thousands of developer seats on personal or team keys, billed and governed by the model vendor, with no organisation budget, data-loss control or audit.',
-    solution: "Point Claude Code, Cursor or any Anthropic- or OpenAI-compatible tool at NXπ's coding endpoints with an organisation API key. Every call inherits model policy, quotas, PII masking, cost attribution and the audit chain.",
-    governance: [
-      {
-        title: 'Scoped Organization Keys',
-        desc: 'Issue organization API keys with explicit llm:invoke scope, time-bound expiry, and team association.'
-      },
-      {
-        title: 'Per-Key Budgets & Ceilings',
-        desc: 'Hard and soft spending caps per developer, team, or repository with automatic cutoff on overruns.'
-      },
-      {
-        title: 'Team Model Allow-Lists',
-        desc: 'Restrict permitted models per team (e.g. Claude 3.5 Sonnet for frontend, Claude Opus for core backend).'
-      },
-      {
-        title: 'Cost Attribution Stream',
-        desc: 'Every token billed is tied to key ID, developer identity, and cost center in the immutable audit stream.'
-      }
-    ],
-    governanceBullets: [
-      'Organisation API keys with llm:invoke scope and expiry',
-      'Per-key budgets and organisation ceilings',
-      'Model allow-lists per team',
-      'Cost attribution per key in the audit stream'
-    ],
-    systems: [
-      'Anthropic Messages API',
-      'OpenAI Chat Completions API',
-      'Cursor IDE & Composer',
-      'Claude Code CLI & Extension',
-      'GitHub Copilot & Open Proxies'
-    ],
-    complianceFrameworks: [
-      'SOC 2 Type II (CC6.1 - Logical Access Controls)',
-      'ISO 27001 (A.9.4.2 - Secure Log-on Procedures)',
-      'EU AI Act Article 14 (Human Oversight & Seat Governance)',
-      'FinOps Token Cost Allocation Standard'
-    ],
-    codeSnippetTitle: 'Developer Setup (One-Line Environment Pointing)',
-    terminalSnippet: `# 1. Configure developer environment to route through NXπ Sovereign Gateway
-export ANTHROPIC_BASE_URL="https://nxpi.internal.corp/v1"
-export ANTHROPIC_API_KEY="nxpi_org_sec_948a3c2e1f"
-
-# 2. Launch Claude Code or Cursor seamlessly
-claude
-
-# Under the hood, NXπ intercepts and enforces:
-# - Identity federation via corporate Okta / Entra IdP
-# - Automatic PII masking & proprietary IP redacting
-# - $500 monthly budget ceiling per engineering squad
-# - Real-time audit telemetry written to corporate SIEM`
-  },
-  {
     id: 'guardrails',
-    index: '02',
+    index: '01',
     badge: 'Security & Compliance',
-    navLabel: '02. Runtime Guardrails',
+    navLabel: '01. Runtime Guardrails',
     title: 'Enterprise Runtime Guardrails',
     subtitle: 'Sub-millisecond prompt injection defense, PII redaction, and hallucination bounds.',
     shortDesc: 'Deterministic pre- and post-execution guardrails intercepting adversarial jailbreaks, redacting sensitive corporate data, and bounding model output within cryptographic thresholds.',
     stat: '< 2.8 ms',
     statLabel: 'Evaluation Latency',
     targetSection: 'detail-architecture',
-    actionText: 'Explain solution & architecture',
+    actionText: 'Explore',
     problem: 'Raw model API calls are vulnerable to prompt injection, recursive jailbreaks, unauthorized system prompt extraction, and unintended PII or confidential IP leakage directly into public training loops.',
     solution: 'NXπ intercepts inbound prompts and outbound completions in real time using local WASM and deterministic regex/vector diodes. High-entropy prompts, jailbreaks, and sensitive PII are neutralized before tokens ever leave the customer enclave.',
     governance: [
@@ -140,16 +75,16 @@ outbound_gates:
   },
   {
     id: 'govern-audit',
-    index: '03',
+    index: '02',
     badge: 'Autonomous Workflows',
-    navLabel: '03. Govern & Audit',
+    navLabel: '02. Govern & Audit',
     title: 'Govern and Audit of Agents, Workflows & Connected Applications',
     subtitle: 'End-to-end cryptographic provenance across multi-agent systems and enterprise tools.',
     shortDesc: 'Full lifecycle governance for autonomous agents, multi-step workflows, and connected enterprise tools. Dual-key approvals for high-stakes actions with immutable, bit-for-bit replayable audit trails.',
     stat: '100% Provenance',
     statLabel: 'Dual-Key Cryptographic Chain',
     targetSection: 'detail-governed-run',
-    actionText: 'Explain solution & architecture',
+    actionText: 'Explore',
     problem: 'Autonomous agents executing multi-step actions across SAP, Salesforce, databases, and APIs act as untracked black boxes. CISOs and auditors cannot inspect why an agent executed a transaction, who authorized it, or verify chain-of-custody.',
     solution: 'NXπ inserts a sovereign policy control plane between autonomous agent runtimes (LangGraph, CrewAI, AutoGen, custom agents) and backend enterprise applications. High-consequence mutations pause for cryptographic dual approval, while every agent decision is written to an HMAC-signed audit ledger.',
     governance: [
@@ -207,5 +142,70 @@ outbound_gates:
     "hmac_tamper_seal": "sha256:7e98a3b21c45d0f8..."
   }
 }`
+  },
+  {
+    id: 'coding-gateway',
+    index: '03',
+    badge: 'Developer Tooling',
+    navLabel: '03. Coding Gateway',
+    title: 'Governed Coding Gateway for Claude Code and Cursor',
+    subtitle: 'Centralized enterprise controls for developer AI seats.',
+    shortDesc: "Point Claude Code, Cursor, or any developer AI tool at NXπ's coding endpoints with an organization API key. Inherits model policy, quotas, PII masking, cost attribution, and audit chains.",
+    stat: '0 Personal Keys',
+    statLabel: 'Developer Seats Governed',
+    targetSection: 'detail-control-plane',
+    actionText: 'Explore',
+    problem: 'Thousands of developer seats on personal or team keys, billed and governed by the model vendor, with no organisation budget, data-loss control or audit.',
+    solution: "Point Claude Code, Cursor or any Anthropic- or OpenAI-compatible tool at NXπ's coding endpoints with an organisation API key. Every call inherits model policy, quotas, PII masking, cost attribution and the audit chain.",
+    governance: [
+      {
+        title: 'Scoped Organization Keys',
+        desc: 'Issue organization API keys with explicit llm:invoke scope, time-bound expiry, and team association.'
+      },
+      {
+        title: 'Per-Key Budgets & Ceilings',
+        desc: 'Hard and soft spending caps per developer, team, or repository with automatic cutoff on overruns.'
+      },
+      {
+        title: 'Team Model Allow-Lists',
+        desc: 'Restrict permitted models per team (e.g. Claude 3.5 Sonnet for frontend, Claude Opus for core backend).'
+      },
+      {
+        title: 'Cost Attribution Stream',
+        desc: 'Every token billed is tied to key ID, developer identity, and cost center in the immutable audit stream.'
+      }
+    ],
+    governanceBullets: [
+      'Organisation API keys with llm:invoke scope and expiry',
+      'Per-key budgets and organisation ceilings',
+      'Model allow-lists per team',
+      'Cost attribution per key in the audit stream'
+    ],
+    systems: [
+      'Anthropic Messages API',
+      'OpenAI Chat Completions API',
+      'Cursor IDE & Composer',
+      'Claude Code CLI & Extension',
+      'GitHub Copilot & Open Proxies'
+    ],
+    complianceFrameworks: [
+      'SOC 2 Type II (CC6.1 - Logical Access Controls)',
+      'ISO 27001 (A.9.4.2 - Secure Log-on Procedures)',
+      'EU AI Act Article 14 (Human Oversight & Seat Governance)',
+      'FinOps Token Cost Allocation Standard'
+    ],
+    codeSnippetTitle: 'Developer Setup (One-Line Environment Pointing)',
+    terminalSnippet: `# 1. Configure developer environment to route through NXπ Sovereign Gateway
+export ANTHROPIC_BASE_URL="https://nxpi.internal.corp/v1"
+export ANTHROPIC_API_KEY="nxpi_org_sec_948a3c2e1f"
+
+# 2. Launch Claude Code or Cursor seamlessly
+claude
+
+# Under the hood, NXπ intercepts and enforces:
+# - Identity federation via corporate Okta / Entra IdP
+# - Automatic PII masking & proprietary IP redacting
+# - $500 monthly budget ceiling per engineering squad
+# - Real-time audit telemetry written to corporate SIEM`
   }
 ];
