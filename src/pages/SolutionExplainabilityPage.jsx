@@ -116,20 +116,6 @@ export default function SolutionExplainabilityPage({
                 </div>
               </div>
 
-              {/* Quick Section Anchor Jumper */}
-              <div className="pt-2 flex flex-wrap items-center gap-2 text-xs sm:text-sm font-mono text-slate-600">
-                <span className="text-slate-400 font-semibold mr-1">On this page:</span>
-                <a href="#sec-assurance" className="hover:text-slate-900 hover:underline">Assurance</a> •
-                <a href="#sec-deployment" className="hover:text-slate-900 hover:underline">Deployment</a> •
-                <a href="#sec-identity" className="hover:text-slate-900 hover:underline">Identity</a> •
-                <a href="#sec-data" className="hover:text-slate-900 hover:underline">Data Protection</a> •
-                <a href="#sec-residency" className="hover:text-slate-900 hover:underline">Residency</a> •
-                <a href="#sec-audit" className="hover:text-slate-900 hover:underline">Audit Chain</a> •
-                <a href="#sec-ai-controls" className="hover:text-slate-900 hover:underline">AI Controls</a> •
-                <a href="#sec-not-claimed" className="hover:text-slate-900 hover:underline">Honest Boundaries</a> •
-                <a href="#sec-frameworks" className="hover:text-slate-900 hover:underline">Frameworks Matrix</a>
-              </div>
-
             </div>
           </section>
 
