@@ -130,6 +130,31 @@ export default function Footer({ onBriefingClick, onNavigateSection }) {
                 </button>
               </li>
               <li>
+                <button onClick={(e) => handleNav(e, 'detail-control-plane')} className="text-slate-400 hover:text-white transition-colors cursor-pointer text-left block font-medium">
+                  Agents
+                </button>
+              </li>
+              <li>
+                <button onClick={(e) => handleNav(e, 'detail-governed-run')} className="text-slate-400 hover:text-white transition-colors cursor-pointer text-left block font-medium">
+                  Workflows
+                </button>
+              </li>
+              <li>
+                <button onClick={(e) => handleNav(e, 'detail-governed-run')} className="text-slate-400 hover:text-white transition-colors cursor-pointer text-left block font-medium">
+                  Scheduler
+                </button>
+              </li>
+              <li>
+                <button onClick={(e) => handleNav(e, 'detail-control-plane')} className="text-slate-400 hover:text-white transition-colors cursor-pointer text-left block font-medium">
+                  Prompt Templates
+                </button>
+              </li>
+              <li>
+                <button onClick={(e) => handleNav(e, 'detail-control-plane')} className="text-slate-400 hover:text-white transition-colors cursor-pointer text-left block font-medium">
+                  Admin Section
+                </button>
+              </li>
+              <li>
                 <button onClick={(e) => handleNav(e, 'detail-engineering')} className="text-slate-400 hover:text-white transition-colors cursor-pointer text-left block font-medium">
                   Engineering Facts
                 </button>
