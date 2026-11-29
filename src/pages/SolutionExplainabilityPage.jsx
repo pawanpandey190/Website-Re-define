@@ -74,45 +74,102 @@ export default function SolutionExplainabilityPage({
       {selectedId === 'guardrails' ? (
         <div>
           
-          {/* Hero Section (Executive Scale & Synchronized Typography) */}
-          <section className="w-full px-6 sm:px-10 lg:px-16 xl:px-20 pt-14 sm:pt-20 pb-14 border-b border-slate-200 bg-slate-50/50">
-            <div className="w-full space-y-6">
+          {/* Hero Section (Expansive 2-Column Layout: Text on Left, Tiles on Right, Staggered Entrance Animation) */}
+          <section className="w-full px-6 sm:px-10 lg:px-16 xl:px-20 pt-16 sm:pt-24 pb-16 sm:pb-20 border-b border-slate-200 bg-slate-50/50 relative overflow-hidden">
+            <div key={`hero-guardrails-${selectedId}`} className="w-full grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 xl:gap-20 items-center">
               
-              <div className="flex items-center gap-3">
-                <span className="px-3 py-1 rounded bg-slate-900 text-white font-mono text-xs sm:text-[13px] font-bold uppercase tracking-wider">
-                  TRUST & SECURITY REGISTER
-                </span>
+              {/* Left Column: Text Elements Entering One by One */}
+              <div className="lg:col-span-7 space-y-6">
+                
+                {/* 1. Register Badge */}
+                <div className="animate-hero-stagger" style={{ animationDelay: '100ms' }}>
+                  <span className="px-3.5 py-1.5 rounded-lg bg-slate-900 text-white font-mono text-xs sm:text-[13px] font-bold uppercase tracking-wider">
+                    TRUST & SECURITY REGISTER
+                  </span>
+                </div>
+
+                {/* 2. Main Headline */}
+                <h1 
+                  className="animate-hero-stagger text-3xl sm:text-4xl lg:text-[2.75rem] font-black text-slate-900 tracking-[-0.03em] leading-[1.12]"
+                  style={{ animationDelay: '260ms' }}
+                >
+                  Self-hosted, federated to your directory, audited in a chain.
+                </h1>
+
+                {/* 3. Subtitle / Architectural Lead */}
+                <p 
+                  className="animate-hero-stagger text-base sm:text-lg text-slate-600 font-normal leading-relaxed"
+                  style={{ animationDelay: '420ms' }}
+                >
+                  NXπ runs on infrastructure you control, signs people in through your identity provider and records every governed action in a chained audit log. It is not yet independently certified.
+                </p>
+
               </div>
 
-              <h1 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-black text-slate-900 tracking-[-0.03em] leading-[1.12]">
-                Self-hosted, federated to your directory, audited in a chain.
-              </h1>
+              {/* Right Column: Status & Control Tiles Mosaic */}
+              <div className="lg:col-span-5 w-full">
+                <div className="grid grid-cols-2 gap-3.5 sm:gap-4">
+                  
+                  {/* Primary Hero Tile: 56 Controls Mapped */}
+                  <div 
+                    className="animate-hero-stagger col-span-2 p-6 sm:p-7 rounded-2xl bg-white border border-slate-200/90 shadow-xs flex items-center justify-between"
+                    style={{ animationDelay: '580ms' }}
+                  >
+                    <div>
+                      <span className="block text-3xl sm:text-4xl lg:text-5xl font-mono font-black text-slate-900">56</span>
+                      <span className="text-xs sm:text-[13px] font-mono font-bold text-slate-500 uppercase tracking-wider mt-1 block">
+                        Controls Mapped in Register
+                      </span>
+                    </div>
+                    <span className="px-3.5 py-1.5 rounded-lg bg-slate-100 border border-slate-200 text-xs font-mono font-bold text-slate-700 uppercase tracking-wide">
+                      5 Frameworks
+                    </span>
+                  </div>
 
-              <p className="text-base sm:text-lg text-slate-600 font-normal leading-relaxed">
-                NXπ runs on infrastructure you control, signs people in through your identity provider and records every governed action in a chained audit log. It is not yet independently certified.
-              </p>
+                  {/* Tile 2: In Place */}
+                  <div 
+                    className="animate-hero-stagger p-5 rounded-2xl bg-white border border-slate-200/90 shadow-xs"
+                    style={{ animationDelay: '700ms' }}
+                  >
+                    <span className="block text-2xl sm:text-3xl font-mono font-black text-slate-900">3</span>
+                    <span className="text-xs sm:text-[13px] font-mono font-bold text-slate-500 uppercase tracking-wider mt-0.5 block">
+                      In Place
+                    </span>
+                  </div>
 
-              {/* Status Counters Strip */}
-              <div className="grid grid-cols-2 sm:grid-cols-5 gap-4 pt-4 border-t border-slate-200">
-                <div className="p-5 rounded-2xl bg-white border border-slate-200">
-                  <span className="block text-2xl sm:text-3xl font-mono font-black text-slate-900">56</span>
-                  <span className="text-xs sm:text-[13px] font-mono font-bold text-slate-500 uppercase tracking-wider">Controls Mapped</span>
-                </div>
-                <div className="p-5 rounded-2xl bg-white border border-slate-200">
-                  <span className="block text-2xl sm:text-3xl font-mono font-black text-slate-900">3</span>
-                  <span className="text-xs sm:text-[13px] font-mono font-bold text-slate-500 uppercase tracking-wider">In Place</span>
-                </div>
-                <div className="p-5 rounded-2xl bg-white border border-slate-200">
-                  <span className="block text-2xl sm:text-3xl font-mono font-black text-slate-700">28</span>
-                  <span className="text-xs sm:text-[13px] font-mono font-bold text-slate-500 uppercase tracking-wider">Partial</span>
-                </div>
-                <div className="p-5 rounded-2xl bg-white border border-slate-200">
-                  <span className="block text-2xl sm:text-3xl font-mono font-black text-slate-500">23</span>
-                  <span className="text-xs sm:text-[13px] font-mono font-bold text-slate-500 uppercase tracking-wider">Not Claimed</span>
-                </div>
-                <div className="p-5 rounded-2xl bg-white border border-slate-200 col-span-2 sm:col-span-1">
-                  <span className="block text-2xl sm:text-3xl font-mono font-black text-slate-400">2</span>
-                  <span className="text-xs sm:text-[13px] font-mono font-bold text-slate-500 uppercase tracking-wider">Out of Scope</span>
+                  {/* Tile 3: Partial */}
+                  <div 
+                    className="animate-hero-stagger p-5 rounded-2xl bg-white border border-slate-200/90 shadow-xs"
+                    style={{ animationDelay: '820ms' }}
+                  >
+                    <span className="block text-2xl sm:text-3xl font-mono font-black text-slate-700">28</span>
+                    <span className="text-xs sm:text-[13px] font-mono font-bold text-slate-500 uppercase tracking-wider mt-0.5 block">
+                      Partial
+                    </span>
+                  </div>
+
+                  {/* Tile 4: Not Claimed */}
+                  <div 
+                    className="animate-hero-stagger p-5 rounded-2xl bg-white border border-slate-200/90 shadow-xs"
+                    style={{ animationDelay: '940ms' }}
+                  >
+                    <span className="block text-2xl sm:text-3xl font-mono font-black text-slate-500">23</span>
+                    <span className="text-xs sm:text-[13px] font-mono font-bold text-slate-500 uppercase tracking-wider mt-0.5 block">
+                      Not Claimed
+                    </span>
+                  </div>
+
+                  {/* Tile 5: Out of Scope */}
+                  <div 
+                    className="animate-hero-stagger p-5 rounded-2xl bg-white border border-slate-200/90 shadow-xs"
+                    style={{ animationDelay: '1060ms' }}
+                  >
+                    <span className="block text-2xl sm:text-3xl font-mono font-black text-slate-400">2</span>
+                    <span className="text-xs sm:text-[13px] font-mono font-bold text-slate-500 uppercase tracking-wider mt-0.5 block">
+                      Out of Scope
+                    </span>
+                  </div>
+
                 </div>
               </div>
 

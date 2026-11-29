@@ -75,3 +75,20 @@
 [id^="detail-"] {
   scroll-margin-top: 6rem;
 }
+
+/* Staggered entrance animation for hero elements */
+@keyframes heroFadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-hero-stagger {
+  opacity: 0;
+  animation: heroFadeInUp 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
