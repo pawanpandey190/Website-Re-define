@@ -75,8 +75,8 @@ export default function SolutionExplainabilityPage({
         <div>
           
           {/* Hero Section (Expansive 2-Column Layout: Text on Left, Tiles on Right, Staggered Entrance Animation) */}
-          <section className="w-full px-6 sm:px-10 lg:px-16 xl:px-20 pt-16 sm:pt-24 pb-16 sm:pb-20 border-b border-slate-200 bg-slate-50/50 relative overflow-hidden">
-            <div key={`hero-guardrails-${selectedId}`} className="w-full grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 xl:gap-20 items-center">
+          <section className="w-full px-4 sm:px-6 md:px-8 lg:px-10 xl:px-12 2xl:px-14 pt-16 sm:pt-24 pb-16 sm:pb-20 border-b border-slate-200 bg-slate-50/50 relative overflow-hidden">
+            <div key={`hero-guardrails-${selectedId}`} className="w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 xl:gap-12 items-center">
               
               {/* Left Column: Text Elements Entering One by One */}
               <div className="lg:col-span-7 space-y-6">
@@ -741,7 +741,7 @@ export default function SolutionExplainabilityPage({
             ═══════════════════════════════════════════════════════════ */
         <div>
           {/* Main Hero Block */}
-          <section className="w-full px-6 sm:px-10 lg:px-16 xl:px-20 pt-14 sm:pt-20 pb-14 border-b border-slate-200 bg-slate-50/50">
+          <section className="w-full px-4 sm:px-6 md:px-8 lg:px-10 xl:px-12 2xl:px-14 pt-16 sm:pt-24 pb-16 sm:pb-20 border-b border-slate-200 bg-slate-50/50">
             <div className="w-full space-y-6">
               
               <div className="flex items-center gap-3">
