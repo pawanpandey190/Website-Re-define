@@ -639,38 +639,6 @@ export default function SolutionExplainabilityPage({
                 </div>
               </section>
 
-              {/* 10. RESPONSIBLE DISCLOSURE & QUESTIONNAIRE VERIFICATION */}
-              <section className="p-8 sm:p-12 rounded-3xl bg-slate-900 text-white space-y-6">
-                <div className="space-y-3">
-                  <div className="text-xs font-mono font-bold uppercase tracking-wider text-slate-400">
-                    Verification & Questionnaire Pack
-                  </div>
-                  <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-white">
-                    Bring your architects and verify the claims.
-                  </h2>
-                  <p className="text-sm sm:text-base text-slate-300 font-normal leading-relaxed max-w-2xl">
-                    We answer security questionnaires from the register, control by control. Ask for the pack in a briefing, or run a technical evaluation on your own infrastructure and verify the claims on a working deployment.
-                  </p>
-                </div>
-
-                <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
-                  <button
-                    onClick={onBriefingClick}
-                    className="px-7 py-3.5 rounded-xl font-bold text-xs sm:text-sm text-slate-900 bg-white hover:bg-slate-100 transition-all cursor-pointer flex items-center justify-center gap-2 shadow-sm"
-                  >
-                    <Lock className="w-4 h-4 text-slate-900" />
-                    <span>Book an Architecture Briefing</span>
-                  </button>
-
-                  <a
-                    href="mailto:askus@negentrophi.com"
-                    className="px-7 py-3.5 rounded-xl font-bold text-xs sm:text-sm text-white bg-slate-800 hover:bg-slate-700 border border-slate-700 transition-all cursor-pointer text-center"
-                  >
-                    Responsible Disclosure (askus@negentrophi.com)
-                  </a>
-                </div>
-              </section>
-
               {/* Bottom Navigation */}
               <div className="pt-10 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-6">
                 <button
