@@ -120,16 +120,6 @@ export default function Footer({ onBriefingClick, onNavigateSection }) {
                 </button>
               </li>
               <li>
-                <button onClick={(e) => handleNav(e, 'detail-governed-run')} className="text-slate-400 hover:text-white transition-colors cursor-pointer text-left block font-medium">
-                  10-Stage Governed Run
-                </button>
-              </li>
-              <li>
-                <button onClick={(e) => handleNav(e, 'detail-architecture')} className="text-slate-400 hover:text-white transition-colors cursor-pointer text-left block font-medium">
-                  6 Architectural Moats
-                </button>
-              </li>
-              <li>
                 <button onClick={(e) => handleNav(e, 'detail-control-plane')} className="text-slate-400 hover:text-white transition-colors cursor-pointer text-left block font-medium">
                   Agents
                 </button>
@@ -157,11 +147,6 @@ export default function Footer({ onBriefingClick, onNavigateSection }) {
               <li>
                 <button onClick={(e) => handleNav(e, 'detail-engineering')} className="text-slate-400 hover:text-white transition-colors cursor-pointer text-left block font-medium">
                   Engineering Facts
-                </button>
-              </li>
-              <li>
-                <button onClick={(e) => handleNav(e, 'detail-control-plane')} className="text-slate-400 hover:text-white transition-colors cursor-pointer text-left block font-medium">
-                  Model Providers (11 / 63)
                 </button>
               </li>
             </ul>
