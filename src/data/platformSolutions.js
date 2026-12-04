@@ -144,68 +144,71 @@ outbound_gates:
 }`
   },
   {
-    id: 'coding-gateway',
+    id: 'deployment-strategy',
     index: '03',
-    badge: 'Developer Tooling',
-    navLabel: '03. Coding Gateway',
-    title: 'Governed Coding Gateway for Claude Code and Cursor',
-    subtitle: 'Centralized enterprise controls for developer AI seats.',
-    shortDesc: "Point Claude Code, Cursor, or any developer AI tool at NXπ's coding endpoints with an organization API key. Inherits model policy, quotas, PII masking, cost attribution, and audit chains.",
-    stat: '0 Personal Keys',
-    statLabel: 'Developer Seats Governed',
-    targetSection: 'detail-control-plane',
+    badge: 'Infrastructure & Sovereignty',
+    navLabel: '03. Deployment Strategy',
+    title: 'Enterprise Deployment Strategy',
+    subtitle: 'Deployed where your data already lives. Zero shared SaaS, self-hosted only.',
+    shortDesc: 'Installed strictly inside your infrastructure boundary — via declarative Azure Bicep estate-as-code or a turnkey single-VM Docker host package. One customer per installation, multi-tenant RLS isolation within, zero vendor access.',
+    stat: '100% Self-Hosted',
+    statLabel: 'In Customer Boundary',
+    targetSection: 'detail-architecture',
     actionText: 'Explore',
-    problem: 'Thousands of developer seats on personal or team keys, billed and governed by the model vendor, with no organisation budget, data-loss control or audit.',
-    solution: "Point Claude Code, Cursor or any Anthropic- or OpenAI-compatible tool at NXπ's coding endpoints with an organisation API key. Every call inherits model policy, quotas, PII masking, cost attribution and the audit chain.",
+    problem: 'Cloud-provider agent platforms lock governance inside one cloud, model-vendor assistants limit enterprises to one model family on vendor infrastructure, and hosted governance overlays sit beside the request path on someone else\'s SaaS.',
+    solution: 'NXπ is installed inside your infrastructure boundary — one container image, two installers, with zero shared SaaS option. Negentrophi sells no models, no cloud, and no inference, running strictly under your identity provider and your encrypted provider keys.',
     governance: [
       {
-        title: 'Scoped Organization Keys',
-        desc: 'Issue organization API keys with explicit llm:invoke scope, time-bound expiry, and team association.'
+        title: 'Azure Estate as Code (Bicep)',
+        desc: 'Available today: Container Apps, PostgreSQL 17, Redis, Blob storage, Key Vault, and Front Door with WAF — defined in code and zone-redundant in production.'
       },
       {
-        title: 'Per-Key Budgets & Ceilings',
-        desc: 'Hard and soft spending caps per developer, team, or repository with automatic cutoff on overruns.'
+        title: 'Single-VM Turnkey Docker Package',
+        desc: 'Available today: Runs on any Linux Docker host you operate with TLS, database, cache, pinned versions, health-gated updates with rollback, and point-in-time recovery.'
       },
       {
-        title: 'Team Model Allow-Lists',
-        desc: 'Restrict permitted models per team (e.g. Claude 3.5 Sonnet for frontend, Claude Opus for core backend).'
+        title: 'Independent & Provider-Neutral',
+        desc: 'Your directory (SAML, OIDC, LDAP, SCIM) and your encrypted model provider keys govern all 11 adapters and local Ollama inference without cloud lock-in.'
       },
       {
-        title: 'Cost Attribution Stream',
-        desc: 'Every token billed is tied to key ID, developer identity, and cost center in the immutable audit stream.'
+        title: 'Kubernetes, AWS & GCP Roadmap',
+        desc: 'Planned next: Kubernetes/Helm distribution splitting web, worker, and scheduler, AWS and GCP deployment paths, and formal residency attestation.'
       }
     ],
     governanceBullets: [
-      'Organisation API keys with llm:invoke scope and expiry',
-      'Per-key budgets and organisation ceilings',
-      'Model allow-lists per team',
-      'Cost attribution per key in the audit stream'
+      'Self-hosted only: Azure estate as code or single-VM Linux Docker host package',
+      'One customer per installation with multi-org RLS isolation inside your boundary',
+      'Residency is where you deploy (e.g. Central India Bicep region pinning)',
+      'Customer directory federation (SAML, OIDC, LDAP, SCIM) & scoped expiring machine keys',
+      'Optional isolated code runner with no network route + local Ollama inference'
     ],
     systems: [
-      'Anthropic Messages API',
-      'OpenAI Chat Completions API',
-      'Cursor IDE & Composer',
-      'Claude Code CLI & Extension',
-      'GitHub Copilot & Open Proxies'
+      'Azure Container Apps (Bicep IaC)',
+      'Single-VM Linux Docker Host',
+      'PostgreSQL 17 (Forced RLS & Vector Search)',
+      'Redis Cache & Rate Limits',
+      'Local Ollama / vLLM & Private GPUs'
     ],
     complianceFrameworks: [
-      'SOC 2 Type II (CC6.1 - Logical Access Controls)',
-      'ISO 27001 (A.9.4.2 - Secure Log-on Procedures)',
-      'EU AI Act Article 14 (Human Oversight & Seat Governance)',
-      'FinOps Token Cost Allocation Standard'
+      'DPDP Act (India) Control Register Mapping (May 2027 Enforcement)',
+      'EU AI Act High-Risk Controls Readiness (December 2027)',
+      'SOC 2 & ISO 27001 / 42001 Roadmap (SOC 2 Type I & External Pen Test Planned)',
+      'Sovereign Data Residency by Deployment Boundary'
     ],
-    codeSnippetTitle: 'Developer Setup (One-Line Environment Pointing)',
-    terminalSnippet: `# 1. Configure developer environment to route through NXπ Sovereign Gateway
-export ANTHROPIC_BASE_URL="https://nxpi.internal.corp/v1"
-export ANTHROPIC_API_KEY="nxpi_org_sec_948a3c2e1f"
+    codeSnippetTitle: 'Declarative Azure Bicep Estate-as-Code Deployment',
+    terminalSnippet: `# 1. Provision sovereign NXπ estate inside your Azure subscription (Available)
+az deployment sub create \\
+  --location centralindia \\
+  --template-file infra/main.bicep \\
+  --parameters \\
+    orgName="enterprise-corp" \\
+    environment="production" \\
+    enableZoneRedundancy=true
 
-# 2. Launch Claude Code or Cursor seamlessly
-claude
-
-# Under the hood, NXπ intercepts and enforces:
-# - Identity federation via corporate Okta / Entra IdP
-# - Automatic PII masking & proprietary IP redacting
-# - $500 monthly budget ceiling per engineering squad
-# - Real-time audit telemetry written to corporate SIEM`
+# Provisions one customer-owned boundary containing:
+# ✓ Azure Container Apps (1 image, health-gated updates)
+# ✓ Zone-redundant PostgreSQL 17 (forced RLS on tenant tables) & Redis
+# ✓ Blob Storage, Key Vault (provider & webhook secrets) & Front Door WAF
+# ✓ Optional Single-VM Linux Docker package for isolated/air-gapped hosts`
   }
 ];

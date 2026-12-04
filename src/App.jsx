@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import SovereignControlPlaneSection from './components/SovereignControlPlaneSection';
+import WhereToStartSection from './components/WhereToStartSection';
 import PlatformDetailPage from './pages/PlatformDetailPage';
 import SolutionExplainabilityPage from './pages/SolutionExplainabilityPage';
 import BriefingModal from './components/BriefingModal';
@@ -22,9 +23,12 @@ export default function App() {
     const handleHashChange = () => {
       const hash = window.location.hash.replace('#', '');
       if (hash && hash.startsWith('solution-')) {
-        const solId = hash.replace('solution-', '');
-        setActiveSolutionId(solId || 'coding-gateway');
+        const rawSolId = hash.replace('solution-', '');
+        const solId = rawSolId === 'coding-gateway' ? 'deployment-strategy' : rawSolId;
+        setActiveSolutionId(solId || 'guardrails');
         setCurrentView('solution-detail');
+      } else if (hash === 'where-to-start') {
+        setCurrentView('where-to-start');
       } else if (hash && (hash.startsWith('detail-') || ['platform', 'governed-run', 'architecture', 'metrics', 'industries', 'perspectives'].includes(hash))) {
         setCurrentView('details');
         setDetailTargetSection(hash.startsWith('detail-') ? hash : `detail-${hash === 'metrics' ? 'engineering' : hash}`);
@@ -42,6 +46,12 @@ export default function App() {
   const navigateToHome = () => {
     setCurrentView('home');
     window.location.hash = '';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const navigateToWhereToStart = () => {
+    setCurrentView('where-to-start');
+    window.location.hash = 'where-to-start';
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -68,32 +78,44 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#f8fafc] text-slate-900 font-sans selection:bg-slate-900 selection:text-white flex flex-col justify-between">
-      
+
       {/* Executive Sticky Navbar */}
-      <Navbar 
+      <Navbar
         currentView={currentView}
         onNavigateHome={navigateToHome}
+        onNavigateWhereToStart={navigateToWhereToStart}
         onNavigateSection={navigateToSection}
         onBriefingClick={openBriefingModal}
       />
 
       {/* VIEW 1: PALANTIR-STYLE HOMEPAGE (Hero -> Sovereign Control Plane -> Footer) */}
       {currentView === 'home' && (
-        <main className="flex-1">
+        <main className="flex-1 w-full min-w-0">
           {/* 1. Hero Section (100% UNTOUCHED, Full Palantir Breathable Scale) */}
           <Hero onBriefingClick={openBriefingModal} />
 
           {/* 2. Sovereign AI Control Plane Section (Compact 3 Tiles) */}
-          <SovereignControlPlaneSection 
+          <SovereignControlPlaneSection
             onSelectSolution={navigateToSolution}
+          />
+        </main>
+      )}
+
+      {/* VIEW 1B: DEDICATED WHERE TO START PAGE */}
+      {currentView === 'where-to-start' && (
+        <main className="flex-1 w-full min-w-0 pt-20">
+          <WhereToStartSection
+            onSelectSolution={navigateToSolution}
+            onBriefingClick={openBriefingModal}
+            onBackHome={navigateToHome}
           />
         </main>
       )}
 
       {/* VIEW 2: DEDICATED SOLUTION EXPLAINABILITY PAGE (Full Page View, No Popups) */}
       {currentView === 'solution-detail' && (
-        <main className="flex-1 pt-20">
-          <SolutionExplainabilityPage 
+        <main className="flex-1 w-full min-w-0 pt-20">
+          <SolutionExplainabilityPage
             initialSolutionId={activeSolutionId}
             onBackHome={navigateToHome}
             onBriefingClick={openBriefingModal}
@@ -105,7 +127,7 @@ export default function App() {
       {/* VIEW 3: DEDICATED TECHNICAL DETAIL PAGE */}
       {currentView === 'details' && (
         <main className="flex-1 pt-20">
-          <PlatformDetailPage 
+          <PlatformDetailPage
             initialSectionId={detailTargetSection}
             onBackHome={navigateToHome}
             onBriefingClick={openBriefingModal}
@@ -114,7 +136,7 @@ export default function App() {
       )}
 
       {/* Executive Footer */}
-      <Footer 
+      <Footer
         onBriefingClick={openBriefingModal}
         onNavigateSection={navigateToSection}
       />

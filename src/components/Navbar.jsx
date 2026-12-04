@@ -14,7 +14,12 @@ import { Lock } from 'lucide-react';
  * - When scrolled past the video or on detail pages:
  *     - Transitions smoothly to clean white executive bar with slate-900 typography
  */
-export default function Navbar({ currentView = 'home', onNavigateHome, onBriefingClick }) {
+export default function Navbar({
+  currentView = 'home',
+  onNavigateHome,
+  onNavigateWhereToStart,
+  onBriefingClick
+}) {
   const [isScrolled, setIsScrolled] = useState(false);
 
   useEffect(() => {
@@ -74,11 +79,25 @@ export default function Navbar({ currentView = 'home', onNavigateHome, onBriefin
           </button>
         </div>
 
-        {/* Schedule CXO Briefing Action — Monochrome Black & Grey Executive Palette */}
-        <div className="pointer-events-auto">
+        {/* Navigation Actions — Monochrome Black & Grey Executive Palette */}
+        <div className="pointer-events-auto flex items-center gap-2 sm:gap-3">
+          <button
+            type="button"
+            onClick={onNavigateWhereToStart}
+            className={`px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all duration-300 cursor-pointer active:scale-95 whitespace-nowrap ${
+              currentView === 'where-to-start'
+                ? 'bg-slate-900 text-white border border-slate-900 shadow-sm'
+                : isSubmerged
+                ? 'bg-black/45 hover:bg-black/75 text-white border border-white/35 backdrop-blur-md shadow-[0_4px_16px_rgba(0,0,0,0.35)]'
+                : 'bg-white hover:bg-slate-100 text-slate-900 border border-slate-300 shadow-xs'
+            }`}
+          >
+            Where to Start
+          </button>
+
           <button
             onClick={onBriefingClick}
-            className={`px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all duration-300 flex items-center gap-2 cursor-pointer active:scale-95 group ${
+            className={`px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all duration-300 flex items-center gap-2 cursor-pointer active:scale-95 group whitespace-nowrap ${
               isSubmerged
                 ? 'bg-white hover:bg-slate-100 text-slate-950 shadow-[0_4px_20px_rgba(0,0,0,0.5)] border border-white/90'
                 : 'bg-slate-900 hover:bg-black text-white shadow-sm border border-slate-800'

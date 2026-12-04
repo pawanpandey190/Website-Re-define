@@ -92,3 +92,26 @@
   opacity: 0;
   animation: heroFadeInUp 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
+
+/* Flowing packet animation along SVG architecture edges */
+@keyframes nxpiFlowDash {
+  0% {
+    stroke-dashoffset: 48;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-nxpi-flow {
+  stroke-dasharray: 6 10;
+  animation: nxpiFlowDash 1.8s linear infinite;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
