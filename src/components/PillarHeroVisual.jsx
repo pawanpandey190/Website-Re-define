@@ -16,7 +16,7 @@ import {
  *
  * Placed in the right-hand hero viewport for each of the 3 core pillars:
  *   - guardrails:          Live Request-Path Inspection Console
- *   - govern-audit:        Governed Run + #HITL Decision Queue Viewport
+ *   - govern-audit:        Governed Run + HITL Decision Queue Viewport
  *   - deployment-strategy: Customer Boundary Topology Blueprint
  *
  * Monochrome high-contrast UI/schematic mockups modeled after enterprise control-plane interfaces.
@@ -112,7 +112,7 @@ export default function PillarHeroVisual({ pillarId }) {
             </span>
           </div>
           <span className="px-2.5 py-0.5 rounded bg-white text-slate-950 text-[10px] font-mono font-black tracking-wider uppercase">
-            #HITL Gate
+            HITL Gate
           </span>
         </div>
 

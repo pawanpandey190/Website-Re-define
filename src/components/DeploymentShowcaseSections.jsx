@@ -1,15 +1,17 @@
 import React from 'react';
 import {
   CheckCircle2,
+  Cloud,
+  Database,
   Globe,
+  HardDrive,
   Layers,
   Lock,
+  MapPin,
   Server,
-  Terminal,
-  Users
+  Terminal
 } from 'lucide-react';
 import SolutionShowcaseCarousel, {
-  OrganizationIsolationVisual,
   ProductivityComparisonVisual,
   RoleAccountabilityVisual,
   ScalabilityMetricsVisual,
@@ -20,26 +22,26 @@ import { PILLAR_BENEFITS } from '../data/pillarBenefitsData';
 const deployBenefits = PILLAR_BENEFITS['deployment-strategy'];
 
 const DEPLOY_ROLE_DETAILS = {
-  PLATFORM: 'Single container image with Azure Bicep IaC or Linux package, OpenTelemetry metrics, and rollback support.',
-  IDENTITY: 'Federates cleanly with SAML, OIDC, LDAP, and SCIM using keys hosted strictly inside your vault.',
-  RISK: 'Exports signed audit custody chains directly to SIEM without exposing customer payloads to Negentrophi.',
-  TEAMS: 'Launches inside a pre-cleared corporate enclave with unified quotas, approvals, and provider failover.'
+  PLATFORM: 'Run one container image on-prem (Single-VM), inside Azure Bicep cloud, or onboard MSMEs cleanly in NXπ Cloud.',
+  IDENTITY: 'SSO, audit export, and branding ship in every deployment edition—never gated as an enterprise upsell.',
+  RISK: 'Data stays pinned to deployment infrastructure while provider billing stays 100% under your organisation.',
+  TEAMS: 'Start MSME-sized in NXπ Cloud or deploy private infrastructure with clean multi-division scaling.'
 };
 
 const DEPLOYMENT_SLIDES = [
   {
-    id: 'deploy-boundary',
+    id: 'deploy-architecture',
     buttonLabel: 'Architecture',
     isFeature: true,
-    headline: 'Your infrastructure, your directory, and your keys.',
+    headline: 'Air-gap VMs, private & public cloud estates, and managed MSME hosting.',
     description:
-      'One container image operates entirely inside your enclave—connecting inbound users and coding tools to controlled model and SIEM egress.',
+      'One core platform image operates across air-gapped Linux VMs, your private or public cloud estate, or a dedicated workspace hosted in NXπ Managed Cloud.',
     renderTopRight: () => (
       <ShowcaseStatStrip
         stats={[
-          { metric: '1', label: 'Unified Container Image' },
-          { metric: '2', label: 'Production Installers' },
-          { metric: '0 SaaS', label: 'Shared Cloud Exposure' }
+          { metric: 'Air-Gap', label: 'Single-VM & Local AI' },
+          { metric: 'Private & Public', label: 'Azure Bicep + K8s Path' },
+          { metric: 'Managed Cloud', label: 'Hosted In NXπ Cloud' }
         ]}
       />
     ),
@@ -47,83 +49,61 @@ const DEPLOYMENT_SLIDES = [
       <div className="w-full grid grid-cols-1 lg:grid-cols-3 gap-4 items-stretch my-auto">
         <div className="rounded-lg border border-slate-200 bg-white p-5 space-y-3">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-mono font-bold uppercase text-slate-500">Zone 01 • Inbound</span>
-            <Users className="w-4 h-4 text-slate-900" />
+            <span className="text-[11px] font-mono font-bold uppercase text-slate-500">Air-Gap</span>
+            <Server className="w-4 h-4 text-slate-900" />
           </div>
-          <h3 className="text-base font-bold text-slate-900">Callers &amp; Directory</h3>
+          <h3 className="text-base font-bold text-slate-900">Your Data Center / VM Host</h3>
           <ul className="space-y-2 text-xs text-slate-600 leading-relaxed">
-            <li>• Interactive chat &amp; visual workflows</li>
-            <li>• Claude Code &amp; Cursor via org keys</li>
-            <li>• Bi-directional MCP &amp; A2A connections</li>
-            <li>• SAML, OIDC, LDAP &amp; SCIM identity sync</li>
+            <li>• Single-VM sourceless Docker host w/ Caddy TLS &amp; pgvector</li>
+            <li>• Local Ollama, in-process ONNX bge/e5 &amp; Whisper speech</li>
+            <li>• Optional no-net sandbox &amp; pinned container image tags</li>
+            <li>• Health-gated updates w/ rollback &amp; pgBackRest PITR</li>
           </ul>
         </div>
 
         <div className="rounded-lg bg-slate-950 text-white border border-slate-800 p-5 space-y-3">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-mono font-bold uppercase text-slate-400">Zone 02 • Your Enclave</span>
-            <Server className="w-4 h-4 text-white" />
+            <span className="text-[11px] font-mono font-bold uppercase text-slate-400">Private &amp; Public Cloud</span>
+            <Globe className="w-4 h-4 text-white" />
           </div>
-          <h3 className="text-base font-bold text-white">NXπ Core Stack</h3>
+          <h3 className="text-base font-bold text-white">Enterprise Cloud Estate</h3>
           <ul className="space-y-2 text-xs text-slate-300 leading-relaxed">
-            <li>• Policy PDP, AI Gateway, Agents &amp; Audit Chain</li>
-            <li>• Local Ollama, embeddings &amp; optional no-net runner</li>
-            <li>• PostgreSQL 17 with forced RLS + vector store</li>
-            <li>• Redis queues, rate limits &amp; object storage</li>
+            <li>• Declarative Azure Bicep (Container Apps, PG 17, Redis, Blob)</li>
+            <li>• Key Vault secrets &amp; Azure Front Door with WAF protection</li>
+            <li>• Zone-redundant production profile (Central India baseline)</li>
+            <li>• Kubernetes/Helm, Terraform, AWS &amp; GCP paths on roadmap</li>
           </ul>
         </div>
 
         <div className="rounded-lg border border-slate-200 bg-white p-5 space-y-3">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-mono font-bold uppercase text-slate-500">Zone 03 • Egress</span>
-            <Globe className="w-4 h-4 text-slate-900" />
+            <span className="text-[11px] font-mono font-bold uppercase text-slate-500">Managed Cloud</span>
+            <Cloud className="w-4 h-4 text-slate-900" />
           </div>
-          <h3 className="text-base font-bold text-slate-900">Models &amp; SIEM Stream</h3>
+          <h3 className="text-base font-bold text-slate-900">Deployed In NXπ Cloud</h3>
           <ul className="space-y-2 text-xs text-slate-600 leading-relaxed">
-            <li>• 11 cloud/local model adapters w/ your API keys</li>
-            <li>• 14 enterprise connectors inside your VPC</li>
-            <li>• Signed append-only custody log to Splunk, Sentinel, or Datadog</li>
+            <li>• Managed cloud workspace built for small MSMEs without DevOps</li>
+            <li>• Per-tenant isolation inside NXπ Cloud database frames</li>
+            <li>• Rapid onboarding without maintaining Linux VMs or Bicep</li>
+            <li>• Clean migration path to your cloud or air-gap VM anytime</li>
           </ul>
         </div>
       </div>
     )
   },
   {
-    id: 'deploy-organization',
-    buttonLabel: 'Organization',
-    isFeature: false,
-    headline: 'Zero vendor access and strict regional enclave isolation.',
-    description:
-      'Eliminate multi-tenant SaaS risk and cloud lock-in by running under your own subscription, region pinning policy, and provider keys.',
-    renderTopRight: () => (
-      <ShowcaseStatStrip
-        stats={[
-          { metric: '0%', label: 'Vendor Data Access' },
-          { metric: '100%', label: 'Customer Enclave' },
-          { metric: 'Pinned', label: 'Data Residency' }
-        ]}
-      />
-    ),
-    renderBottom: () => (
-      <OrganizationIsolationVisual
-        organization={deployBenefits.organization}
-        footerNote="Sovereign Customer Boundary"
-      />
-    )
-  },
-  {
     id: 'deploy-topologies',
-    buttonLabel: 'Topologies',
+    buttonLabel: 'Hosting Modes',
     isFeature: true,
-    headline: 'Azure Bicep estate as code or single-VM Linux package today.',
+    headline: 'Choose air-gap, private & public cloud, or managed NXπ Cloud hosting.',
     description:
-      'Deploy declaratively with Azure zone redundancy and WAF, or operate an air-gap-ready single-VM Docker bundle with local rollback.',
+      'Run in an air-gapped enclave, deploy into your private or public cloud infrastructure, or launch fast inside NXπ Managed Cloud for small MSMEs.',
     renderTopRight: () => (
       <ShowcaseStatStrip
         stats={[
-          { metric: 'Bicep', label: 'Azure Estate IaC' },
-          { metric: 'Single-VM', label: 'Linux Docker Package' },
-          { metric: 'K8s', label: 'Helm Roadmap Next' }
+          { metric: 'Air-Gap', label: 'Zero External Egress' },
+          { metric: 'Private & Public', label: 'Your Cloud Account' },
+          { metric: 'Managed Cloud', label: 'Turnkey For MSMEs' }
         ]}
       />
     ),
@@ -132,95 +112,315 @@ const DEPLOYMENT_SLIDES = [
         <div className="rounded-lg border border-slate-200 bg-white p-5 flex flex-col justify-between space-y-3">
           <div>
             <div className="flex items-center justify-between mb-3">
-              <Server className="w-5 h-5 text-slate-900" />
+              <Lock className="w-5 h-5 text-slate-900" />
               <span className="text-[10px] font-mono font-bold uppercase px-2.5 py-1 rounded-lg bg-slate-900 text-white">
-                Available
+                Air-Gap
               </span>
             </div>
-            <h3 className="text-base font-bold text-slate-900 mb-1.5">Azure Estate As Code</h3>
+            <h3 className="text-base font-bold text-slate-900 mb-1.5">Single-VM Linux Package</h3>
             <p className="text-xs text-slate-600 leading-relaxed">
-              Container Apps, PostgreSQL 17, Redis, Blob storage, Key Vault, and Front Door WAF declared in Bicep with zone redundancy.
+              Documented for isolated Linux VMs and portable across any Docker host with Caddy TLS, Redis, pgBackRest PITR &amp; rollback safety.
             </p>
           </div>
           <p className="text-[11px] font-mono text-slate-500 pt-3 border-t border-slate-100">
-            Pinned to your designated Azure region
+            Zero external APIs required with local Ollama + ONNX/Whisper
           </p>
         </div>
 
         <div className="rounded-lg border border-slate-200 bg-white p-5 flex flex-col justify-between space-y-3">
           <div>
             <div className="flex items-center justify-between mb-3">
-              <Lock className="w-5 h-5 text-slate-900" />
+              <Server className="w-5 h-5 text-slate-900" />
               <span className="text-[10px] font-mono font-bold uppercase px-2.5 py-1 rounded-lg bg-slate-900 text-white">
-                Available
+                Private &amp; Public Cloud
               </span>
             </div>
-            <h3 className="text-base font-bold text-slate-900 mb-1.5">Single-VM Package</h3>
+            <h3 className="text-base font-bold text-slate-900 mb-1.5">Azure Estate As Code (Bicep)</h3>
             <p className="text-xs text-slate-600 leading-relaxed">
-              Runs on any Linux Docker host with bundled TLS, DB, cache, pinned images, health-gated updates, rollback, and point-in-time recovery.
+              Container Apps, PG 17, Key Vault &amp; Front Door WAF in your private or public cloud VPC/VNet; K8s Helm, AWS &amp; GCP paths on roadmap.
             </p>
           </div>
           <p className="text-[11px] font-mono text-slate-500 pt-3 border-t border-slate-100">
-            Pairs directly with local Ollama for air-gapped zones
+            Note: Data-tier creds today are key-based; upload WAF in progress
           </p>
         </div>
 
-        <div className="rounded-lg border border-dashed border-slate-300 bg-white p-5 flex flex-col justify-between space-y-3">
+        <div className="rounded-lg bg-slate-950 text-white border border-slate-800 p-5 flex flex-col justify-between space-y-3">
           <div>
             <div className="flex items-center justify-between mb-3">
-              <Layers className="w-5 h-5 text-slate-500" />
-              <span className="text-[10px] font-mono font-bold uppercase px-2.5 py-1 rounded-lg bg-slate-200 text-slate-700">
-                Planned
+              <Cloud className="w-5 h-5 text-white" />
+              <span className="text-[10px] font-mono font-bold uppercase px-2.5 py-1 rounded-lg bg-slate-800 text-slate-200">
+                Managed Cloud
               </span>
             </div>
-            <h3 className="text-base font-bold text-slate-700 mb-1.5">Kubernetes, AWS &amp; GCP</h3>
-            <p className="text-xs text-slate-600 leading-relaxed">
-              Helm chart splitting web, worker, and scheduler pods plus multi-cloud installers and formal residency attestation.
+            <h3 className="text-base font-bold text-white mb-1.5">Managed NXπ Cloud Workspace</h3>
+            <p className="text-xs text-slate-300 leading-relaxed">
+              Designed for small MSMEs without DevOps teams—providing a turnkey cloud enclave with enterprise security &amp; cost visibility out of the box.
             </p>
           </div>
-          <p className="text-[11px] font-mono text-slate-500 pt-3 border-t border-slate-100">
-            On roadmap after Azure &amp; Linux installers
+          <p className="text-[11px] font-mono text-slate-400 pt-3 border-t border-slate-800">
+            Export and migrate seamlessly to your own infra anytime
           </p>
         </div>
       </div>
     )
   },
   {
-    id: 'deploy-role',
-    buttonLabel: 'Role Value',
-    isFeature: false,
-    headline: 'Built for platform engineers, IAM architects, risk, and delivery teams.',
+    id: 'deploy-azure-bicep',
+    buttonLabel: 'Azure Bicep Spec',
+    isFeature: true,
+    headline: 'Declarative Azure estate-as-code with zone-redundant production profile.',
     description:
-      'Each operational team works inside its own tooling—IaC deployment, IdP directory sync, SIEM export, and pre-approved AI workspaces.',
+      'Every infrastructure resource—compute, relational DB, vector storage, cache, secrets vault, and WAF ingress—provisions cleanly from version-controlled Bicep templates.',
     renderTopRight: () => (
       <ShowcaseStatStrip
         stats={[
-          { metric: '4', label: 'Infrastructure Roles' },
-          { metric: 'OTel', label: 'Telemetry & Rollback' },
-          { metric: 'Instant', label: 'Team Onboarding' }
+          { metric: 'PG 17', label: 'Database + pgvector' },
+          { metric: 'Zone-HA', label: 'Production Profile' },
+          { metric: 'Central IN', label: 'Reference Estate' }
         ]}
       />
     ),
     renderBottom: () => (
-      <RoleAccountabilityVisual
-        cards={deployBenefits.role.cards}
-        roleDetails={DEPLOY_ROLE_DETAILS}
+      <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch my-auto">
+        <div className="lg:col-span-7 rounded-lg bg-slate-950 text-slate-200 border border-slate-800 p-5 flex flex-col justify-between font-mono text-xs">
+          <div className="flex items-center justify-between pb-3 mb-3 border-b border-slate-800 text-slate-400">
+            <div className="flex items-center gap-2">
+              <Terminal className="w-4 h-4 text-white" />
+              <span className="text-white font-semibold">infra/main.bicep • Production Estate</span>
+            </div>
+            <span>Azure Resource Stack</span>
+          </div>
+          <pre className="leading-relaxed overflow-x-auto whitespace-pre-wrap text-[11px] sm:text-xs text-slate-300">
+{`az deployment sub create \\
+  --location centralindia \\
+  --template-file infra/main.bicep \\
+  --parameters orgName="enterprise-corp" \\
+               environment="production" \\
+               enableZoneRedundancy=true`}
+          </pre>
+          <div className="mt-4 pt-3 border-t border-slate-800 text-[11px] text-slate-400">
+            Provisions Container Apps, PG 17, Redis, Blob, Key Vault &amp; Front Door WAF
+          </div>
+        </div>
+
+        <div className="lg:col-span-5 rounded-lg border border-slate-200 bg-white p-5 flex flex-col justify-between space-y-2.5">
+          <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-slate-500">
+            Explicit Infra Limits &amp; Roadmap
+          </div>
+          {[
+            'Front Door ingress check does not yet cover the blob upload path.',
+            'Data-tier credentials use rotating keys rather than Managed Identity.',
+            'Base container images are tag-pinned (signed SBOM/digest on roadmap).',
+            'First roadmap target: Kubernetes + Helm chart splitting web/worker/scheduler.'
+          ].map((note) => (
+            <div key={note} className="text-xs text-slate-700 leading-snug border-b border-slate-100 pb-1.5 last:border-b-0">
+              • {note}
+            </div>
+          ))}
+        </div>
+      </div>
+    )
+  },
+  {
+    id: 'deploy-onprem-airgap',
+    buttonLabel: 'On-Prem & Air-Gap',
+    isFeature: true,
+    headline: 'Sourceless Linux VM operations with health-gated updates and recovery.',
+    description:
+      'Package everything needed for branch enclaves or bare-metal servers—with automated Caddy TLS, point-in-time Postgres recovery, and local Ollama + Whisper feasibility.',
+    renderTopRight: () => (
+      <ShowcaseStatStrip
+        stats={[
+          { metric: 'Caddy TLS', label: 'Bundled Ingress' },
+          { metric: 'pgBackRest', label: 'Point-In-Time Recovery' },
+          { metric: 'Local AI', label: 'Ollama · ONNX · Whisper' }
+        ]}
+      />
+    ),
+    renderBottom: () => (
+      <div className="w-full grid grid-cols-1 md:grid-cols-3 gap-4 my-auto">
+        {[
+          {
+            tag: 'UPDATE SAFETY',
+            title: 'Pinned Tags & Rollback',
+            desc: 'Pinned container digests/tags run behind pre-traffic health checks with one-command rollback if any migration fails.',
+            Icon: HardDrive
+          },
+          {
+            tag: 'DATABASE BACKUP',
+            title: 'pgBackRest PITR & Storage',
+            desc: 'Automated point-in-time recovery protects relational ledgers and pgvector corpora inside local volume targets.',
+            Icon: Database
+          },
+          {
+            tag: 'LOCAL INFERENCE',
+            title: 'Zero External API Option',
+            desc: 'Local Ollama weights, in-process ONNX embeddings, and local Whisper speech work completely off-grid (air-gap guide in roadmap).',
+            Icon: Server,
+            dark: true
+          }
+        ].map(({ tag, title, desc, Icon, dark }) => (
+          <div
+            key={tag}
+            className={`rounded-lg p-5 border flex flex-col justify-between space-y-3 ${
+              dark ? 'bg-slate-950 text-white border-slate-800' : 'bg-white border-slate-200 text-slate-900'
+            }`}
+          >
+            <div>
+              <div className="flex items-center justify-between mb-3">
+                <span
+                  className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded-lg ${
+                    dark ? 'bg-slate-800 text-slate-200' : 'bg-slate-100 text-slate-800'
+                  }`}
+                >
+                  {tag}
+                </span>
+                <Icon className={`w-4 h-4 ${dark ? 'text-white' : 'text-slate-600'}`} />
+              </div>
+              <div className={`text-base font-bold mb-1.5 ${dark ? 'text-white' : 'text-slate-900'}`}>{title}</div>
+              <p className={`text-xs leading-relaxed ${dark ? 'text-slate-300' : 'text-slate-600'}`}>{desc}</p>
+            </div>
+            <div className={`pt-2.5 border-t text-[10px] font-mono ${dark ? 'border-slate-800 text-slate-400' : 'border-slate-100 text-slate-500'}`}>
+              Operated 100% by your infra team
+            </div>
+          </div>
+        ))}
+      </div>
+    )
+  },
+  {
+    id: 'deploy-residency',
+    buttonLabel: 'Data Residency',
+    isFeature: true,
+    headline: 'Residency stays where you deploy the estate and endpoints.',
+    description:
+      'Self-hosted infrastructure ensures data remains in your chosen geography—never crossing borders unless you explicitly wire an out-of-region external model.',
+    renderTopRight: () => (
+      <ShowcaseStatStrip
+        stats={[
+          { metric: 'Your Region', label: 'Compute & Storage' },
+          { metric: 'Local Option', label: '0-Byte External Egress' },
+          { metric: 'Roadmap', label: 'UI Attestation Pinning' }
+        ]}
+      />
+    ),
+    renderBottom: () => (
+      <div className="w-full grid grid-cols-1 md:grid-cols-2 gap-4 my-auto">
+        <div className="rounded-lg border border-slate-200 bg-white p-5 space-y-3">
+          <div className="flex items-center justify-between">
+            <span className="text-xs font-mono font-bold uppercase tracking-wider text-slate-600">
+              How Residency Works Today
+            </span>
+            <MapPin className="w-4 h-4 text-slate-900" />
+          </div>
+          <p className="text-xs text-slate-600 leading-relaxed">
+            Residency is a deployment infrastructure decision rather than a software lock: deploying your Azure estate in Central India (or any cloud/on-prem site) pins Postgres, Redis, and Blob stores physically there.
+          </p>
+          <div className="rounded-lg bg-slate-50 border border-slate-200 px-3.5 py-2.5 text-[11px] font-mono text-slate-700">
+            Local Ollama + ONNX + Whisper keeps model payloads at 0 bytes cross-border.
+          </div>
+        </div>
+
+        <div className="rounded-lg bg-slate-950 text-white border border-slate-800 p-5 space-y-3">
+          <div className="flex items-center justify-between">
+            <span className="text-xs font-mono font-bold uppercase tracking-wider text-slate-400">
+              Product Control On Roadmap
+            </span>
+            <Globe className="w-4 h-4 text-white" />
+          </div>
+          <p className="text-xs text-slate-300 leading-relaxed">
+            Scheduled next: per-deployment allow-listed external provider regions and storage locations enforced in runtime config and formally attested inside the admin console.
+          </p>
+          <div className="rounded-lg bg-slate-900 border border-slate-800 px-3.5 py-2.5 text-[11px] font-mono text-slate-300">
+            Until shipped, residency is stated honestly as a deployment boundary choice.
+          </div>
+        </div>
+      </div>
+    )
+  },
+  {
+    id: 'deploy-licensing-model',
+    buttonLabel: 'Control Licensing',
+    isFeature: true,
+    headline: 'Annual software licensing structured for control across 4 editions.',
+    description:
+      'Structured around platform licence, governed seats, and optional agent capacity via offline invoicing—no in-product payment gateway and SSO/branding included in every edition.',
+    renderTopRight: () => (
+      <ShowcaseStatStrip
+        stats={[
+          { metric: 'Annual', label: 'Offline Invoicing' },
+          { metric: '4 Editions', label: 'Dev · Biz · Ent · Gov' },
+          { metric: 'Included', label: 'SSO, Audit & Branding' }
+        ]}
+      />
+    ),
+    renderBottom: () => (
+      <div className="w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 my-auto">
+        {[
+          { tag: 'DEVELOPER (PROPOSED)', title: 'Evaluation Seat Pack', desc: 'Small evaluation seat count carrying full governance features.' },
+          { tag: 'BUSINESS & MSME', title: 'Single Deploy / NXπ Cloud', desc: 'Production support tuned for single-enclave teams & small MSMEs.' },
+          { tag: 'ENTERPRISE', title: 'Multi-Env & Source Escrow', desc: 'Multiple environments, compliance modes, plus proposed source escrow.' },
+          { tag: 'SOVEREIGN', title: 'Air-Gap & 24×7 Support', desc: 'Dedicated security review & planned air-gap installation guide.', dark: true }
+        ].map((ed) => (
+          <div
+            key={ed.tag}
+            className={`rounded-lg p-5 border flex flex-col justify-between space-y-2 ${
+              ed.dark ? 'bg-slate-950 text-white border-slate-800' : 'bg-white border-slate-200 text-slate-900'
+            }`}
+          >
+            <div>
+              <div className={`text-[10px] font-mono font-bold uppercase mb-2 ${ed.dark ? 'text-slate-400' : 'text-slate-500'}`}>
+                {ed.tag}
+              </div>
+              <div className={`text-sm font-bold mb-1.5 ${ed.dark ? 'text-white' : 'text-slate-900'}`}>{ed.title}</div>
+              <p className={`text-xs leading-snug ${ed.dark ? 'text-slate-300' : 'text-slate-600'}`}>{ed.desc}</p>
+            </div>
+            <div className={`pt-2.5 border-t text-[10px] font-mono ${ed.dark ? 'border-slate-800 text-slate-400' : 'border-slate-100 text-slate-500'}`}>
+              Terms set post-consultation
+            </div>
+          </div>
+        ))}
+      </div>
+    )
+  },
+  {
+    id: 'deploy-productivity',
+    buttonLabel: 'Productivity',
+    isFeature: true,
+    headline: 'Go from initial discovery to production infrastructure cleanly.',
+    description:
+      'Small MSMEs launch rapidly inside NXπ Cloud without DevOps setup, while enterprises deploy one container across Azure Bicep or Single-VM Linux cleanly.',
+    renderTopRight: () => (
+      <ShowcaseStatStrip
+        stats={[
+          { metric: '4 Steps', label: 'Discovery To Scale' },
+          { metric: '1 Image', label: 'Unified Container' },
+          { metric: 'MSME + Ent', label: 'Portable Tiers' }
+        ]}
+      />
+    ),
+    renderBottom: () => (
+      <ProductivityComparisonVisual
+        productivity={deployBenefits.productivity}
+        beforeDetail="Custom infrastructure glue, secrets tooling, and multi-team provisioning stall rollouts."
+        afterDetail="Launch fast in NXπ Cloud for MSMEs or self-host on-prem / Azure Bicep cleanly."
       />
     )
   },
   {
-    id: 'deploy-journey',
-    buttonLabel: 'Rollout Steps',
+    id: 'deploy-rollout-steps',
+    buttonLabel: '4-Step Rollout',
     isFeature: true,
-    headline: 'Four structured steps from ninety-minute briefing to scale.',
+    headline: 'Four steps: one process deployed properly before org-wide scale.',
     description:
-      'Every engagement follows explicit written exit criteria and concludes with a replayable production run signed by your named approver.',
+      'Begin with discovery on a single blocked process, verify inside your Azure estate, Linux VM, or MSME workspace, then onboard teams by configuration—never a second install.',
     renderTopRight: () => (
       <ShowcaseStatStrip
         stats={[
-          { metric: '90 min', label: 'Architecture Review' },
-          { metric: '4 Steps', label: 'Turnkey Rollout' },
-          { metric: 'Signed', label: 'Production Proof' }
+          { metric: '1 Process', label: 'Focused Evaluation' },
+          { metric: '1 Install', label: 'Multi-Org Expansion' },
+          { metric: 'No Dates', label: 'Honest Dependencies' }
         ]}
       />
     ),
@@ -228,24 +428,24 @@ const DEPLOYMENT_SLIDES = [
       <div className="w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 my-auto">
         {[
           {
-            step: 'STEP 01',
-            title: 'Architecture Briefing',
-            desc: 'Ninety-minute review of policy model, runs, approvals, and control register gaps with your architects.'
+            step: '01 • DISCOVERY',
+            title: 'Map One Blocked Process',
+            desc: 'Document the systems touched, sensitive data boundaries, approvers, and exact auditor questions before deploying.'
           },
           {
-            step: 'STEP 02',
-            title: 'Technical Evaluation',
-            desc: 'One real enterprise process wired to your IdP on your infrastructure under written exit criteria.'
+            step: '02 • EVALUATE',
+            title: 'Run On Target Infrastructure',
+            desc: 'Install on Azure Bicep, Single-VM Linux, or MSME Cloud wired to your IdP and keys with explicit acceptance gates.'
           },
           {
-            step: 'STEP 03',
-            title: 'First Governed Process',
-            desc: 'Live policies, models, and approvers completing a real run you can replay end-to-end.'
+            step: '03 • PRODUCTION',
+            title: 'Go Live & Review Controls',
+            desc: 'Enable nightly sweeps, approval floors, and walk InfoSec openly through the control register status page.'
           },
           {
-            step: 'STEP 04',
-            title: 'Scale Across Teams',
-            desc: 'Additional business units onboard inside the same installation under unified PDP and budgets.',
+            step: '04 • EXPAND',
+            title: 'Onboard Teams By Config',
+            desc: 'Add additional departments and organisations cleanly inside the existing deployment without separate clusters.',
             dark: true
           }
         ].map((item) => (
@@ -263,179 +463,39 @@ const DEPLOYMENT_SLIDES = [
               >
                 {item.step}
               </span>
-              <h3 className={`text-base font-bold mb-2 ${item.dark ? 'text-white' : 'text-slate-900'}`}>
+              <h3 className={`text-sm font-bold mb-2 ${item.dark ? 'text-white' : 'text-slate-900'}`}>
                 {item.title}
               </h3>
               <p className={`text-xs leading-relaxed ${item.dark ? 'text-slate-300' : 'text-slate-600'}`}>
                 {item.desc}
               </p>
             </div>
-            <div className={`pt-3 border-t text-[10px] font-mono ${item.dark ? 'border-slate-800 text-slate-400' : 'border-slate-100 text-slate-500'}`}>
-              Verifiable exit milestone
-            </div>
           </div>
         ))}
       </div>
     )
   },
   {
-    id: 'deploy-productivity',
-    buttonLabel: 'Productivity',
-    isFeature: false,
-    headline: 'Go from initial briefing to sovereign production without rewrites.',
-    description:
-      'Declarative installers and pre-integrated directory connectors replace quarters of bespoke platform assembly with a predictable four-step launch.',
-    renderTopRight: () => (
-      <ShowcaseStatStrip
-        stats={[
-          { metric: '4 Steps', label: 'Briefing To Scale' },
-          { metric: '1', label: 'Unified Container' },
-          { metric: '2', label: 'Certified Installers' }
-        ]}
-      />
-    ),
-    renderBottom: () => (
-      <ProductivityComparisonVisual
-        productivity={deployBenefits.productivity}
-        beforeDetail="Custom Kubernetes glue, secrets plumbing, and multi-team security reviews delay pilots."
-        afterDetail="Deploy inside your Azure subscription or Linux VM with native IdP federation ready."
-      />
-    )
-  },
-  {
-    id: 'deploy-positioning',
-    buttonLabel: 'Positioning',
+    id: 'deploy-stakeholders',
+    buttonLabel: 'Stakeholder View',
     isFeature: true,
-    headline: 'An independent control plane, answerable only to your estate.',
+    headline: 'Infrastructure clarity for Platform, Identity, Risk, and MSME teams.',
     description:
-      'Negentrophi sells no models, no cloud hosting, and no inference tokens—governing any vendor cleanly inside your boundary.',
+      'Every edition keeps directory federation, honest control disclosures, and portable hosting open—spanning MSME Cloud up through air-gap Linux VMs.',
     renderTopRight: () => (
       <ShowcaseStatStrip
         stats={[
-          { metric: 'Neutral', label: 'Provider Agnostic' },
-          { metric: 'In-Path', label: 'Active Enforcement' },
-          { metric: 'Open', label: 'MCP & A2A Protocols' }
+          { metric: '4', label: 'Stakeholder Views' },
+          { metric: 'On-Prem · Cloud', label: '+ Small MSME Option' },
+          { metric: 'Zero Lock', label: 'Portable Substrate' }
         ]}
       />
     ),
     renderBottom: () => (
-      <div className="w-full grid grid-cols-1 md:grid-cols-2 gap-4 my-auto">
-        {[
-          {
-            title: 'vs. Cloud-Provider Platforms',
-            tradeoff: 'Governance stops at that single cloud and favors native models.',
-            nxpi: 'Runs on your infra and governs every provider through one gateway.'
-          },
-          {
-            title: 'vs. Model-Vendor Assistants',
-            tradeoff: 'Hosted externally around one proprietary model family.',
-            nxpi: 'Their models execute inside your policy, spend limits, and ledger.'
-          },
-          {
-            title: 'vs. Open-Source Builders',
-            tradeoff: 'Approvals, tenant RLS, and audit integrity left for your team to code.',
-            nxpi: 'Production control plane ready when risk committees inspect controls.'
-          },
-          {
-            title: 'vs. Hosted Governance Overlays',
-            tradeoff: 'Monitor passively out-of-band on someone else’s cloud infrastructure.',
-            nxpi: 'Enforces hard gates inline inside the request path on your servers.'
-          }
-        ].map((row) => (
-          <div key={row.title} className="rounded-lg border border-slate-200 bg-white p-5 flex flex-col justify-between space-y-2.5">
-            <div className="text-sm font-bold text-slate-900">{row.title}</div>
-            <div className="text-xs text-slate-500">
-              <strong className="text-slate-600">Typical limit:</strong> {row.tradeoff}
-            </div>
-            <div className="rounded-lg bg-slate-50 border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-900">
-              With NXπ: {row.nxpi}
-            </div>
-          </div>
-        ))}
-      </div>
-    )
-  },
-  {
-    id: 'deploy-scalability',
-    buttonLabel: 'Scalability',
-    isFeature: false,
-    headline: 'Expand from one department VM to multi-org zone-HA clusters.',
-    description:
-      'PostgreSQL row-level isolation scales seamlessly from a single enclave installation to multiple business divisions under unified policies.',
-    renderTopRight: () => (
-      <ShowcaseStatStrip
-        stats={[
-          { metric: 'RLS', label: 'Multi-Org Isolation' },
-          { metric: 'Zone-HA', label: 'Azure Production' },
-          { metric: 'Air-Gap', label: 'Ollama Local Ready' }
-        ]}
+      <RoleAccountabilityVisual
+        cards={deployBenefits.role.cards}
+        roleDetails={DEPLOY_ROLE_DETAILS}
       />
-    ),
-    renderBottom: () => (
-      <ScalabilityMetricsVisual
-        scalability={deployBenefits.scalability}
-        note="Clean promotion path from air-gapped Linux VM to redundant Azure Bicep production"
-      />
-    )
-  },
-  {
-    id: 'deploy-blueprint',
-    buttonLabel: 'Blueprint',
-    isFeature: true,
-    headline: 'Declarative estate-as-code with explicit default boundaries.',
-    description:
-      'Provision Container Apps, PostgreSQL 17, Redis, Key Vault, and WAF deterministically while reviewing every opt-in security toggle upfront.',
-    renderTopRight: () => (
-      <ShowcaseStatStrip
-        stats={[
-          { metric: '5 Rules', label: 'Sovereign Core' },
-          { metric: 'Bicep', label: 'Declarative Spec' },
-          { metric: 'Explicit', label: 'Opt-In Defaults' }
-        ]}
-      />
-    ),
-    renderBottom: () => (
-      <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch my-auto">
-        <div className="lg:col-span-7 rounded-lg bg-slate-950 text-slate-200 border border-slate-800 p-5 flex flex-col justify-between font-mono text-xs">
-          <div className="flex items-center justify-between pb-3 mb-3 border-b border-slate-800 text-slate-400">
-            <div className="flex items-center gap-2">
-              <Terminal className="w-4 h-4 text-white" />
-              <span className="text-white font-semibold">azure/main.bicep • Production Profile</span>
-            </div>
-            <span>Central India • Zone-HA</span>
-          </div>
-          <pre className="leading-relaxed overflow-x-auto whitespace-pre-wrap text-[11px] sm:text-xs text-slate-300">
-{`az deployment group create \\
-  --resource-group nxpi-prod-enclave \\
-  --template-file ./infra/azure/main.bicep \\
-  --parameters region=centralindia \\
-               forcedRls=true \\
-               auditChainHmac=enabled \\
-               sharedSaas=false`}
-          </pre>
-          <div className="mt-4 pt-3 border-t border-slate-800 text-[11px] text-slate-400">
-            Zero shared vendor control plane; all provider keys stay inside customer Key Vault
-          </div>
-        </div>
-
-        <div className="lg:col-span-5 rounded-lg border border-slate-200 bg-white p-5 flex flex-col justify-between space-y-2.5">
-          <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-slate-500">
-            Five Sovereign Principles
-          </div>
-          {[
-            'One control plane for models, agents, workflows & IDEs.',
-            'In-path PDP, #HITL approval queue, and HMAC chain.',
-            'Named human approver—never self-approved execution.',
-            'Deterministic trace replay with human decisions intact.',
-            'Security toggles (PII/DLP/lockout) documented transparently.'
-          ].map((rule) => (
-            <div key={rule} className="flex items-start gap-2.5 text-xs text-slate-700 leading-snug">
-              <CheckCircle2 className="w-3.5 h-3.5 text-slate-900 shrink-0 mt-0.5" />
-              <span>{rule}</span>
-            </div>
-          ))}
-        </div>
-      </div>
     )
   }
 ];

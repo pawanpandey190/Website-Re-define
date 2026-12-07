@@ -396,7 +396,7 @@ export default function HeroGlobeCanvas({ onBriefingClick }) {
           ctx.fill();
 
           // Hub label for CXO clarity
-          ctx.font = '10px "JetBrains Mono", monospace';
+          ctx.font = '600 10px "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
           ctx.fillStyle = isSelected ? '#ffffff' : (isOrdered ? 'rgba(209, 250, 229, 0.8)' : 'rgba(254, 202, 202, 0.8)');
           ctx.fillText(hub.name, p.x + 8, p.y + 3);
 
@@ -414,7 +414,7 @@ export default function HeroGlobeCanvas({ onBriefingClick }) {
             ctx.fillStyle = isOrdered ? '#10b981' : '#ef4444';
             ctx.fillRect(p.x + 70, p.y - 28, 4, 16);
             ctx.fillStyle = '#ffffff';
-            ctx.font = '9px "JetBrains Mono", monospace';
+            ctx.font = '600 9px "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
             ctx.fillText(isOrdered ? hub.status : 'CHAOTIC EGRESS', p.x + 78, p.y - 17);
           }
         }

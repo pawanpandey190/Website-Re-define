@@ -32,12 +32,12 @@ export const PILLAR_BENEFITS = {
     },
     productivity: {
       title: 'Productivity-Wise',
-      tag: 'Ship Without Plumbing',
-      beforeLabel: 'Custom wrappers per app',
-      afterLabel: '1 Org Key → Instant Ship',
+      tag: 'Enforce Once at Gateway',
+      beforeLabel: 'Custom regex & checks per app',
+      afterLabel: '1 Boundary → All Runtime Checks',
       metrics: [
-        { value: '8', label: 'Auto-Failover Policies' },
-        { value: 'Day 1', label: 'Claude & Cursor Ready' },
+        { value: '11', label: 'PII Entity Detectors' },
+        { value: '5 + 5', label: 'Injection & Jailbreak Scans' },
         { value: '0', label: 'App Code Rewrites' }
       ]
     },
@@ -62,7 +62,7 @@ export const PILLAR_BENEFITS = {
       centerMetric: '46',
       centerLabel: 'Forced RLS DB Tables',
       flowFrom: ['Black-Box Agents', 'Self-Approved Edits', 'Cross-Dept Leaks'],
-      flowTo: ['Signed Execution', 'Dual-Actor #HITL', 'Nightly HMAC Proof']
+      flowTo: ['Signed Execution', 'Dual-Actor HITL', 'Nightly HMAC Proof']
     },
     role: {
       title: 'Role-Wise',

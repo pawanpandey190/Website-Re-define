@@ -1,21 +1,27 @@
 import React from 'react';
 import {
+  Activity,
   Bot,
+  Code2,
+  Cpu,
   Database,
+  FileCheck2,
   GitBranch,
+  Hash,
   KeyRound,
   Layers,
   Lock,
   Network,
+  ShieldAlert,
+  ShieldCheck,
   UserCheck,
+  Users,
   Workflow
 } from 'lucide-react';
 import GovernanceArchitectureDiagram from './GovernanceArchitectureDiagram';
 import SolutionShowcaseCarousel, {
-  OrganizationIsolationVisual,
   ProductivityComparisonVisual,
   RoleAccountabilityVisual,
-  ScalabilityMetricsVisual,
   ShowcaseStatStrip
 } from './SolutionShowcaseCarousel';
 import { PILLAR_BENEFITS } from '../data/pillarBenefitsData';
@@ -32,17 +38,17 @@ const GOVERN_ROLE_DETAILS = {
 const GOVERNANCE_SLIDES = [
   {
     id: 'control-plane',
-    buttonLabel: 'Control Plane',
+    buttonLabel: 'Auditable Plane',
     isFeature: true,
-    headline: 'One deterministic control plane before any model executes.',
+    headline: 'Auditable and explainable control across every prompt, agent, and tool.',
     description:
-      'Every inbound prompt, delegation, and external tool call traverses 562 policy routes, inline PII inspection, and an HMAC-chained audit log.',
+      'Every inbound prompt, workflow step, and tool call clears 562 policy routes, HITL human approval, HMAC-SHA256 chaining, and full bit-for-bit run replay.',
     renderTopRight: () => (
       <ShowcaseStatStrip
         stats={[
           { metric: '562', label: 'Gated API Routes' },
-          { metric: '8', label: 'Core Controls' },
-          { metric: '100%', label: 'HMAC Chained Traces' }
+          { metric: 'HMAC', label: 'Tamper-Evident Chain' },
+          { metric: 'Replay', label: 'Bit-For-Bit Proof' }
         ]}
       />
     ),
@@ -53,112 +59,570 @@ const GOVERNANCE_SLIDES = [
     )
   },
   {
-    id: 'zero-leak-org',
-    buttonLabel: 'Organization',
-    isFeature: false,
-    headline: 'Pass enterprise procurement and security audits out of the box.',
+    id: 'govern-coding-gateway',
+    buttonLabel: 'Coding Gateway',
+    isFeature: true,
+    headline: 'Govern Claude Code, Cursor, and developer tools under one gateway.',
     description:
-      'Structural tenant isolation blocks shadow AI, self-approved actions, and cross-department data leakage across the entire organization.',
+      'Serve the Anthropic Messages and OpenAI Chat Completions APIs directly from NXπ—binding every IDE request to expiring org keys, team model policies, quotas, and audit logs.',
     renderTopRight: () => (
       <ShowcaseStatStrip
         stats={[
-          { metric: '0', label: 'Cross-Tenant Bleed' },
-          { metric: 'Dual', label: 'Actor #HITL Sign-Off' },
-          { metric: 'Nightly', label: 'Cryptographic Proof' }
+          { metric: 'Claude Code', label: '/api/llm/v1/messages' },
+          { metric: 'Cursor', label: '/v1/chat/completions' },
+          { metric: 'llm:invoke', label: 'Holder-Bound Org Keys' }
         ]}
       />
     ),
     renderBottom: () => (
-      <OrganizationIsolationVisual
-        organization={governBenefits.organization}
-        footerNote="Verified Enterprise Posture"
+      <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch my-auto">
+        <div className="lg:col-span-7 rounded-lg bg-slate-950 text-slate-200 border border-slate-800 p-5 flex flex-col justify-between font-mono text-xs">
+          <div className="flex items-center justify-between pb-3 mb-3 border-b border-slate-800 text-slate-400">
+            <div className="flex items-center gap-2">
+              <Code2 className="w-4 h-4 text-white" />
+              <span className="text-white font-semibold">.env • Managed Developer Tool Gateway</span>
+            </div>
+            <span>Anthropic &amp; OpenAI Compatible</span>
+          </div>
+          <pre className="leading-relaxed overflow-x-auto whitespace-pre-wrap text-[11px] sm:text-xs text-slate-300">
+{`# Claude Code (Anthropic Messages API + count_tokens)
+ANTHROPIC_BASE_URL=https://<your-nxpi-host>/api/llm/v1
+ANTHROPIC_API_KEY=<organisation_api_key_llm_invoke>
+
+# Cursor & OpenAI-Compatible Coding Tools
+OPENAI_BASE_URL=https://<your-nxpi-host>/api/llm/v1
+OPENAI_API_KEY=<organisation_api_key_llm_invoke>`}
+          </pre>
+          <div className="mt-4 pt-3 border-t border-slate-800 text-[11px] text-slate-400">
+            Eliminates developer seats billed &amp; governed externally on personal vendor keys
+          </div>
+        </div>
+
+        <div className="lg:col-span-5 rounded-lg border border-slate-200 bg-white p-5 flex flex-col justify-between space-y-2.5">
+          <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-slate-500">
+            Developer Governance Inherited
+          </div>
+          {[
+            'Scoped, hashed org API keys with required expiry & overlap rotation.',
+            'Key scopes re-checked against holder permissions on every call.',
+            'API-key subjects can never auto-approve risky actions.',
+            'Per-team model allow-lists, per-key budgets & cost attribution.',
+            'Claude Code plugins & Cursor skills import under evaluation gates.'
+          ].map((item) => (
+            <div key={item} className="text-xs text-slate-700 leading-snug border-b border-slate-100 pb-1.5 last:border-b-0">
+              • {item}
+            </div>
+          ))}
+        </div>
+      </div>
+    )
+  },
+  {
+    id: 'human-oversight-hitl',
+    buttonLabel: 'HITL Oversight',
+    isFeature: true,
+    headline: 'One unified decision queue with strict separation of duties.',
+    description:
+      'Tool approvals, workflow steps, agent publishes, and knowledge reviews park in one queue—where a requester can never self-approve their own routed task.',
+    renderTopRight: () => (
+      <ShowcaseStatStrip
+        stats={[
+          { metric: '1 Queue', label: 'Unified HITL Receipt' },
+          { metric: '0 Self', label: 'Approvals Permitted' },
+          { metric: 'SLA Auto', label: 'Escalation Ladders' }
+        ]}
+      />
+    ),
+    renderBottom: () => (
+      <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch my-auto">
+        <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          {[
+            {
+              tag: 'SEPARATION OF DUTIES',
+              title: 'Requester Can Never Approve',
+              desc: 'Self-approval of routed tasks is refused and recorded; org-wide grant-path separation toggles clean compliance.',
+              Icon: ShieldCheck
+            },
+            {
+              tag: 'EDIT BEFORE APPROVE',
+              title: 'Amend, Reassign, Request Changes',
+              desc: 'Approvers edit agent tool arguments live before execution, send runs back for changes, reassign, or nudge owners.',
+              Icon: Users
+            },
+            {
+              tag: 'SLA ESCALATION',
+              title: 'Time-Bound Approval Ladders',
+              desc: 'Unanswered decisions escalate automatically to senior approver tiers so critical operations never stall silently.',
+              Icon: Activity
+            },
+            {
+              tag: 'BREAK-GLASS REVIEW',
+              title: 'Emergency Access With Owner Audit',
+              desc: 'Emergency bypasses are time-boxed, mirrored to the security event stream, and trigger automatic owner reviews.',
+              Icon: ShieldAlert
+            }
+          ].map(({ tag, title, desc, Icon }) => (
+            <div key={tag} className="rounded-lg border border-slate-200 bg-white p-4 flex flex-col justify-between space-y-2">
+              <div>
+                <div className="flex items-center justify-between mb-2">
+                  <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-lg bg-slate-100 text-slate-800">
+                    {tag}
+                  </span>
+                  <Icon className="w-4 h-4 text-slate-700" />
+                </div>
+                <div className="text-sm font-bold text-slate-900 mb-1">{title}</div>
+                <p className="text-xs text-slate-600 leading-snug">{desc}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div className="lg:col-span-5 rounded-lg bg-slate-950 text-white border border-slate-800 p-5 flex flex-col justify-between space-y-3">
+          <div>
+            <div className="flex items-center justify-between mb-3">
+              <span className="text-[11px] font-mono font-bold uppercase tracking-widest text-slate-400">
+                Single Decision Queue
+              </span>
+              <FileCheck2 className="w-4 h-4 text-white" />
+            </div>
+            <div className="text-base font-bold text-white mb-2">Every Parked Decision Uses One Receipt</div>
+            <p className="text-xs text-slate-300 leading-relaxed mb-4">
+              High-consequence runs pause cleanly with full memory state intact until an authorised reviewer commits a signed verdict.
+            </p>
+          </div>
+          <div className="space-y-2 text-xs font-mono">
+            {[
+              '1. High-Risk Tool Calls Parked Inline',
+              '2. Workflow Approval & Review Nodes',
+              '3. Agent, Skill & Prompt Publish Gates',
+              '4. Shared Knowledge Filing Reviews'
+            ].map((item) => (
+              <div key={item} className="rounded-lg bg-slate-900 border border-slate-800 px-3 py-2 text-slate-200">
+                {item}
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    )
+  },
+  {
+    id: 'rbac-sso-mfa',
+    buttonLabel: 'RBAC · SSO · MFA',
+    isFeature: true,
+    headline: 'Fine-grained RBAC, enterprise SSO, and MFA step-up controls.',
+    description:
+      'One policy decision point authorizes 562 routes (zero handler checks, down from 108)—enforcing narrowing-only RBAC, SAML/OIDC/LDAP/SCIM, TOTP MFA, JIT elevation, and Depth-3 agents.',
+    renderTopRight: () => (
+      <ShowcaseStatStrip
+        stats={[
+          { metric: '0 Checks', label: 'Inline Handler Leaks' },
+          { metric: 'SSO + SCIM', label: 'SAML · OIDC · LDAP' },
+          { metric: 'MFA + JIT', label: 'Step-Up & Access Review' }
+        ]}
+      />
+    ),
+    renderBottom: () => (
+      <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch my-auto">
+        <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          {[
+            {
+              tag: 'RBAC POLICY',
+              title: 'Narrowing-Only Permissions',
+              desc: 'Single PDP evaluates roles, narrowing org policies, and separation of duties before the request body is ever read.',
+              Icon: ShieldCheck
+            },
+            {
+              tag: 'SSO & SCIM',
+              title: 'SAML 2.0, OIDC & LDAP',
+              desc: 'Signed SAML assertions + OIDC presets for Okta, Entra, Auth0, Keycloak, OneLogin, Ping & Google with nested groups.',
+              Icon: UserCheck
+            },
+            {
+              tag: 'MFA & STEP-UP',
+              title: 'TOTP & Conditional Rules',
+              desc: 'TOTP and email OTP plus role, IP range, and trusted-device conditional access with step-up for sensitive ops.',
+              Icon: Lock
+            },
+            {
+              tag: 'ACCESS GOVERNANCE',
+              title: 'JIT Elevation & Review Campaigns',
+              desc: 'Time-boxed privilege activation, DB-enforced reviewer separation, one-click revocation, and CSV compliance export.',
+              Icon: KeyRound
+            }
+          ].map(({ tag, title, desc, Icon }) => (
+            <div key={tag} className="rounded-lg border border-slate-200 bg-white p-4 flex flex-col justify-between space-y-2">
+              <div>
+                <div className="flex items-center justify-between mb-2">
+                  <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-lg bg-slate-100 text-slate-800">
+                    {tag}
+                  </span>
+                  <Icon className="w-4 h-4 text-slate-700" />
+                </div>
+                <div className="text-sm font-bold text-slate-900 mb-1">{title}</div>
+                <p className="text-xs text-slate-600 leading-snug">{desc}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div className="lg:col-span-5 rounded-lg bg-slate-950 text-white border border-slate-800 p-5 flex flex-col justify-between space-y-3">
+          <div>
+            <div className="flex items-center justify-between mb-3">
+              <span className="text-[11px] font-mono font-bold uppercase tracking-widest text-slate-400">
+                Agent Identity Ceiling
+              </span>
+              <Bot className="w-4 h-4 text-white" />
+            </div>
+            <div className="text-base font-bold text-white mb-2">Signed Principal Down To Depth 3</div>
+            <p className="text-xs text-slate-300 leading-relaxed mb-4">
+              Auditors read effective permissions without a truth table. Subagents inherit a subsetted user token capped strictly at Depth 3.
+            </p>
+          </div>
+          <div className="space-y-2 text-xs font-mono">
+            {[
+              'Depth 1 Supervisor → Full User Scopes',
+              'Depth 2 Worker → Scoped Subset Only',
+              'Depth 3 Tool Node → 4 Budget Ceilings'
+            ].map((row) => (
+              <div key={row} className="rounded-lg bg-slate-900 border border-slate-800 px-3 py-2 text-slate-200">
+                {row}
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    )
+  },
+  {
+    id: 'audit-outbox-custody',
+    buttonLabel: 'Audit & Outbox',
+    isFeature: true,
+    headline: 'Tamper-evident audit chain committed in the exact business transaction.',
+    description:
+      'Audit records queue via a transactional outbox inside the same database transaction, lock against updates via triggers, isolate security alerts separately, and verify nightly.',
+    renderTopRight: () => (
+      <ShowcaseStatStrip
+        stats={[
+          { metric: 'HMAC', label: 'SHA-256 Chain Link' },
+          { metric: 'DB Trigger', label: 'Refuses Edit/Delete' },
+          { metric: 'Nightly', label: 'Chain Verification' }
+        ]}
+      />
+    ),
+    renderBottom: () => (
+      <div className="w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 my-auto">
+        {[
+          {
+            tag: 'SAME TRANSACTION',
+            title: 'Transactional Outbox',
+            desc: 'Audit events enqueue atomically with every business and governance change—proving zero dropped records under load.',
+            Icon: Database
+          },
+          {
+            tag: 'APPEND-ONLY TRIGGER',
+            title: 'Immutable DB Custody',
+            desc: 'Database triggers block UPDATE and DELETE operations on audit records and reject unsigned or mis-chained inserts.',
+            Icon: Lock
+          },
+          {
+            tag: 'DUAL LOG STREAM',
+            title: 'Separate Security Event Log',
+            desc: 'Prompt attacks, DLP hits, access denials, break-glass ops, and chain breaks record apart from business logs.',
+            Icon: ShieldAlert
+          },
+          {
+            tag: 'NIGHTLY VERIFY',
+            title: 'HMAC Proof & SIEM Export',
+            desc: 'Scheduled verification checks mathematical chain continuity nightly; streams structured JSON & AWS CloudWatch logs.',
+            Icon: Hash,
+            dark: true
+          }
+        ].map(({ tag, title, desc, Icon, dark }) => (
+          <div
+            key={tag}
+            className={`rounded-lg p-5 border flex flex-col justify-between space-y-3 ${
+              dark ? 'bg-slate-950 text-white border-slate-800' : 'bg-white border-slate-200 text-slate-900'
+            }`}
+          >
+            <div>
+              <div className="flex items-center justify-between mb-3">
+                <span
+                  className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded-lg ${
+                    dark ? 'bg-slate-800 text-slate-200' : 'bg-slate-100 text-slate-800'
+                  }`}
+                >
+                  {tag}
+                </span>
+                <Icon className={`w-4 h-4 ${dark ? 'text-white' : 'text-slate-600'}`} />
+              </div>
+              <div className={`text-sm font-bold mb-1.5 ${dark ? 'text-white' : 'text-slate-900'}`}>{title}</div>
+              <p className={`text-xs leading-relaxed ${dark ? 'text-slate-300' : 'text-slate-600'}`}>{desc}</p>
+            </div>
+            <div className={`pt-2.5 border-t text-[10px] font-mono ${dark ? 'border-slate-800 text-slate-400' : 'border-slate-100 text-slate-500'}`}>
+              Verifiable Chain Of Custody
+            </div>
+          </div>
+        ))}
+      </div>
+    )
+  },
+  {
+    id: 'models-hardware-tokens',
+    buttonLabel: 'Models & Usage',
+    isFeature: true,
+    headline: 'Model choice flexibility, token economics, and live hardware telemetry.',
+    description:
+      'Switch freely across 11 chat and 11 embedding adapters (63 models + local Ollama/ONNX) with 0% inference markup—tracking live hardware, budgets, and OTel usage dashboards.',
+    renderTopRight: () => (
+      <ShowcaseStatStrip
+        stats={[
+          { metric: '63', label: 'Catalogued Models' },
+          { metric: '0%', label: 'Inference Token Markup' },
+          { metric: 'OTel', label: 'Hardware & Cost Stream' }
+        ]}
+      />
+    ),
+    renderBottom: () => (
+      <div className="w-full grid grid-cols-1 lg:grid-cols-3 gap-4 items-stretch my-auto">
+        <div className="rounded-lg border border-slate-200 bg-white p-5 flex flex-col justify-between space-y-3">
+          <div>
+            <div className="flex items-center justify-between mb-3">
+              <span className="text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-lg bg-slate-900 text-white">
+                MODEL FLEXIBILITY
+              </span>
+              <GitBranch className="w-4 h-4 text-slate-700" />
+            </div>
+            <h3 className="text-base font-bold text-slate-900 mb-2">11 Adapters · 63 Models + Local</h3>
+            <p className="text-xs text-slate-600 leading-relaxed mb-3">
+              Route across Anthropic, OpenAI, Azure, AWS Bedrock, Google Vertex, Groq, Ollama, OpenRouter &amp; xAI—plus 11 embeddings (in-process ONNX bge/e5) and 8 failover policies.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-1.5 pt-2 border-t border-slate-100">
+            {['Cloud Models', 'Ollama Local', '8 Failover Rules', 'Policy Breakage Preview'].map((t) => (
+              <span key={t} className="text-[10px] font-mono px-2 py-0.5 rounded-lg bg-slate-50 border border-slate-200 text-slate-700">
+                {t}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        <div className="rounded-lg border border-slate-200 bg-white p-5 flex flex-col justify-between space-y-3">
+          <div>
+            <div className="flex items-center justify-between mb-3">
+              <span className="text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-lg bg-slate-100 text-slate-800">
+                TOKEN ECONOMICS
+              </span>
+              <Layers className="w-4 h-4 text-slate-700" />
+            </div>
+            <h3 className="text-base font-bold text-slate-900 mb-2">Direct Provider Spend &amp; Quotas</h3>
+            <p className="text-xs text-slate-600 leading-relaxed mb-3">
+              Every request is catalog-priced transparently—driving cheaper routine-model routing, local ONNX embeddings (0 token cost), per-user quotas &amp; org budget reservations.
+            </p>
+          </div>
+          <div className="space-y-1.5 pt-2 border-t border-slate-100 text-[11px] font-mono">
+            <div className="flex justify-between text-slate-700">
+              <span>Step / Token / Cost Caps</span>
+              <span className="font-bold text-slate-900">Hard Stop</span>
+            </div>
+            <div className="flex justify-between text-slate-500">
+              <span>Negentrophi Inference Margin</span>
+              <span className="font-bold text-slate-900">0.0%</span>
+            </div>
+          </div>
+        </div>
+
+        <div className="rounded-lg bg-slate-950 text-white border border-slate-800 p-5 flex flex-col justify-between space-y-3">
+          <div>
+            <div className="flex items-center justify-between mb-3">
+              <span className="text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-lg bg-slate-800 text-slate-200">
+                USAGE DASHBOARD
+              </span>
+              <Activity className="w-4 h-4 text-white" />
+            </div>
+            <h3 className="text-base font-bold text-white mb-2">Hardware, Compute &amp; Cost Telemetry</h3>
+            <p className="text-xs text-slate-300 leading-relaxed mb-3">
+              OpenTelemetry GenAI attribution tracks model latency, local Ollama GPU/ONNX host utilization, Redis queue health, and department token burn live.
+            </p>
+          </div>
+          <div className="space-y-2 pt-2 border-t border-slate-800 text-[11px] font-mono">
+            {[
+              { label: 'Local Ollama + ONNX Compute', pct: 64 },
+              { label: 'Org Monthly Token Budget Used', pct: 48 }
+            ].map((bar) => (
+              <div key={bar.label} className="space-y-1">
+                <div className="flex justify-between text-slate-300">
+                  <span>{bar.label}</span>
+                  <span>{bar.pct}%</span>
+                </div>
+                <div className="w-full h-1.5 rounded-lg bg-slate-800 overflow-hidden">
+                  <div className="h-full bg-white rounded-lg" style={{ width: `${bar.pct}%` }} />
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    )
+  },
+  {
+    id: 'mcp-connectors-vault',
+    buttonLabel: 'MCP & Apps',
+    isFeature: true,
+    headline: 'Manage MCP servers, connected applications, and A2A agent mesh.',
+    description:
+      'Operate MCP clients & OAuth 2.1/PKCE servers, A2A v0.3.0 tasks, 14 enterprise connectors (+ SAP/Teams preview), 88 webhooks, and imported skills under policy.',
+    renderTopRight: () => (
+      <ShowcaseStatStrip
+        stats={[
+          { metric: 'OAuth 2.1', label: 'MCP Server + PKCE' },
+          { metric: '14 Apps', label: 'Enterprise Connectors' },
+          { metric: '88 Events', label: 'Signed Webhooks' }
+        ]}
+      />
+    ),
+    renderBottom: () => (
+      <div className="w-full grid grid-cols-1 lg:grid-cols-[275px_1fr] gap-5 items-stretch my-auto">
+        <div className="rounded-lg bg-slate-950 text-white border border-slate-800 p-5 flex flex-col justify-between">
+          <div>
+            <div className="flex items-center justify-between mb-3">
+              <Network className="w-5 h-5 text-white" />
+              <KeyRound className="w-4 h-4 text-slate-400" />
+            </div>
+            <div className="text-[11px] font-mono uppercase tracking-widest text-slate-400 mb-1">
+              MCP &amp; Protocol Mesh
+            </div>
+            <div className="text-lg font-bold mb-2">Bidirectional Governance</div>
+            <p className="text-xs text-slate-300 leading-relaxed">
+              MCP client health monitoring &amp; URL guard, OAuth 2.1 dynamic client registration, A2A inbound/outbound runs, plus Anthropic/OpenAI/Cursor/CrewAI skill imports.
+            </p>
+          </div>
+          <div className="mt-4 pt-3 border-t border-slate-800 space-y-1.5 text-[11px] font-mono text-slate-300">
+            <div>✓ MCP Client (stdio &amp; remote)</div>
+            <div>✓ MCP OAuth 2.1 Server (RFC 8414)</div>
+            <div>✓ Outbound Calls Park HITL</div>
+          </div>
+        </div>
+
+        <div className="rounded-lg bg-white border border-slate-200 p-5 flex flex-col justify-between">
+          <div className="text-[11px] font-mono font-bold uppercase tracking-widest text-slate-500 mb-3">
+            Connected Business Applications Managed Through NXπ
+          </div>
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 my-auto">
+            {[
+              { name: 'MCP Tools & Skills', scope: 'Health & URL Guard' },
+              { name: 'Jira & Confluence', scope: 'Issue & Knowledge Sync' },
+              { name: 'Salesforce & ServiceNow', scope: 'Scoped CRM & ITSM' },
+              { name: 'Google Drive & SharePoint', scope: 'ACL-Filtered Docs' },
+              { name: 'Slack & MS Teams', scope: 'Channel Ops (Teams Preview)' },
+              { name: 'GitHub & Notion', scope: 'Code & Docs Scopes' },
+              { name: 'S3, Azure Blob & SQL', scope: 'Data Store Connectors' },
+              { name: 'SAP & Custom APIs', scope: 'SAP Preview · Webhooks' }
+            ].map((item) => (
+              <div key={item.name} className="rounded-lg border border-slate-200 bg-slate-50 p-3">
+                <div className="text-xs font-bold text-slate-900 mb-0.5">{item.name}</div>
+                <div className="text-[11px] font-mono text-slate-500">{item.scope}</div>
+              </div>
+            ))}
+          </div>
+          <div className="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between text-[11px] font-mono text-slate-500">
+            <span>Credentials stay vaulted; every connector call crosses the single PDP</span>
+            <span className="text-slate-900 font-bold">14 Built-In</span>
+          </div>
+        </div>
+      </div>
+    )
+  },
+  {
+    id: 'continuous-readiness',
+    buttonLabel: 'Productivity',
+    isFeature: true,
+    headline: 'Continuous audit readiness without slowing down teams.',
+    description:
+      'Inline workflow evaluations and automated evidence generation replace manual spreadsheet reviews across every governed run.',
+    renderTopRight: () => (
+      <ShowcaseStatStrip
+        stats={[
+          { metric: '52', label: 'Workflow Node Kinds' },
+          { metric: '14', label: 'Ready Connectors' },
+          { metric: '7', label: 'Auto Eval Graders' }
+        ]}
+      />
+    ),
+    renderBottom: () => (
+      <ProductivityComparisonVisual
+        productivity={governBenefits.productivity}
+        beforeDetail="Teams wait days for manual security tickets & post-hoc log reviews."
+        afterDetail="Verified evidence generated inline on every workflow node & connector call."
       />
     )
   },
   {
-    id: 'bounded-agents',
-    buttonLabel: 'Agents',
+    id: 'replay-isolation-discipline',
+    buttonLabel: 'Replay & RLS',
     isFeature: true,
-    headline: 'Role-bound autonomous agents with hard execution ceilings.',
+    headline: 'Reconstructable runs, 7 eval graders, 46 RLS tables & shrinking exceptions.',
     description:
-      'Agents inherit signed user identity, bounded depth-3 delegation, and four deterministic budgets for tokens, cost, latency, and recursion.',
+      'Every run checkpoints step-by-step for live or recorded replay months later, runs workflow sagas behind 7 graders, enforces 46 PostgreSQL RLS tables, and verifies 42 boundary rules.',
     renderTopRight: () => (
       <ShowcaseStatStrip
         stats={[
-          { metric: 'Depth 3', label: 'Max Subagent Chain' },
-          { metric: '4', label: 'Runtime Budgets' },
-          { metric: 'Signed', label: 'Inherited Principal' }
+          { metric: '46 Tables', label: 'Forced DB Row Security' },
+          { metric: '42 Rules', label: 'Shrinking Allow-Lists' },
+          { metric: '164 ADRs', label: '1.4:1 Test Ratio' }
         ]}
       />
     ),
     renderBottom: () => (
-      <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch my-auto">
-        <div className="lg:col-span-7 rounded-lg bg-white border border-slate-200 p-6 flex flex-col justify-between">
-          <div className="flex items-center justify-between gap-2 mb-4">
-            <div className="flex items-center gap-2 text-[11px] font-mono font-bold uppercase tracking-widest text-slate-600">
-              <UserCheck className="w-4 h-4 text-slate-900" />
-              <span>Bounded Multi-Agent Delegation Tree</span>
-            </div>
-            <span className="text-[10px] font-mono font-bold px-2.5 py-1 rounded-lg bg-slate-900 text-white">
-              DEPTH 4 DENIED
-            </span>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 my-auto">
-            {[
-              { depth: 'DEPTH 1', title: 'Supervisor Agent', perm: 'Signed JWT + Role Scope', status: 'ACTIVE' },
-              { depth: 'DEPTH 2', title: 'Domain Worker', perm: 'Subset Permissions Only', status: 'SCOPED' },
-              { depth: 'DEPTH 3', title: 'Leaf Tool Executor', perm: 'Max Recursion Ceiling', status: 'BOUNDED' }
-            ].map((node) => (
-              <div
-                key={node.depth}
-                className="rounded-lg border border-slate-200 bg-slate-50 p-4 flex flex-col justify-between"
-              >
-                <div className="flex items-center justify-between mb-3">
-                  <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-lg bg-slate-900 text-white">
-                    {node.depth}
-                  </span>
-                  <Bot className="w-4 h-4 text-slate-700" />
-                </div>
-                <div className="text-sm font-bold text-slate-900 mb-1">{node.title}</div>
-                <div className="text-xs text-slate-600 mb-3">{node.perm}</div>
-                <div className="pt-2 border-t border-slate-200 text-[10px] font-mono font-bold text-slate-700">
-                  {node.status}
-                </div>
+      <div className="w-full space-y-4 my-auto">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+          {[
+            {
+              tag: 'REPLAY & SAGAS',
+              title: 'Atomic Checkpoints & Replay',
+              desc: 'Chat turns, workflows (52 nodes w/ saga compensation) & coding calls resume under one ID and replay recorded or live.',
+              Icon: Workflow
+            },
+            {
+              tag: 'RELEASE EVAL GATES',
+              title: '7 Automated Graders + Drift',
+              desc: 'Agents, skills & model changes cannot ship until suites pass; online production runs sample for drift and IDOR gates.',
+              Icon: Cpu
+            },
+            {
+              tag: 'DB RLS + SINGLE ACL',
+              title: 'Tenant Frames & Shrinking Pool',
+              desc: '46 forced RLS tables + single-function BM25/pgvector retrieval ACL; cross-tenant exception lists can only shrink.',
+              Icon: Database
+            }
+          ].map(({ tag, title, desc, Icon }) => (
+            <div key={tag} className="rounded-lg border border-slate-200 bg-white p-4 space-y-2">
+              <div className="flex items-center justify-between">
+                <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-lg bg-slate-900 text-white">
+                  {tag}
+                </span>
+                <Icon className="w-4 h-4 text-slate-600" />
               </div>
-            ))}
-          </div>
-
-          <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] font-mono text-slate-500">
-            <span>Child agents never escalate above parent privileges</span>
-            <span className="text-slate-900 font-bold">Depth &gt; 3 → Aborted</span>
-          </div>
+              <div className="text-sm font-bold text-slate-900">{title}</div>
+              <p className="text-xs text-slate-600 leading-snug">{desc}</p>
+            </div>
+          ))}
         </div>
 
-        <div className="lg:col-span-5 rounded-lg bg-slate-950 text-white border border-slate-800 p-6 flex flex-col justify-between">
-          <div className="text-[11px] font-mono font-bold uppercase tracking-widest text-slate-400 mb-4">
-            4 Enforced Execution Budgets
+        <div className="rounded-lg bg-white border border-slate-200 px-4 py-3.5 flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2 text-[11px] font-mono font-bold uppercase tracking-wider text-slate-700">
+            <Layers className="w-4 h-4" />
+            <span>6 Isolated Memory Scopes + Engineering Invariants:</span>
           </div>
-          <div className="space-y-3.5 my-auto">
-            {[
-              { label: 'Token Ceiling', value: '128K / run', pct: 72 },
-              { label: 'Hard Cost Cap', value: '$2.50 max', pct: 58 },
-              { label: 'Latency Timeout SLA', value: '18,000 ms', pct: 64 },
-              { label: 'Subagent Depth Limit', value: 'Depth 3 / 3', pct: 100 }
-            ].map((b) => (
-              <div key={b.label} className="space-y-1.5">
-                <div className="flex items-center justify-between text-xs font-mono">
-                  <span className="text-slate-200 font-semibold">{b.label}</span>
-                  <span className="text-slate-400">{b.value}</span>
-                </div>
-                <div className="w-full h-2 rounded-lg bg-slate-800 overflow-hidden">
-                  <div className="h-full bg-white rounded-lg" style={{ width: `${b.pct}%` }} />
-                </div>
-              </div>
+          <div className="flex flex-wrap gap-2">
+            {['Working', 'Thread', 'User', 'Team', 'Org', 'Agent', '90 Specs', '40,000+ Tests'].map((s) => (
+              <span
+                key={s}
+                className="text-[11px] font-mono px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200 text-slate-800 font-semibold"
+              >
+                {s}
+              </span>
             ))}
-          </div>
-          <div className="mt-4 pt-3 border-t border-slate-800 text-[11px] font-mono text-slate-400">
-            Circuit-breaker halts execution before budget breach
           </div>
         </div>
       </div>
@@ -166,8 +630,8 @@ const GOVERNANCE_SLIDES = [
   },
   {
     id: 'role-accountability',
-    buttonLabel: 'Role Value',
-    isFeature: false,
+    buttonLabel: 'Stakeholder View',
+    isFeature: true,
     headline: 'Verifiable governance for leadership, security, and operations.',
     description:
       'CEOs sign off with confidence, CTOs skip custom plumbing, Ops acts in one queue, and Auditors replay signed execution traces.',
@@ -185,258 +649,6 @@ const GOVERNANCE_SLIDES = [
         cards={governBenefits.role.cards}
         roleDetails={GOVERN_ROLE_DETAILS}
       />
-    )
-  },
-  {
-    id: 'visual-workflows',
-    buttonLabel: 'Workflows',
-    isFeature: true,
-    headline: 'Visual workflow orchestration verified inline by seven graders.',
-    description:
-      'Fifty-two typed execution blocks pair automated policy evaluation with human approval checkpoints before downstream execution.',
-    renderTopRight: () => (
-      <ShowcaseStatStrip
-        stats={[
-          { metric: '52', label: 'Typed Node Blocks' },
-          { metric: '7', label: 'Auto Eval Graders' },
-          { metric: '88', label: 'Webhook Triggers' }
-        ]}
-      />
-    ),
-    renderBottom: () => (
-      <div className="w-full space-y-5 my-auto">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-          {[
-            { tag: '88 TRIGGERS', title: 'Webhook / Schedule Ingest', desc: 'Payload signature verified before DAG initialization.' },
-            { tag: '52 NODES', title: 'Typed Execution Blocks', desc: 'Deterministic branching across tools, models, and memory.' },
-            { tag: '7 GRADERS', title: 'Inline Policy & PII Evals', desc: 'Real-time safety, schema, groundedness, and compliance checks.' },
-            { tag: '#HITL GATE', title: 'Human Approval & Ledger', desc: 'Dual-actor sign-off freezes execution until approved.' }
-          ].map((stage, idx) => (
-            <div
-              key={stage.tag}
-              className={`rounded-lg p-5 border flex flex-col justify-between ${
-                idx === 3 ? 'bg-slate-950 text-white border-slate-800' : 'bg-white border-slate-200'
-              }`}
-            >
-              <div>
-                <div className="flex items-center justify-between mb-3">
-                  <span
-                    className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded-lg ${
-                      idx === 3 ? 'bg-white text-slate-950' : 'bg-slate-100 text-slate-800'
-                    }`}
-                  >
-                    {stage.tag}
-                  </span>
-                  <GitBranch className="w-4 h-4 text-slate-400" />
-                </div>
-                <div className={`text-sm font-bold mb-1.5 ${idx === 3 ? 'text-white' : 'text-slate-900'}`}>
-                  {stage.title}
-                </div>
-                <p className={`text-xs leading-relaxed ${idx === 3 ? 'text-slate-300' : 'text-slate-600'}`}>
-                  {stage.desc}
-                </p>
-              </div>
-              <div
-                className={`mt-4 pt-3 border-t text-[10px] font-mono font-bold uppercase ${
-                  idx === 3 ? 'border-slate-800 text-slate-400' : 'border-slate-100 text-slate-500'
-                }`}
-              >
-                {idx === 3 ? 'Signed Commit Ready' : 'Passes Trace Hash →'}
-              </div>
-            </div>
-          ))}
-        </div>
-
-        <div className="rounded-lg bg-white border border-slate-200 px-5 py-3.5 flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2 text-[11px] font-mono font-bold uppercase tracking-wider text-slate-700">
-            <Workflow className="w-4 h-4" />
-            <span>Active Inline Graders:</span>
-          </div>
-          <div className="flex flex-wrap gap-2">
-            {['PII Redaction', 'Schema Valid', 'Policy Compliance', 'Grounded Cite', 'Cost Guard', 'Latency Bound', 'Drift Check'].map((g) => (
-              <span
-                key={g}
-                className="text-[11px] font-mono px-3 py-1 rounded-lg bg-slate-50 border border-slate-200 text-slate-800 font-medium"
-              >
-                ✓ {g}
-              </span>
-            ))}
-          </div>
-        </div>
-      </div>
-    )
-  },
-  {
-    id: 'continuous-readiness',
-    buttonLabel: 'Productivity',
-    isFeature: false,
-    headline: 'Continuous audit readiness without slowing down teams.',
-    description:
-      'Inline compliance scoring turns weeks of manual security review tickets into instant verifiable proof on every production run.',
-    renderTopRight: () => (
-      <ShowcaseStatStrip
-        stats={[
-          { metric: '52', label: 'Node Automations' },
-          { metric: '14', label: 'Ready Connectors' },
-          { metric: '7', label: 'Inline Graders' }
-        ]}
-      />
-    ),
-    renderBottom: () => (
-      <ProductivityComparisonVisual
-        productivity={governBenefits.productivity}
-        beforeDetail="Teams wait days for manual security tickets & post-hoc log reviews."
-        afterDetail="Verified evidence generated inline on every workflow node & connector call."
-      />
-    )
-  },
-  {
-    id: 'encrypted-connectors',
-    buttonLabel: 'Connectors',
-    isFeature: true,
-    headline: 'Fourteen enterprise connectors inside a zero-leak vault.',
-    description:
-      'MCP servers, A2A agents, databases, ERP, and workspace suites run solely on short-lived scoped tokens without exposing secrets.',
-    renderTopRight: () => (
-      <ShowcaseStatStrip
-        stats={[
-          { metric: '14', label: 'Enterprise Connectors' },
-          { metric: '88', label: 'Signed Webhooks' },
-          { metric: 'MCP/A2A', label: 'Open Standards' }
-        ]}
-      />
-    ),
-    renderBottom: () => (
-      <div className="w-full grid grid-cols-1 lg:grid-cols-[270px_1fr] gap-5 items-stretch my-auto">
-        <div className="rounded-lg bg-slate-950 text-white border border-slate-800 p-6 flex flex-col justify-between">
-          <div>
-            <div className="flex items-center justify-between mb-4">
-              <Network className="w-6 h-6 text-white" />
-              <KeyRound className="w-4 h-4 text-slate-400" />
-            </div>
-            <div className="text-xs font-mono uppercase tracking-widest text-slate-400 mb-1">
-              NXπ Credential Vault
-            </div>
-            <div className="text-xl font-bold mb-3">Short-Lived Scoped Proxy</div>
-            <p className="text-xs text-slate-300 leading-relaxed">
-              API secrets stay inside encrypted storage. Agents receive ephemeral permissions bound directly to user identity.
-            </p>
-          </div>
-          <div className="mt-5 pt-4 border-t border-slate-800 space-y-2 text-[11px] font-mono text-slate-300">
-            <div>✓ OIDC &amp; SCIM Token Sync</div>
-            <div>✓ Open MCP &amp; A2A Spec</div>
-            <div>✓ Per-Route Payload Signing</div>
-          </div>
-        </div>
-
-        <div className="rounded-lg bg-white border border-slate-200 p-6 flex flex-col justify-between">
-          <div className="text-[11px] font-mono font-bold uppercase tracking-widest text-slate-500 mb-3">
-            14 Governed Connectors &amp; Open Protocols
-          </div>
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 my-auto">
-            {[
-              { name: 'MCP Tools', scope: 'Scoped Server RPC' },
-              { name: 'A2A Protocol', scope: 'Remote Agent Handshake' },
-              { name: 'PostgreSQL', scope: 'Forced RLS Queries' },
-              { name: 'Snowflake', scope: 'Warehouse Read Guard' },
-              { name: 'SAP & ERP', scope: 'Financial Action Gate' },
-              { name: 'Salesforce', scope: 'CRM Record Controls' },
-              { name: 'Google Workspace', scope: 'Drive · Mail · Calendar' },
-              { name: 'GitHub & Jira', scope: 'Repo · PR · Ticket Ops' }
-            ].map((item) => (
-              <div key={item.name} className="rounded-lg border border-slate-200 bg-slate-50 p-3.5">
-                <div className="text-xs font-bold text-slate-900 mb-1">{item.name}</div>
-                <div className="text-[11px] font-mono text-slate-500">{item.scope}</div>
-              </div>
-            ))}
-          </div>
-          <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] font-mono text-slate-500">
-            <span>Plus Slack, MS Teams, webhooks, &amp; custom REST/GraphQL adapters</span>
-            <span className="text-slate-900 font-bold">14 Built-In</span>
-          </div>
-        </div>
-      </div>
-    )
-  },
-  {
-    id: 'safe-scale',
-    buttonLabel: 'Scalability',
-    isFeature: false,
-    headline: 'Scale from pilot agents to organization-wide AI safely.',
-    description:
-      'Centralized policy inheritance automatically safeguards every new business unit, connector, and specialized subagent from day one.',
-    renderTopRight: () => (
-      <ShowcaseStatStrip
-        stats={[
-          { metric: '562', label: 'Gated API Routes' },
-          { metric: '42', label: 'Boundary Rules' },
-          { metric: 'Depth 3', label: 'Agent Hierarchy' }
-        ]}
-      />
-    ),
-    renderBottom: () => (
-      <ScalabilityMetricsVisual
-        scalability={governBenefits.scalability}
-        note="Enforced uniformly across every onboarded department and environment"
-      />
-    )
-  },
-  {
-    id: 'memory-partitions',
-    buttonLabel: 'Memory',
-    isFeature: true,
-    headline: 'Six isolated memory scopes across forty-six forced RLS tables.',
-    description:
-      'Policies, tenant graphs, department data, role clearances, and session state remain structurally separated at the PostgreSQL layer.',
-    renderTopRight: () => (
-      <ShowcaseStatStrip
-        stats={[
-          { metric: '6', label: 'Isolated Scopes' },
-          { metric: '46', label: 'Forced RLS Tables' },
-          { metric: '100%', label: 'Org-Scoped Queries' }
-        ]}
-      />
-    ),
-    renderBottom: () => (
-      <div className="w-full space-y-4 my-auto">
-        <div className="flex items-center justify-between px-1">
-          <div className="flex items-center gap-2 text-[11px] font-mono font-bold uppercase tracking-widest text-slate-500">
-            <Database className="w-4 h-4 text-slate-700" />
-            <span>Hard-Partitioned Enterprise Memory Tiers</span>
-          </div>
-          <div className="flex items-center gap-1.5 text-[11px] font-mono text-slate-900 font-bold">
-            <Layers className="w-3.5 h-3.5" />
-            <span>PostgreSQL org_id + role_id Row Barrier</span>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
-          {[
-            { tier: 'SCOPE 01', name: 'Global Policy Memory', desc: 'Read-only compliance rules & approved guardrails.' },
-            { tier: 'SCOPE 02', name: 'Tenant Knowledge Graph', desc: 'Isolated vector & relational corpus bound by org_id.' },
-            { tier: 'SCOPE 03', name: 'Department Context', desc: 'Strict Finance, Legal, HR, and Engineering partitions.' },
-            { tier: 'SCOPE 04', name: 'Role Clearance Tier', desc: 'Dynamic retrieval filtering matching user RBAC level.' },
-            { tier: 'SCOPE 05', name: 'Agent Working State', desc: 'Signed scratchpad checkpoints scoped to depth 3.' },
-            { tier: 'SCOPE 06', name: 'Ephemeral Session Buffer', desc: 'Auto-purged working memory with zero retention.' }
-          ].map((scope) => (
-            <div
-              key={scope.tier}
-              className="rounded-lg border border-slate-200 bg-white p-4 flex flex-col justify-between"
-            >
-              <div>
-                <div className="flex items-center justify-between mb-2">
-                  <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-lg bg-slate-900 text-white">
-                    {scope.tier}
-                  </span>
-                  <Lock className="w-3.5 h-3.5 text-slate-400" />
-                </div>
-                <div className="text-sm font-bold text-slate-900 mb-1">{scope.name}</div>
-                <div className="text-xs text-slate-600 leading-relaxed">{scope.desc}</div>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
     )
   }
 ];

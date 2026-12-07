@@ -243,16 +243,6 @@ export const SolutionVideoHero = () => {
   );
 };
 
-const XL_GRID_COLUMNS = {
-  3: 'xl:grid-cols-3',
-  4: 'xl:grid-cols-4',
-  5: 'xl:grid-cols-5',
-  6: 'xl:grid-cols-6',
-  7: 'xl:grid-cols-7',
-  8: 'xl:grid-cols-8',
-  9: 'xl:grid-cols-9'
-};
-
 /**
  * Shared full-width, horizontal snap-scroll Features (black) & Benefits (grey) showcase.
  * Matches first-page width (`px-6 sm:px-10 lg:px-16 xl:px-20`) and uniform `rounded-lg` box geometry across all viewports.
@@ -315,7 +305,7 @@ export default function SolutionShowcaseCarousel({ slides = [] }) {
     <div className="w-full min-w-0 bg-white border-b border-slate-200">
       {/* Single-Line Section Button Bar Spanning Exact First Page Content Width */}
       <div className="w-full bg-white pt-8 pb-3 px-6 sm:px-10 lg:px-16 xl:px-20">
-        <div className={`w-full flex xl:grid ${XL_GRID_COLUMNS[slides.length] || 'xl:grid-cols-9'} items-center gap-2 sm:gap-2.5 overflow-x-auto no-scrollbar`}>
+        <div className="w-full flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar">
           {slides.map((slide, idx) => {
             const isActive = idx === activeIndex;
             return (
@@ -323,7 +313,7 @@ export default function SolutionShowcaseCarousel({ slides = [] }) {
                 key={slide.id}
                 type="button"
                 onClick={() => scrollToSlide(idx)}
-                className={`shrink-0 whitespace-nowrap px-4 xl:px-2 py-2 rounded-lg text-xs sm:text-sm font-semibold border text-center transition-all cursor-pointer ${
+                className={`flex-1 min-w-fit shrink-0 whitespace-nowrap px-3 py-2 rounded-lg text-xs font-semibold border text-center transition-all cursor-pointer ${
                   isActive
                     ? slide.isFeature
                       ? 'bg-black text-white border-black'
