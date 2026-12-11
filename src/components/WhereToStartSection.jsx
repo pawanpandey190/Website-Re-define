@@ -19,7 +19,10 @@ import SolutionShowcaseCarousel, {
   SolutionVideoHero
 } from './SolutionShowcaseCarousel';
 
-const FiveStepStageVisual = ({
+/**
+ * Stripe / Temporal-inspired connected timeline rail (zero step card boxes).
+ */
+const TimelineRailStageVisual = ({
   timelineSummary,
   timelineSpan,
   steps,
@@ -28,66 +31,60 @@ const FiveStepStageVisual = ({
   secondaryLabel,
   onSecondaryClick
 }) => (
-  <div className="w-full space-y-4 my-auto">
-    {/* Stage timeline track bar */}
-    <div className="rounded-lg border border-slate-200 bg-slate-50 px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-      <div className="flex items-center gap-2 text-xs font-semibold text-slate-900">
+  <div className="w-full space-y-8 my-auto">
+    {/* Open Track Header */}
+    <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-4 border-b border-slate-200">
+      <div className="flex items-center gap-2 text-xs sm:text-sm font-semibold text-slate-900">
         <Clock className="w-4 h-4 text-slate-700 shrink-0" />
         <span>{timelineSummary}</span>
       </div>
-      <div className="flex items-center gap-2 text-[11px] font-mono font-bold text-slate-700 bg-white border border-slate-200 px-3 py-1 rounded-lg w-fit">
-        <span>{timelineSpan}</span>
+      <span className="text-xs font-bold uppercase tracking-wider text-slate-900">{timelineSpan}</span>
+    </div>
+
+    {/* Connected Horizontal Timeline Rail (Desktop) & Vertical Rail (Mobile) */}
+    <div className="relative">
+      {/* Continuous horizontal rail line on desktop */}
+      <div className="hidden lg:block absolute top-[11px] left-0 right-0 h-px bg-slate-300 z-0" />
+
+      <div className="grid grid-cols-1 lg:grid-cols-5 gap-6 lg:gap-4 border-l lg:border-l-0 border-slate-300 pl-5 lg:pl-0">
+        {steps.map(({ phase, timeline, title, Icon }, idx) => {
+          const isFinal = idx === steps.length - 1;
+          return (
+            <div key={phase} className="relative lg:pt-8 space-y-2.5 lg:pr-3">
+              {/* Timeline anchor dot */}
+              <div
+                className={`absolute -left-[26px] top-1 lg:left-0 lg:top-[5px] w-3 h-3 rounded-full z-10 ${
+                  isFinal
+                    ? 'bg-black ring-4 ring-slate-200'
+                    : 'bg-white border-2 border-slate-900'
+                }`}
+              />
+
+              <div className="flex items-center justify-between gap-2 text-xs">
+                <span className="font-bold uppercase tracking-wider text-slate-900">{phase}</span>
+                <Icon className="w-4 h-4 text-slate-500 shrink-0" />
+              </div>
+
+              <div className="text-sm sm:text-[15px] font-semibold leading-snug text-slate-900">
+                {title}
+              </div>
+
+              <div className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 pt-1">
+                <Clock className="w-3.5 h-3.5 text-slate-400" />
+                <span>{timeline}</span>
+              </div>
+            </div>
+          );
+        })}
       </div>
     </div>
 
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-stretch">
-      {steps.map(({ phase, timeline, title, Icon }, idx) => {
-        const isFinal = idx === steps.length - 1;
-        return (
-          <div
-            key={phase}
-            className={`rounded-lg p-5 border flex flex-col justify-between space-y-5 ${
-              isFinal
-                ? 'bg-slate-950 text-white border-slate-800 shadow-sm'
-                : 'bg-white text-slate-900 border-slate-200'
-            }`}
-          >
-            <div className="flex items-center justify-between gap-2">
-              <span
-                className={`text-[10px] font-mono font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg ${
-                  isFinal ? 'bg-slate-800 text-slate-200' : 'bg-slate-100 text-slate-700'
-                }`}
-              >
-                {phase}
-              </span>
-              <Icon className={`w-4 h-4 shrink-0 ${isFinal ? 'text-white' : 'text-slate-600'}`} />
-            </div>
-
-            <div className={`text-sm sm:text-[15px] font-semibold leading-snug ${isFinal ? 'text-white' : 'text-slate-900'}`}>
-              {title}
-            </div>
-
-            <div
-              className={`pt-3 border-t flex items-center justify-between text-[11px] font-mono ${
-                isFinal ? 'border-slate-800 text-slate-300' : 'border-slate-100 text-slate-600'
-              }`}
-            >
-              <span className="inline-flex items-center gap-1.5 font-semibold">
-                <Clock className={`w-3.5 h-3.5 ${isFinal ? 'text-slate-300' : 'text-slate-500'}`} />
-                <span>{timeline}</span>
-              </span>
-              {!isFinal && <span className="text-slate-400">→</span>}
-            </div>
-          </div>
-        );
-      })}
-    </div>
-
-    <div className="pt-4 border-t border-slate-200 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3">
+    {/* Minimal Action Row */}
+    <div className="pt-6 border-t border-slate-200 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-4">
       <button
         type="button"
         onClick={onPrimaryClick}
-        className="px-5 py-2.5 rounded-lg bg-slate-950 hover:bg-black text-white text-xs sm:text-sm font-bold inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
+        className="px-6 py-2.5 rounded-lg bg-slate-950 hover:bg-black text-white text-xs sm:text-sm font-bold inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
       >
         <span>{ctaLabel}</span>
         <ArrowRight className="w-4 h-4" />
@@ -97,7 +94,7 @@ const FiveStepStageVisual = ({
         <button
           type="button"
           onClick={onSecondaryClick}
-          className="px-5 py-2.5 rounded-lg bg-white hover:bg-slate-100 text-slate-900 border border-slate-300 text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
+          className="px-4 py-2.5 text-slate-900 hover:text-black text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors cursor-pointer underline-offset-4 hover:underline"
         >
           <span>{secondaryLabel}</span>
           <ArrowRight className="w-4 h-4" />
@@ -108,8 +105,7 @@ const FiveStepStageVisual = ({
 );
 
 /**
- * Dedicated "Where to Start" page (`#where-to-start`) featuring 3 entry tracks
- * with explicit milestone timelines and zero tile numbering.
+ * Dedicated "Where to Start" page (`#where-to-start`) featuring 3 open timeline rail tracks.
  */
 export default function WhereToStartSection({ onSelectSolution, onBriefingClick }) {
   const slides = useMemo(
@@ -130,7 +126,7 @@ export default function WhereToStartSection({ onSelectSolution, onBriefingClick 
           />
         ),
         renderBottom: () => (
-          <FiveStepStageVisual
+          <TimelineRailStageVisual
             timelineSummary="Roadmap Timeline: Business Alignment through Approved Deployment Plan"
             timelineSpan="Total Duration: 2 Weeks"
             steps={[
@@ -163,7 +159,7 @@ export default function WhereToStartSection({ onSelectSolution, onBriefingClick 
           />
         ),
         renderBottom: () => (
-          <FiveStepStageVisual
+          <TimelineRailStageVisual
             timelineSummary="Integration Timeline: Copilot Assessment to Governed Enterprise Assistants"
             timelineSpan="Total Duration: 2–3 Weeks"
             steps={[
@@ -196,7 +192,7 @@ export default function WhereToStartSection({ onSelectSolution, onBriefingClick 
           />
         ),
         renderBottom: () => (
-          <FiveStepStageVisual
+          <TimelineRailStageVisual
             timelineSummary="Rollout Timeline: Onboarding Production Agents through Org-Wide Auditability"
             timelineSpan="Total Duration: 3–4 Weeks"
             steps={[

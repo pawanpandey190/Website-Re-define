@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
   AlertTriangle,
   CheckCircle2,
@@ -28,6 +28,122 @@ const GUARDRAILS_ROLE_DETAILS = {
   RISK: 'Explicit Built, Partial, and Not Claimed statuses mapped transparently across 56 regulatory controls.'
 };
 
+const PIPELINE_STAGES = [
+  {
+    id: 'threshold',
+    stage: 'Inbound',
+    title: 'Threshold & Moderation Check',
+    summary: 'Validates org policy load and input moderation before inference; middleware fails closed if configuration is unavailable.',
+    guarantees: 'Per-org sensitivity thresholds · Fail-closed policy boot · Zero unvalidated pass-through'
+  },
+  {
+    id: 'injection',
+    stage: 'Inbound',
+    title: 'Injection & Jailbreak Filter',
+    summary: 'Evaluates prompts and retrieved tool strings across 5 injection classes and 5 jailbreak patterns prior to model egress.',
+    guarantees: 'System override block · Instruction smuggling · Persona spoofing · Canary leak prevention'
+  },
+  {
+    id: 'pii-dlp',
+    stage: 'Pre-Egress',
+    title: '11-Type PII & Tool DLP Scrub',
+    summary: 'Rewrites Verhoeff-checked Aadhaar, PAN, GSTIN, cards, IBAN, SSN, email, phone, and secrets synthetically pre-egress.',
+    guarantees: '11 synthetic detectors · Tool argument DLP · Strict HIPAA high-confidence PHI blocking'
+  },
+  {
+    id: 'brakes',
+    stage: 'Runtime',
+    title: 'Rate, Spend & Loop Caps',
+    summary: 'Enforces Redis token-velocity throttles, hard budget reservations, and max-tool-calls per run to stop recursion.',
+    guarantees: 'Sliding-window tokens/min cap · Hard cost ceiling · Bounded tool retry loops'
+  },
+  {
+    id: 'schema',
+    stage: 'Post-Run',
+    title: 'JSON Schema Output Gate',
+    summary: 'Validates generated payloads against strict schemas and rejects unauthorized keys or drifted structures cleanly.',
+    guarantees: 'Typed schema conformance · Unauthorized key rejection · Output DLP scan'
+  },
+  {
+    id: 'sandbox',
+    stage: 'Execution',
+    title: 'Isolated No-Net Code Sandbox',
+    summary: 'Runs agent-generated code inside a read-only container with zero outbound network routing; disables execution if absent.',
+    guarantees: 'Read-only filesystem · Network egress disabled · Zero host execution fallback'
+  }
+];
+
+const SafetyPipelineInteractiveVisual = () => {
+  const [selectedIdx, setSelectedIdx] = useState(0);
+  const current = PIPELINE_STAGES[selectedIdx];
+
+  return (
+    <div className="w-full space-y-6 my-auto">
+      {/* Horizontal Connected Pipeline Rail */}
+      <div className="border border-slate-200 bg-white">
+        <div className="px-5 py-3 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <span className="font-bold uppercase tracking-wider text-slate-900">
+            Interactive In-Path Execution Order
+          </span>
+          <span className="text-slate-500">Click any gate to inspect deterministic behavior</span>
+        </div>
+
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 divide-y sm:divide-y-0 sm:divide-x divide-slate-200">
+          {PIPELINE_STAGES.map((item, idx) => {
+            const active = idx === selectedIdx;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => setSelectedIdx(idx)}
+                className={`p-4 text-left transition-colors cursor-pointer flex flex-col justify-between gap-2 ${
+                  active ? 'bg-slate-950 text-white' : 'bg-white text-slate-900 hover:bg-slate-50'
+                }`}
+              >
+                <span className={`text-[10px] font-bold uppercase tracking-wider ${active ? 'text-slate-400' : 'text-slate-400'}`}>
+                  {item.stage}
+                </span>
+                <span className="text-xs font-bold leading-snug">{item.title}</span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Hairline Detail Readout + Inbound/Output Spec Table */}
+      <div className="border border-slate-200 grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-slate-200 bg-white">
+        <div className="lg:col-span-7 p-6 flex flex-col justify-between gap-3">
+          <div>
+            <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">
+              Selected Gate · {current.stage}
+            </div>
+            <h3 className="text-lg font-bold text-slate-900 mb-2">{current.title}</h3>
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">{current.summary}</p>
+          </div>
+          <div className="pt-3 border-t border-slate-100 text-xs font-medium text-slate-800">
+            {current.guarantees}
+          </div>
+        </div>
+
+        <div className="lg:col-span-5 p-6 divide-y divide-slate-100 flex flex-col justify-center">
+          <div className="pb-3">
+            <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Execution Boundary</div>
+            <div className="text-xs text-slate-700 leading-relaxed">
+              Applies uniformly across text, image prompts, RAG payloads, and tool invocations without app code rewrites.
+            </div>
+          </div>
+          <div className="pt-3">
+            <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Explicit Exception</div>
+            <div className="text-xs text-slate-600 leading-relaxed">
+              OpenAI Realtime voice sessions stream directly to provider endpoints today.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
 const GUARDRAILS_SLIDES = [
   {
     id: 'guardrails-pipeline',
@@ -45,84 +161,7 @@ const GUARDRAILS_SLIDES = [
         ]}
       />
     ),
-    renderBottom: () => (
-      <div className="w-full grid grid-cols-1 lg:grid-cols-3 gap-4 items-stretch my-auto">
-        <div className="rounded-lg border border-slate-200 bg-white p-5 flex flex-col justify-between space-y-4">
-          <div>
-            <div className="flex items-center justify-between mb-3">
-              <span className="text-[11px] font-mono font-bold text-slate-500 uppercase">01 • Inbound Gates</span>
-              <span className="px-2.5 py-0.5 rounded-lg bg-slate-900 text-white text-[10px] font-mono font-bold">
-                Pre-Egress
-              </span>
-            </div>
-            <h3 className="text-base font-bold text-slate-900 mb-3">Request Sanitization</h3>
-            <div className="flex flex-wrap gap-1.5">
-              {['5 Injection Classes', '5 Jailbreak Scans', '11-Type PII Rewrite', 'Input Moderation', 'Confidence Thresholds'].map((tag) => (
-                <span
-                  key={tag}
-                  className="px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200 text-xs font-mono text-slate-700"
-                >
-                  {tag}
-                </span>
-              ))}
-            </div>
-          </div>
-          <div className="pt-3 border-t border-slate-100 text-[11px] font-mono text-slate-500">
-            Blocks hostile prompts prior to external model egress
-          </div>
-        </div>
-
-        <div className="rounded-lg bg-slate-950 text-white border border-slate-800 p-5 flex flex-col justify-between space-y-4">
-          <div>
-            <div className="flex items-center justify-between mb-3">
-              <span className="text-[11px] font-mono font-bold text-slate-400 uppercase">02 • Runtime Limits</span>
-              <span className="px-2.5 py-0.5 rounded-lg bg-white text-slate-950 text-[10px] font-mono font-bold">
-                Circuit Breaker
-              </span>
-            </div>
-            <h3 className="text-base font-bold text-white mb-3">Fixed Safety Sequence</h3>
-            <div className="grid grid-cols-2 gap-2 text-xs font-mono">
-              {['1. Threshold Check', '2. Injection Filter', '3. PII / DLP Rewrite', '4. Rate & Loop Cap', '5. JSON Schema', '6. Isolated Sandbox'].map((step) => (
-                <div
-                  key={step}
-                  className="px-2.5 py-2 rounded-lg bg-slate-900 border border-slate-800 text-slate-200"
-                >
-                  {step}
-                </div>
-              ))}
-            </div>
-          </div>
-          <div className="pt-3 border-t border-slate-800 text-[11px] font-mono text-slate-400">
-            Exception noted: OpenAI Realtime voice calls provider directly today
-          </div>
-        </div>
-
-        <div className="rounded-lg border border-slate-200 bg-white p-5 flex flex-col justify-between space-y-4">
-          <div>
-            <div className="flex items-center justify-between mb-3">
-              <span className="text-[11px] font-mono font-bold text-slate-500 uppercase">03 • Output Gates</span>
-              <span className="px-2.5 py-0.5 rounded-lg bg-slate-900 text-white text-[10px] font-mono font-bold">
-                Tripwires
-              </span>
-            </div>
-            <h3 className="text-base font-bold text-slate-900 mb-3">Post-Execution Containment</h3>
-            <div className="flex flex-wrap gap-1.5">
-              {['JSON Schema Reject', 'Unauthorized Key Block', 'Tool Output DLP', 'HIPAA High-Conf Block', 'No-Net Sandbox'].map((tag) => (
-                <span
-                  key={tag}
-                  className="px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200 text-xs font-mono text-slate-700"
-                >
-                  {tag}
-                </span>
-              ))}
-            </div>
-          </div>
-          <div className="pt-3 border-t border-slate-100 text-[11px] font-mono text-slate-500">
-            Middleware fails closed if guardrail policy cannot load
-          </div>
-        </div>
-      </div>
-    )
+    renderBottom: () => <SafetyPipelineInteractiveVisual />
   },
   {
     id: 'guardrails-injection-defense',
@@ -141,57 +180,51 @@ const GUARDRAILS_SLIDES = [
       />
     ),
     renderBottom: () => (
-      <div className="w-full grid grid-cols-1 md:grid-cols-3 gap-4 my-auto">
-        <div className="rounded-lg border border-slate-200 bg-white p-5 flex flex-col justify-between space-y-3">
+      <div className="w-full border border-slate-200 grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-slate-200 my-auto bg-white">
+        <div className="p-6 flex flex-col justify-between gap-4">
           <div>
             <div className="flex items-center justify-between mb-3">
-              <ShieldAlert className="w-5 h-5 text-slate-900" />
-              <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-lg bg-slate-900 text-white">
-                Available
-              </span>
+              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">Available</span>
+              <ShieldAlert className="w-4 h-4 text-slate-900" />
             </div>
-            <h3 className="text-base font-bold text-slate-900 mb-1.5">Direct &amp; Indirect Injections</h3>
+            <h3 className="text-base font-bold text-slate-900 mb-2">Direct &amp; Indirect Injections</h3>
             <p className="text-xs text-slate-600 leading-relaxed">
               Screens user turns and retrieved external tool results against system-override patterns, instruction smuggling, and canary prompt leaks.
             </p>
           </div>
-          <p className="text-[11px] font-mono text-slate-500 pt-3 border-t border-slate-100">
+          <p className="text-[11px] text-slate-500 pt-3 border-t border-slate-100">
             Limit: Pattern-based heuristics, not a learned ML classifier
           </p>
         </div>
 
-        <div className="rounded-lg border border-slate-200 bg-white p-5 flex flex-col justify-between space-y-3">
+        <div className="p-6 flex flex-col justify-between gap-4">
           <div>
             <div className="flex items-center justify-between mb-3">
-              <Shield className="w-5 h-5 text-slate-900" />
-              <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-lg bg-slate-900 text-white">
-                Tunable
-              </span>
+              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">Tunable</span>
+              <Shield className="w-4 h-4 text-slate-900" />
             </div>
-            <h3 className="text-base font-bold text-slate-900 mb-1.5">5 Jailbreak Techniques Blocked</h3>
+            <h3 className="text-base font-bold text-slate-900 mb-2">5 Jailbreak Techniques Blocked</h3>
             <p className="text-xs text-slate-600 leading-relaxed">
               Detects persona spoofing, roleplay circumvention, encoding obfuscation, policy extraction, and delimiter abuse prior to inference.
             </p>
           </div>
-          <p className="text-[11px] font-mono text-slate-500 pt-3 border-t border-slate-100">
-            Strict block mode tunable via confidence threshold
+          <p className="text-[11px] text-slate-500 pt-3 border-t border-slate-100">
+            Strict block mode tunable via org confidence threshold
           </p>
         </div>
 
-        <div className="rounded-lg bg-slate-950 text-white border border-slate-800 p-5 flex flex-col justify-between space-y-3">
+        <div className="bg-slate-950 text-white p-6 flex flex-col justify-between gap-4">
           <div>
             <div className="flex items-center justify-between mb-3">
-              <AlertTriangle className="w-5 h-5 text-white" />
-              <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-lg bg-slate-800 text-slate-200">
-                Strict Reject
-              </span>
+              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">Strict Reject</span>
+              <AlertTriangle className="w-4 h-4 text-white" />
             </div>
-            <h3 className="text-base font-bold text-white mb-1.5">Schema &amp; Output Tripwires</h3>
+            <h3 className="text-base font-bold text-white mb-2">Schema &amp; Output Tripwires</h3>
             <p className="text-xs text-slate-300 leading-relaxed">
               Post-execution JSON schema validators enforce structured outputs, reject unauthorized keys, and catch tampered tool call parameters.
             </p>
           </div>
-          <p className="text-[11px] font-mono text-slate-400 pt-3 border-t border-slate-800">
+          <p className="text-[11px] text-slate-400 pt-3 border-t border-slate-800">
             Fails closed whenever settings or schemas fail validation
           </p>
         </div>
@@ -215,12 +248,10 @@ const GUARDRAILS_SLIDES = [
       />
     ),
     renderBottom: () => (
-      <div className="w-full grid grid-cols-1 md:grid-cols-2 gap-4 my-auto">
-        <div className="rounded-lg border border-slate-200 bg-white p-5 space-y-3">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-mono font-bold uppercase tracking-wider text-slate-600">
-              Tool-Traffic DLP Scanning
-            </span>
+      <div className="w-full border border-slate-200 grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-slate-200 my-auto bg-white">
+        <div className="p-6 divide-y divide-slate-100">
+          <div className="flex items-center justify-between pb-3">
+            <span className="text-xs font-bold uppercase tracking-wider text-slate-900">Tool-Traffic DLP Scanning</span>
             <ShieldCheck className="w-4 h-4 text-slate-900" />
           </div>
           {[
@@ -228,18 +259,16 @@ const GUARDRAILS_SLIDES = [
             { name: 'Returned Payload Scanning', detail: 'Inspects tool outputs before model context ingestion across enterprise integrations.' },
             { name: 'HIPAA Blocking Profile', detail: 'Automatically blocks high-confidence PHI matches under HIPAA compliance mode (logs elsewhere).' }
           ].map((item) => (
-            <div key={item.name} className="rounded-lg bg-slate-50 border border-slate-200 px-3.5 py-2.5">
-              <div className="text-xs font-bold text-slate-900">{item.name}</div>
-              <div className="text-[11px] text-slate-600">{item.detail}</div>
+            <div key={item.name} className="py-3.5">
+              <div className="text-xs font-bold text-slate-900 mb-0.5">{item.name}</div>
+              <div className="text-xs text-slate-600 leading-relaxed">{item.detail}</div>
             </div>
           ))}
         </div>
 
-        <div className="rounded-lg bg-slate-950 text-white border border-slate-800 p-5 space-y-3">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-mono font-bold uppercase tracking-wider text-slate-400">
-              Isolated Code Runner Sandbox
-            </span>
+        <div className="bg-slate-950 text-white p-6 divide-y divide-slate-800">
+          <div className="flex items-center justify-between pb-3">
+            <span className="text-xs font-bold uppercase tracking-wider text-slate-300">Isolated Code Runner Sandbox</span>
             <Server className="w-4 h-4 text-white" />
           </div>
           {[
@@ -247,9 +276,9 @@ const GUARDRAILS_SLIDES = [
             { name: 'Zero Outbound Network Route', detail: 'Container network interface disabled—blocking SSRF and lateral network calls.' },
             { name: 'Safe Unavailable Default', detail: 'If the runner component is omitted, code execution disables cleanly rather than hitting the host.' }
           ].map((item) => (
-            <div key={item.name} className="rounded-lg bg-slate-900 border border-slate-800 px-3.5 py-2.5">
-              <div className="text-xs font-bold text-white">{item.name}</div>
-              <div className="text-[11px] text-slate-300">{item.detail}</div>
+            <div key={item.name} className="py-3.5">
+              <div className="text-xs font-bold text-white mb-0.5">{item.name}</div>
+              <div className="text-xs text-slate-300 leading-relaxed">{item.detail}</div>
             </div>
           ))}
         </div>
@@ -273,8 +302,8 @@ const GUARDRAILS_SLIDES = [
       />
     ),
     renderBottom: () => (
-      <div className="w-full space-y-4 my-auto">
-        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-2.5">
+      <div className="w-full border border-slate-200 divide-y divide-slate-200 my-auto bg-white">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 divide-x divide-y divide-slate-200">
           {[
             { code: 'IN-AADHAAR', rule: 'Verhoeff validated' },
             { code: 'IN-PAN', rule: 'Tax ID regex + context' },
@@ -289,16 +318,16 @@ const GUARDRAILS_SLIDES = [
             { code: 'REPO SECRETS', rule: 'Source credentials' },
             { code: 'CUSTOM REGEX', rule: 'Org policies' }
           ].map((item) => (
-            <div key={item.code} className="rounded-lg border border-slate-200 bg-white p-3">
-              <div className="text-[11px] font-mono font-bold text-slate-900">{item.code}</div>
-              <div className="text-[10px] text-slate-500 mt-0.5">{item.rule}</div>
+            <div key={item.code} className="p-4">
+              <div className="text-xs font-bold text-slate-900">{item.code}</div>
+              <div className="text-[11px] text-slate-500 mt-1">{item.rule}</div>
             </div>
           ))}
         </div>
 
-        <div className="rounded-lg border border-slate-200 bg-white p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs font-mono">
-          <div className="flex items-center gap-2 text-slate-900 font-bold">
-            <Globe className="w-4 h-4" />
+        <div className="px-5 py-3.5 bg-slate-50/60 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+          <div className="flex items-center gap-2 text-slate-900 font-semibold">
+            <Globe className="w-4 h-4 shrink-0" />
             <span>Status: Partial — Off by default until switched on per org; masks user prompts before model call</span>
           </div>
           <span className="text-slate-500">Stored history, files &amp; exports rely on retention policy</span>
@@ -323,57 +352,51 @@ const GUARDRAILS_SLIDES = [
       />
     ),
     renderBottom: () => (
-      <div className="w-full grid grid-cols-1 md:grid-cols-3 gap-4 my-auto">
-        <div className="rounded-lg border border-slate-200 bg-white p-5 flex flex-col justify-between space-y-3">
+      <div className="w-full border border-slate-200 grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-slate-200 my-auto bg-white">
+        <div className="p-6 flex flex-col justify-between gap-4">
           <div>
             <div className="flex items-center justify-between mb-3">
-              <Lock className="w-5 h-5 text-slate-900" />
-              <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-lg bg-slate-900 text-white">
-                Available
-              </span>
+              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">Available</span>
+              <Lock className="w-4 h-4 text-slate-900" />
             </div>
-            <h3 className="text-base font-bold text-slate-900 mb-1.5">Versioned AES-256-GCM Vault</h3>
+            <h3 className="text-base font-bold text-slate-900 mb-2">Versioned AES-256-GCM Vault</h3>
             <p className="text-xs text-slate-600 leading-relaxed">
               Provider API keys, OAuth tokens, connector secrets, and webhook signing secrets are encrypted at rest with versioned rotation procedures.
             </p>
           </div>
-          <p className="text-[11px] font-mono text-slate-500 pt-3 border-t border-slate-100">
+          <p className="text-[11px] text-slate-500 pt-3 border-t border-slate-100">
             Content stores use host disk/DB encryption (no customer HSM)
           </p>
         </div>
 
-        <div className="rounded-lg border border-slate-200 bg-white p-5 flex flex-col justify-between space-y-3">
+        <div className="p-6 flex flex-col justify-between gap-4">
           <div>
             <div className="flex items-center justify-between mb-3">
-              <Database className="w-5 h-5 text-slate-900" />
-              <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-lg bg-slate-900 text-white">
-                DPA Sweeps
-              </span>
+              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">DPA Sweeps</span>
+              <Database className="w-4 h-4 text-slate-900" />
             </div>
-            <h3 className="text-base font-bold text-slate-900 mb-1.5">Per-Store Retention Policies</h3>
+            <h3 className="text-base font-bold text-slate-900 mb-2">Per-Store Retention Policies</h3>
             <p className="text-xs text-slate-600 leading-relaxed">
               Configurable org retention windows cover chats, attachments, working memory, voice audio, and sampled decision logs cleanly.
             </p>
           </div>
-          <p className="text-[11px] font-mono text-slate-500 pt-3 border-t border-slate-100">
+          <p className="text-[11px] text-slate-500 pt-3 border-t border-slate-100">
             Off by default; operator configures DPA schedules per store
           </p>
         </div>
 
-        <div className="rounded-lg border border-slate-200 bg-white p-5 flex flex-col justify-between space-y-3">
+        <div className="p-6 flex flex-col justify-between gap-4">
           <div>
             <div className="flex items-center justify-between mb-3">
-              <CheckCircle2 className="w-5 h-5 text-slate-900" />
-              <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-lg bg-slate-900 text-white">
-                DPA Erasure
-              </span>
+              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">DPA Erasure</span>
+              <CheckCircle2 className="w-4 h-4 text-slate-900" />
             </div>
-            <h3 className="text-base font-bold text-slate-900 mb-1.5">Admin Erasure &amp; Memory Purge</h3>
+            <h3 className="text-base font-bold text-slate-900 mb-2">Admin Erasure &amp; Memory Purge</h3>
             <p className="text-xs text-slate-600 leading-relaxed">
               Removes database records, deletes attached blob objects, purges scoped user memory cleanly, and anonymizes linked audit keys.
             </p>
           </div>
-          <p className="text-[11px] font-mono text-slate-500 pt-3 border-t border-slate-100">
+          <p className="text-[11px] text-slate-500 pt-3 border-t border-slate-100">
             Administrator-driven deletion; export omits select internal stores
           </p>
         </div>
@@ -397,22 +420,22 @@ const GUARDRAILS_SLIDES = [
       />
     ),
     renderBottom: () => (
-      <div className="w-full grid grid-cols-1 md:grid-cols-3 gap-4 my-auto">
+      <div className="w-full border border-slate-200 grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-slate-200 my-auto bg-white">
         {[
           {
-            metric: 'RATE LIMITING',
+            metric: 'Rate Limiting',
             title: 'Redis Token Velocity Caps',
             desc: 'Sliding-window throttles halt runaway loops and automated floods before provider rate penalties trigger.',
             badge: 'Redis Enforced'
           },
           {
-            metric: 'RUNAWAY GUARD',
+            metric: 'Runaway Guard',
             title: 'Max Tool Calls Per Run',
             desc: 'Stops infinite tool retry loops cleanly after policy-defined invocation thresholds.',
             badge: 'Circuit Breaker'
           },
           {
-            metric: 'PRE-FLIGHT CAP',
+            metric: 'Pre-Flight Cap',
             title: 'Hard Budget Reservations',
             desc: 'Pre-allocates spend quota prior to model invocation and stops requests at 100% exhaustion.',
             badge: 'Zero Overage',
@@ -421,25 +444,21 @@ const GUARDRAILS_SLIDES = [
         ].map((card) => (
           <div
             key={card.metric}
-            className={`rounded-lg p-5 border flex flex-col justify-between space-y-3 ${
-              card.dark ? 'bg-slate-950 text-white border-slate-800' : 'bg-white border-slate-200 text-slate-900'
+            className={`p-6 flex flex-col justify-between gap-4 ${
+              card.dark ? 'bg-slate-950 text-white' : 'bg-white text-slate-900'
             }`}
           >
             <div>
               <div className="flex items-center justify-between mb-3">
-                <span
-                  className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded-lg ${
-                    card.dark ? 'bg-slate-800 text-slate-200' : 'bg-slate-100 text-slate-800'
-                  }`}
-                >
+                <span className={`text-[11px] font-bold uppercase tracking-wider ${card.dark ? 'text-slate-400' : 'text-slate-500'}`}>
                   {card.metric}
                 </span>
                 <Gauge className={`w-4 h-4 ${card.dark ? 'text-white' : 'text-slate-600'}`} />
               </div>
-              <h3 className={`text-base font-bold mb-1.5 ${card.dark ? 'text-white' : 'text-slate-900'}`}>{card.title}</h3>
+              <h3 className={`text-base font-bold mb-2 ${card.dark ? 'text-white' : 'text-slate-900'}`}>{card.title}</h3>
               <p className={`text-xs leading-relaxed ${card.dark ? 'text-slate-300' : 'text-slate-600'}`}>{card.desc}</p>
             </div>
-            <div className={`pt-3 border-t text-[11px] font-mono ${card.dark ? 'border-slate-800 text-slate-400' : 'border-slate-100 text-slate-500'}`}>
+            <div className={`pt-3 border-t text-[11px] font-medium ${card.dark ? 'border-slate-800 text-slate-400' : 'border-slate-100 text-slate-500'}`}>
               {card.badge}
             </div>
           </div>
@@ -457,8 +476,8 @@ const GUARDRAILS_SLIDES = [
     renderTopRight: () => (
       <ShowcaseStatStrip
         stats={[
-          { metric: '8 Policies', label: 'Automatic Protection' },
-          { metric: '1 Key', label: 'Instant Onboarding' },
+          { metric: '11', label: 'PII Entity Detectors' },
+          { metric: '1 Gate', label: 'Unified Safety Path' },
           { metric: '0', label: 'App Code Rewrites' }
         ]}
       />
@@ -488,8 +507,8 @@ const GUARDRAILS_SLIDES = [
       />
     ),
     renderBottom: () => (
-      <div className="w-full space-y-4 my-auto">
-        <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
+      <div className="w-full border border-slate-200 divide-y divide-slate-200 my-auto bg-white">
+        <div className="grid grid-cols-1 sm:grid-cols-5 divide-y sm:divide-y-0 sm:divide-x divide-slate-200">
           {[
             { name: 'SOC 2', total: '9 Controls', breakdown: '1 In Place · 7 Partial · 1 Gap (Type I planned in 6m)' },
             { name: 'GDPR & DPA', total: '11 Controls', breakdown: '6 Partial · 5 Gap (retention, masking & isolation)' },
@@ -497,23 +516,21 @@ const GUARDRAILS_SLIDES = [
             { name: 'HIPAA', total: '13 Controls', breakdown: '1 In Place · 8 Partial · 4 Gap (tool DLP block mode)' },
             { name: 'PCI DSS', total: '3 Controls', breakdown: '1 Partial · 2 Out of Scope (not a CDE)' }
           ].map((fw) => (
-            <div key={fw.name} className="rounded-lg border border-slate-200 bg-white p-4 flex flex-col justify-between">
+            <div key={fw.name} className="p-5 flex flex-col justify-between gap-3">
               <div>
-                <div className="text-sm font-bold text-slate-900 mb-1">{fw.name}</div>
-                <div className="text-xs font-mono font-bold text-slate-700 mb-2">{fw.total}</div>
+                <div className="text-sm font-bold text-slate-900 mb-0.5">{fw.name}</div>
+                <div className="text-xs font-semibold text-slate-700">{fw.total}</div>
               </div>
-              <div className="text-[11px] font-mono text-slate-500 pt-2 border-t border-slate-100 leading-snug">
+              <div className="text-[11px] text-slate-500 pt-3 border-t border-slate-100 leading-snug">
                 {fw.breakdown}
               </div>
             </div>
           ))}
         </div>
 
-        <div className="rounded-lg border border-slate-200 bg-white p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs font-mono">
-          <div className="flex items-center gap-2 text-slate-900 font-bold">
-            <Hash className="w-4 h-4" />
-            <span>Disclosure: Available never means switched on; OWASP Web/LLM self-assessments exist, external pen test &amp; SOC 2 planned</span>
-          </div>
+        <div className="px-5 py-3.5 bg-slate-50/60 flex items-center gap-2 text-xs text-slate-900 font-semibold">
+          <Hash className="w-4 h-4 shrink-0" />
+          <span>Disclosure: Available never means switched on; OWASP Web/LLM self-assessments exist, external pen test &amp; SOC 2 planned</span>
         </div>
       </div>
     )

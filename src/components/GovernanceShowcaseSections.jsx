@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
   Activity,
   Bot,
@@ -33,6 +33,118 @@ const GOVERN_ROLE_DETAILS = {
   CTO: 'Deterministic trace replay without maintaining custom middleware.',
   OPS: 'Review, edit parameters, approve, or reassign in one central queue.',
   AUDIT: 'Nightly cryptographic verification ensures untampered compliance records.'
+};
+
+const CONNECTED_SYSTEMS = [
+  {
+    name: 'MCP Tools & Skills',
+    scope: 'Health & URL Guard',
+    detail: 'MCP client monitoring across stdio & remote endpoints, URL validation, plus Anthropic, OpenAI, Cursor & CrewAI skill imports gated by policy.'
+  },
+  {
+    name: 'Jira & Confluence',
+    scope: 'Issue & Knowledge Sync',
+    detail: 'Connects engineering backlogs and technical wikis cleanly with read/write HITL approvals and per-project RBAC scopes.'
+  },
+  {
+    name: 'Salesforce & ServiceNow',
+    scope: 'Scoped CRM & ITSM',
+    detail: 'Executes record lookups and incident mutations through vaulted credentials, pausing customer-facing writes for human review when configured.'
+  },
+  {
+    name: 'Google Drive & SharePoint',
+    scope: 'ACL-Filtered Docs',
+    detail: 'Retrieves enterprise files through single-ACL knowledge boundaries so users only surface chunks matching their identity claims.'
+  },
+  {
+    name: 'Slack & MS Teams',
+    scope: 'Channel Ops (Teams Preview)',
+    detail: 'Bridges Slack channels today and Teams preview channels for HITL reviewer alerts and governed workflow triggers.'
+  },
+  {
+    name: 'GitHub & Notion',
+    scope: 'Code & Docs Scopes',
+    detail: 'Reads pull requests, commits, and workspace pages through expiring org API keys mapped to individual identity scopes.'
+  },
+  {
+    name: 'S3, Azure Blob & SQL',
+    scope: 'Data Store Connectors',
+    detail: 'Provides controlled enterprise data retrieval with full query attribution, token accounting, and outbound parameter audit records.'
+  },
+  {
+    name: 'SAP & Custom APIs',
+    scope: 'SAP Preview · 88 Webhooks',
+    detail: 'Routes OData/API actions through 88 signed webhook event definitions alongside MCP OAuth 2.1 Server (RFC 8414) + A2A v0.3.0 tasks.'
+  }
+];
+
+const McpAppsInteractiveVisual = () => {
+  const [selectedIdx, setSelectedIdx] = useState(0);
+  const current = CONNECTED_SYSTEMS[selectedIdx];
+
+  return (
+    <div className="w-full border border-slate-200 grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-slate-200 my-auto bg-white">
+      {/* Left: Dark Protocol Mesh Panel */}
+      <div className="lg:col-span-4 bg-slate-950 text-white p-6 flex flex-col justify-between gap-4">
+        <div>
+          <div className="flex items-center justify-between mb-3">
+            <span className="text-[11px] font-bold uppercase tracking-widest text-slate-400">
+              MCP &amp; Protocol Mesh
+            </span>
+            <Network className="w-4 h-4 text-white" />
+          </div>
+          <div className="text-lg font-bold mb-2">Bidirectional Governance</div>
+          <p className="text-xs text-slate-300 leading-relaxed">
+            Operate MCP clients &amp; OAuth 2.1/PKCE servers, A2A v0.3.0 tasks, 14 built-in connectors (+ SAP/Teams preview), and 88 signed webhooks under policy.
+          </p>
+        </div>
+        <div className="pt-4 border-t border-slate-800 space-y-2 text-xs text-slate-300">
+          <div>✓ MCP Client (stdio &amp; remote URL guard)</div>
+          <div>✓ MCP OAuth 2.1 Server (RFC 8414 + PKCE)</div>
+          <div>✓ Outbound Connector Calls Park HITL</div>
+        </div>
+      </div>
+
+      {/* Right: Interactive Connector Directory + Live Spec Detail */}
+      <div className="lg:col-span-8 flex flex-col justify-between">
+        <div className="px-5 py-3 border-b border-slate-200 flex items-center justify-between text-xs">
+          <span className="font-bold uppercase tracking-wider text-slate-500">
+            14 Managed Enterprise Connectors &amp; Protocols
+          </span>
+          <span className="font-semibold text-slate-900">Select to inspect</span>
+        </div>
+
+        <div className="grid grid-cols-2 sm:grid-cols-4 divide-x divide-y divide-slate-200 border-b border-slate-200">
+          {CONNECTED_SYSTEMS.map((item, idx) => {
+            const active = idx === selectedIdx;
+            return (
+              <button
+                key={item.name}
+                type="button"
+                onClick={() => setSelectedIdx(idx)}
+                className={`p-3.5 text-left transition-colors cursor-pointer ${
+                  active ? 'bg-slate-900 text-white' : 'bg-white hover:bg-slate-50 text-slate-900'
+                }`}
+              >
+                <div className="text-xs font-bold truncate">{item.name}</div>
+                <div className={`text-[11px] truncate mt-0.5 ${active ? 'text-slate-300' : 'text-slate-500'}`}>
+                  {item.scope}
+                </div>
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="p-5 flex flex-col justify-between gap-2 bg-slate-50/40 flex-1">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-sm font-bold text-slate-900">{current.name}</span>
+            <span className="text-[11px] font-semibold text-slate-500">{current.scope}</span>
+          </div>
+          <p className="text-xs text-slate-600 leading-relaxed">{current.detail}</p>
+        </div>
+      </div>
+    </div>
+  );
 };
 
 const GOVERNANCE_SLIDES = [
@@ -75,12 +187,12 @@ const GOVERNANCE_SLIDES = [
       />
     ),
     renderBottom: () => (
-      <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch my-auto">
-        <div className="lg:col-span-7 rounded-lg bg-slate-950 text-slate-200 border border-slate-800 p-5 flex flex-col justify-between font-mono text-xs">
+      <div className="w-full border border-slate-200 grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-slate-200 my-auto bg-white">
+        <div className="lg:col-span-7 bg-slate-950 text-slate-200 p-6 flex flex-col justify-between text-xs">
           <div className="flex items-center justify-between pb-3 mb-3 border-b border-slate-800 text-slate-400">
             <div className="flex items-center gap-2">
               <Code2 className="w-4 h-4 text-white" />
-              <span className="text-white font-semibold">.env • Managed Developer Tool Gateway</span>
+              <span className="text-white font-semibold">.env · Managed Developer Tool Gateway</span>
             </div>
             <span>Anthropic &amp; OpenAI Compatible</span>
           </div>
@@ -98,8 +210,8 @@ OPENAI_API_KEY=<organisation_api_key_llm_invoke>`}
           </div>
         </div>
 
-        <div className="lg:col-span-5 rounded-lg border border-slate-200 bg-white p-5 flex flex-col justify-between space-y-2.5">
-          <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-slate-500">
+        <div className="lg:col-span-5 p-6 divide-y divide-slate-100 flex flex-col justify-center">
+          <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500 pb-3">
             Developer Governance Inherited
           </div>
           {[
@@ -109,8 +221,8 @@ OPENAI_API_KEY=<organisation_api_key_llm_invoke>`}
             'Per-team model allow-lists, per-key budgets & cost attribution.',
             'Claude Code plugins & Cursor skills import under evaluation gates.'
           ].map((item) => (
-            <div key={item} className="text-xs text-slate-700 leading-snug border-b border-slate-100 pb-1.5 last:border-b-0">
-              • {item}
+            <div key={item} className="text-xs text-slate-700 leading-relaxed py-2.5">
+              {item}
             </div>
           ))}
         </div>
@@ -134,42 +246,40 @@ OPENAI_API_KEY=<organisation_api_key_llm_invoke>`}
       />
     ),
     renderBottom: () => (
-      <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch my-auto">
-        <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+      <div className="w-full border border-slate-200 grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-slate-200 my-auto bg-white">
+        <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-x divide-slate-200">
           {[
             {
-              tag: 'SEPARATION OF DUTIES',
+              tag: 'Separation of Duties',
               title: 'Requester Can Never Approve',
               desc: 'Self-approval of routed tasks is refused and recorded; org-wide grant-path separation toggles clean compliance.',
               Icon: ShieldCheck
             },
             {
-              tag: 'EDIT BEFORE APPROVE',
+              tag: 'Edit Before Approve',
               title: 'Amend, Reassign, Request Changes',
               desc: 'Approvers edit agent tool arguments live before execution, send runs back for changes, reassign, or nudge owners.',
               Icon: Users
             },
             {
-              tag: 'SLA ESCALATION',
+              tag: 'SLA Escalation',
               title: 'Time-Bound Approval Ladders',
               desc: 'Unanswered decisions escalate automatically to senior approver tiers so critical operations never stall silently.',
               Icon: Activity
             },
             {
-              tag: 'BREAK-GLASS REVIEW',
+              tag: 'Break-Glass Review',
               title: 'Emergency Access With Owner Audit',
               desc: 'Emergency bypasses are time-boxed, mirrored to the security event stream, and trigger automatic owner reviews.',
               Icon: ShieldAlert
             }
           ].map(({ tag, title, desc, Icon }) => (
-            <div key={tag} className="rounded-lg border border-slate-200 bg-white p-4 flex flex-col justify-between space-y-2">
+            <div key={tag} className="p-5 flex flex-col justify-between gap-2">
+              <div className="flex items-center justify-between">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">{tag}</span>
+                <Icon className="w-4 h-4 text-slate-700" />
+              </div>
               <div>
-                <div className="flex items-center justify-between mb-2">
-                  <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-lg bg-slate-100 text-slate-800">
-                    {tag}
-                  </span>
-                  <Icon className="w-4 h-4 text-slate-700" />
-                </div>
                 <div className="text-sm font-bold text-slate-900 mb-1">{title}</div>
                 <p className="text-xs text-slate-600 leading-snug">{desc}</p>
               </div>
@@ -177,29 +287,27 @@ OPENAI_API_KEY=<organisation_api_key_llm_invoke>`}
           ))}
         </div>
 
-        <div className="lg:col-span-5 rounded-lg bg-slate-950 text-white border border-slate-800 p-5 flex flex-col justify-between space-y-3">
+        <div className="lg:col-span-5 bg-slate-950 text-white p-6 flex flex-col justify-between gap-4">
           <div>
             <div className="flex items-center justify-between mb-3">
-              <span className="text-[11px] font-mono font-bold uppercase tracking-widest text-slate-400">
+              <span className="text-[11px] font-bold uppercase tracking-widest text-slate-400">
                 Single Decision Queue
               </span>
               <FileCheck2 className="w-4 h-4 text-white" />
             </div>
             <div className="text-base font-bold text-white mb-2">Every Parked Decision Uses One Receipt</div>
-            <p className="text-xs text-slate-300 leading-relaxed mb-4">
+            <p className="text-xs text-slate-300 leading-relaxed">
               High-consequence runs pause cleanly with full memory state intact until an authorised reviewer commits a signed verdict.
             </p>
           </div>
-          <div className="space-y-2 text-xs font-mono">
+          <div className="divide-y divide-slate-800 border-t border-slate-800 text-xs text-slate-200">
             {[
-              '1. High-Risk Tool Calls Parked Inline',
-              '2. Workflow Approval & Review Nodes',
-              '3. Agent, Skill & Prompt Publish Gates',
-              '4. Shared Knowledge Filing Reviews'
+              'High-Risk Tool Calls Parked Inline',
+              'Workflow Approval & Review Nodes',
+              'Agent, Skill & Prompt Publish Gates',
+              'Shared Knowledge Filing Reviews'
             ].map((item) => (
-              <div key={item} className="rounded-lg bg-slate-900 border border-slate-800 px-3 py-2 text-slate-200">
-                {item}
-              </div>
+              <div key={item} className="py-2.5">{item}</div>
             ))}
           </div>
         </div>
@@ -223,11 +331,11 @@ OPENAI_API_KEY=<organisation_api_key_llm_invoke>`}
       />
     ),
     renderBottom: () => (
-      <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch my-auto">
-        <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+      <div className="w-full border border-slate-200 grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-slate-200 my-auto bg-white">
+        <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-x divide-slate-200">
           {[
             {
-              tag: 'RBAC POLICY',
+              tag: 'RBAC Policy',
               title: 'Narrowing-Only Permissions',
               desc: 'Single PDP evaluates roles, narrowing org policies, and separation of duties before the request body is ever read.',
               Icon: ShieldCheck
@@ -239,26 +347,24 @@ OPENAI_API_KEY=<organisation_api_key_llm_invoke>`}
               Icon: UserCheck
             },
             {
-              tag: 'MFA & STEP-UP',
+              tag: 'MFA & Step-Up',
               title: 'TOTP & Conditional Rules',
               desc: 'TOTP and email OTP plus role, IP range, and trusted-device conditional access with step-up for sensitive ops.',
               Icon: Lock
             },
             {
-              tag: 'ACCESS GOVERNANCE',
+              tag: 'Access Governance',
               title: 'JIT Elevation & Review Campaigns',
               desc: 'Time-boxed privilege activation, DB-enforced reviewer separation, one-click revocation, and CSV compliance export.',
               Icon: KeyRound
             }
           ].map(({ tag, title, desc, Icon }) => (
-            <div key={tag} className="rounded-lg border border-slate-200 bg-white p-4 flex flex-col justify-between space-y-2">
+            <div key={tag} className="p-5 flex flex-col justify-between gap-2">
+              <div className="flex items-center justify-between">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">{tag}</span>
+                <Icon className="w-4 h-4 text-slate-700" />
+              </div>
               <div>
-                <div className="flex items-center justify-between mb-2">
-                  <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-lg bg-slate-100 text-slate-800">
-                    {tag}
-                  </span>
-                  <Icon className="w-4 h-4 text-slate-700" />
-                </div>
                 <div className="text-sm font-bold text-slate-900 mb-1">{title}</div>
                 <p className="text-xs text-slate-600 leading-snug">{desc}</p>
               </div>
@@ -266,28 +372,26 @@ OPENAI_API_KEY=<organisation_api_key_llm_invoke>`}
           ))}
         </div>
 
-        <div className="lg:col-span-5 rounded-lg bg-slate-950 text-white border border-slate-800 p-5 flex flex-col justify-between space-y-3">
+        <div className="lg:col-span-5 bg-slate-950 text-white p-6 flex flex-col justify-between gap-4">
           <div>
             <div className="flex items-center justify-between mb-3">
-              <span className="text-[11px] font-mono font-bold uppercase tracking-widest text-slate-400">
+              <span className="text-[11px] font-bold uppercase tracking-widest text-slate-400">
                 Agent Identity Ceiling
               </span>
               <Bot className="w-4 h-4 text-white" />
             </div>
             <div className="text-base font-bold text-white mb-2">Signed Principal Down To Depth 3</div>
-            <p className="text-xs text-slate-300 leading-relaxed mb-4">
+            <p className="text-xs text-slate-300 leading-relaxed">
               Auditors read effective permissions without a truth table. Subagents inherit a subsetted user token capped strictly at Depth 3.
             </p>
           </div>
-          <div className="space-y-2 text-xs font-mono">
+          <div className="divide-y divide-slate-800 border-t border-slate-800 text-xs text-slate-200">
             {[
               'Depth 1 Supervisor → Full User Scopes',
               'Depth 2 Worker → Scoped Subset Only',
               'Depth 3 Tool Node → 4 Budget Ceilings'
             ].map((row) => (
-              <div key={row} className="rounded-lg bg-slate-900 border border-slate-800 px-3 py-2 text-slate-200">
-                {row}
-              </div>
+              <div key={row} className="py-2.5">{row}</div>
             ))}
           </div>
         </div>
@@ -311,28 +415,28 @@ OPENAI_API_KEY=<organisation_api_key_llm_invoke>`}
       />
     ),
     renderBottom: () => (
-      <div className="w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 my-auto">
+      <div className="w-full border border-slate-200 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-slate-200 my-auto bg-white">
         {[
           {
-            tag: 'SAME TRANSACTION',
+            tag: 'Same Transaction',
             title: 'Transactional Outbox',
             desc: 'Audit events enqueue atomically with every business and governance change—proving zero dropped records under load.',
             Icon: Database
           },
           {
-            tag: 'APPEND-ONLY TRIGGER',
+            tag: 'Append-Only Trigger',
             title: 'Immutable DB Custody',
             desc: 'Database triggers block UPDATE and DELETE operations on audit records and reject unsigned or mis-chained inserts.',
             Icon: Lock
           },
           {
-            tag: 'DUAL LOG STREAM',
+            tag: 'Dual Log Stream',
             title: 'Separate Security Event Log',
             desc: 'Prompt attacks, DLP hits, access denials, break-glass ops, and chain breaks record apart from business logs.',
             Icon: ShieldAlert
           },
           {
-            tag: 'NIGHTLY VERIFY',
+            tag: 'Nightly Verify',
             title: 'HMAC Proof & SIEM Export',
             desc: 'Scheduled verification checks mathematical chain continuity nightly; streams structured JSON & AWS CloudWatch logs.',
             Icon: Hash,
@@ -341,25 +445,21 @@ OPENAI_API_KEY=<organisation_api_key_llm_invoke>`}
         ].map(({ tag, title, desc, Icon, dark }) => (
           <div
             key={tag}
-            className={`rounded-lg p-5 border flex flex-col justify-between space-y-3 ${
-              dark ? 'bg-slate-950 text-white border-slate-800' : 'bg-white border-slate-200 text-slate-900'
+            className={`p-6 flex flex-col justify-between gap-4 ${
+              dark ? 'bg-slate-950 text-white' : 'bg-white text-slate-900'
             }`}
           >
             <div>
               <div className="flex items-center justify-between mb-3">
-                <span
-                  className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded-lg ${
-                    dark ? 'bg-slate-800 text-slate-200' : 'bg-slate-100 text-slate-800'
-                  }`}
-                >
+                <span className={`text-[11px] font-bold uppercase tracking-wider ${dark ? 'text-slate-400' : 'text-slate-500'}`}>
                   {tag}
                 </span>
                 <Icon className={`w-4 h-4 ${dark ? 'text-white' : 'text-slate-600'}`} />
               </div>
-              <div className={`text-sm font-bold mb-1.5 ${dark ? 'text-white' : 'text-slate-900'}`}>{title}</div>
+              <div className={`text-sm font-bold mb-2 ${dark ? 'text-white' : 'text-slate-900'}`}>{title}</div>
               <p className={`text-xs leading-relaxed ${dark ? 'text-slate-300' : 'text-slate-600'}`}>{desc}</p>
             </div>
-            <div className={`pt-2.5 border-t text-[10px] font-mono ${dark ? 'border-slate-800 text-slate-400' : 'border-slate-100 text-slate-500'}`}>
+            <div className={`pt-3 border-t text-[11px] font-medium ${dark ? 'border-slate-800 text-slate-400' : 'border-slate-100 text-slate-500'}`}>
               Verifiable Chain Of Custody
             </div>
           </div>
@@ -384,43 +484,35 @@ OPENAI_API_KEY=<organisation_api_key_llm_invoke>`}
       />
     ),
     renderBottom: () => (
-      <div className="w-full grid grid-cols-1 lg:grid-cols-3 gap-4 items-stretch my-auto">
-        <div className="rounded-lg border border-slate-200 bg-white p-5 flex flex-col justify-between space-y-3">
+      <div className="w-full border border-slate-200 grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:divide-x divide-slate-200 my-auto bg-white">
+        <div className="p-6 flex flex-col justify-between gap-4">
           <div>
             <div className="flex items-center justify-between mb-3">
-              <span className="text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-lg bg-slate-900 text-white">
-                MODEL FLEXIBILITY
-              </span>
+              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">Model Flexibility</span>
               <GitBranch className="w-4 h-4 text-slate-700" />
             </div>
             <h3 className="text-base font-bold text-slate-900 mb-2">11 Adapters · 63 Models + Local</h3>
-            <p className="text-xs text-slate-600 leading-relaxed mb-3">
+            <p className="text-xs text-slate-600 leading-relaxed">
               Route across Anthropic, OpenAI, Azure, AWS Bedrock, Google Vertex, Groq, Ollama, OpenRouter &amp; xAI—plus 11 embeddings (in-process ONNX bge/e5) and 8 failover policies.
             </p>
           </div>
-          <div className="flex flex-wrap gap-1.5 pt-2 border-t border-slate-100">
-            {['Cloud Models', 'Ollama Local', '8 Failover Rules', 'Policy Breakage Preview'].map((t) => (
-              <span key={t} className="text-[10px] font-mono px-2 py-0.5 rounded-lg bg-slate-50 border border-slate-200 text-slate-700">
-                {t}
-              </span>
-            ))}
+          <div className="pt-3 border-t border-slate-100 text-xs font-medium text-slate-700">
+            Cloud Models  ·  Ollama Local  ·  8 Failover Rules  ·  Policy Breakage Preview
           </div>
         </div>
 
-        <div className="rounded-lg border border-slate-200 bg-white p-5 flex flex-col justify-between space-y-3">
+        <div className="p-6 flex flex-col justify-between gap-4">
           <div>
             <div className="flex items-center justify-between mb-3">
-              <span className="text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-lg bg-slate-100 text-slate-800">
-                TOKEN ECONOMICS
-              </span>
+              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">Token Economics</span>
               <Layers className="w-4 h-4 text-slate-700" />
             </div>
             <h3 className="text-base font-bold text-slate-900 mb-2">Direct Provider Spend &amp; Quotas</h3>
-            <p className="text-xs text-slate-600 leading-relaxed mb-3">
+            <p className="text-xs text-slate-600 leading-relaxed">
               Every request is catalog-priced transparently—driving cheaper routine-model routing, local ONNX embeddings (0 token cost), per-user quotas &amp; org budget reservations.
             </p>
           </div>
-          <div className="space-y-1.5 pt-2 border-t border-slate-100 text-[11px] font-mono">
+          <div className="space-y-1.5 pt-3 border-t border-slate-100 text-xs">
             <div className="flex justify-between text-slate-700">
               <span>Step / Token / Cost Caps</span>
               <span className="font-bold text-slate-900">Hard Stop</span>
@@ -432,20 +524,18 @@ OPENAI_API_KEY=<organisation_api_key_llm_invoke>`}
           </div>
         </div>
 
-        <div className="rounded-lg bg-slate-950 text-white border border-slate-800 p-5 flex flex-col justify-between space-y-3">
+        <div className="bg-slate-950 text-white p-6 flex flex-col justify-between gap-4">
           <div>
             <div className="flex items-center justify-between mb-3">
-              <span className="text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-lg bg-slate-800 text-slate-200">
-                USAGE DASHBOARD
-              </span>
+              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">Usage Dashboard</span>
               <Activity className="w-4 h-4 text-white" />
             </div>
             <h3 className="text-base font-bold text-white mb-2">Hardware, Compute &amp; Cost Telemetry</h3>
-            <p className="text-xs text-slate-300 leading-relaxed mb-3">
+            <p className="text-xs text-slate-300 leading-relaxed">
               OpenTelemetry GenAI attribution tracks model latency, local Ollama GPU/ONNX host utilization, Redis queue health, and department token burn live.
             </p>
           </div>
-          <div className="space-y-2 pt-2 border-t border-slate-800 text-[11px] font-mono">
+          <div className="space-y-2.5 pt-3 border-t border-slate-800 text-xs">
             {[
               { label: 'Local Ollama + ONNX Compute', pct: 64 },
               { label: 'Org Monthly Token Budget Used', pct: 48 }
@@ -455,8 +545,8 @@ OPENAI_API_KEY=<organisation_api_key_llm_invoke>`}
                   <span>{bar.label}</span>
                   <span>{bar.pct}%</span>
                 </div>
-                <div className="w-full h-1.5 rounded-lg bg-slate-800 overflow-hidden">
-                  <div className="h-full bg-white rounded-lg" style={{ width: `${bar.pct}%` }} />
+                <div className="w-full h-1.5 bg-slate-800 overflow-hidden">
+                  <div className="h-full bg-white" style={{ width: `${bar.pct}%` }} />
                 </div>
               </div>
             ))}
@@ -481,57 +571,7 @@ OPENAI_API_KEY=<organisation_api_key_llm_invoke>`}
         ]}
       />
     ),
-    renderBottom: () => (
-      <div className="w-full grid grid-cols-1 lg:grid-cols-[275px_1fr] gap-5 items-stretch my-auto">
-        <div className="rounded-lg bg-slate-950 text-white border border-slate-800 p-5 flex flex-col justify-between">
-          <div>
-            <div className="flex items-center justify-between mb-3">
-              <Network className="w-5 h-5 text-white" />
-              <KeyRound className="w-4 h-4 text-slate-400" />
-            </div>
-            <div className="text-[11px] font-mono uppercase tracking-widest text-slate-400 mb-1">
-              MCP &amp; Protocol Mesh
-            </div>
-            <div className="text-lg font-bold mb-2">Bidirectional Governance</div>
-            <p className="text-xs text-slate-300 leading-relaxed">
-              MCP client health monitoring &amp; URL guard, OAuth 2.1 dynamic client registration, A2A inbound/outbound runs, plus Anthropic/OpenAI/Cursor/CrewAI skill imports.
-            </p>
-          </div>
-          <div className="mt-4 pt-3 border-t border-slate-800 space-y-1.5 text-[11px] font-mono text-slate-300">
-            <div>✓ MCP Client (stdio &amp; remote)</div>
-            <div>✓ MCP OAuth 2.1 Server (RFC 8414)</div>
-            <div>✓ Outbound Calls Park HITL</div>
-          </div>
-        </div>
-
-        <div className="rounded-lg bg-white border border-slate-200 p-5 flex flex-col justify-between">
-          <div className="text-[11px] font-mono font-bold uppercase tracking-widest text-slate-500 mb-3">
-            Connected Business Applications Managed Through NXπ
-          </div>
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 my-auto">
-            {[
-              { name: 'MCP Tools & Skills', scope: 'Health & URL Guard' },
-              { name: 'Jira & Confluence', scope: 'Issue & Knowledge Sync' },
-              { name: 'Salesforce & ServiceNow', scope: 'Scoped CRM & ITSM' },
-              { name: 'Google Drive & SharePoint', scope: 'ACL-Filtered Docs' },
-              { name: 'Slack & MS Teams', scope: 'Channel Ops (Teams Preview)' },
-              { name: 'GitHub & Notion', scope: 'Code & Docs Scopes' },
-              { name: 'S3, Azure Blob & SQL', scope: 'Data Store Connectors' },
-              { name: 'SAP & Custom APIs', scope: 'SAP Preview · Webhooks' }
-            ].map((item) => (
-              <div key={item.name} className="rounded-lg border border-slate-200 bg-slate-50 p-3">
-                <div className="text-xs font-bold text-slate-900 mb-0.5">{item.name}</div>
-                <div className="text-[11px] font-mono text-slate-500">{item.scope}</div>
-              </div>
-            ))}
-          </div>
-          <div className="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between text-[11px] font-mono text-slate-500">
-            <span>Credentials stay vaulted; every connector call crosses the single PDP</span>
-            <span className="text-slate-900 font-bold">14 Built-In</span>
-          </div>
-        </div>
-      </div>
-    )
+    renderBottom: () => <McpAppsInteractiveVisual />
   },
   {
     id: 'continuous-readiness',
@@ -574,55 +614,46 @@ OPENAI_API_KEY=<organisation_api_key_llm_invoke>`}
       />
     ),
     renderBottom: () => (
-      <div className="w-full space-y-4 my-auto">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+      <div className="w-full border border-slate-200 divide-y divide-slate-200 my-auto bg-white">
+        <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-slate-200">
           {[
             {
-              tag: 'REPLAY & SAGAS',
+              tag: 'Replay & Sagas',
               title: 'Atomic Checkpoints & Replay',
               desc: 'Chat turns, workflows (52 nodes w/ saga compensation) & coding calls resume under one ID and replay recorded or live.',
               Icon: Workflow
             },
             {
-              tag: 'RELEASE EVAL GATES',
+              tag: 'Release Eval Gates',
               title: '7 Automated Graders + Drift',
               desc: 'Agents, skills & model changes cannot ship until suites pass; online production runs sample for drift and IDOR gates.',
               Icon: Cpu
             },
             {
-              tag: 'DB RLS + SINGLE ACL',
+              tag: 'DB RLS + Single ACL',
               title: 'Tenant Frames & Shrinking Pool',
               desc: '46 forced RLS tables + single-function BM25/pgvector retrieval ACL; cross-tenant exception lists can only shrink.',
               Icon: Database
             }
           ].map(({ tag, title, desc, Icon }) => (
-            <div key={tag} className="rounded-lg border border-slate-200 bg-white p-4 space-y-2">
+            <div key={tag} className="p-6 space-y-2">
               <div className="flex items-center justify-between">
-                <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-lg bg-slate-900 text-white">
-                  {tag}
-                </span>
+                <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">{tag}</span>
                 <Icon className="w-4 h-4 text-slate-600" />
               </div>
               <div className="text-sm font-bold text-slate-900">{title}</div>
-              <p className="text-xs text-slate-600 leading-snug">{desc}</p>
+              <p className="text-xs text-slate-600 leading-relaxed">{desc}</p>
             </div>
           ))}
         </div>
 
-        <div className="rounded-lg bg-white border border-slate-200 px-4 py-3.5 flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2 text-[11px] font-mono font-bold uppercase tracking-wider text-slate-700">
+        <div className="px-6 py-4 bg-slate-50/60 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div className="flex items-center gap-2 font-bold uppercase tracking-wider text-slate-800">
             <Layers className="w-4 h-4" />
-            <span>6 Isolated Memory Scopes + Engineering Invariants:</span>
+            <span>6 Isolated Memory Scopes + Engineering Proof</span>
           </div>
-          <div className="flex flex-wrap gap-2">
-            {['Working', 'Thread', 'User', 'Team', 'Org', 'Agent', '90 Specs', '40,000+ Tests'].map((s) => (
-              <span
-                key={s}
-                className="text-[11px] font-mono px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200 text-slate-800 font-semibold"
-              >
-                {s}
-              </span>
-            ))}
+          <div className="font-medium text-slate-600">
+            Working  ·  Thread  ·  User  ·  Team  ·  Org  ·  Agent  ·  90 Specs  ·  40,000+ Tests
           </div>
         </div>
       </div>
